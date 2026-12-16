@@ -201,6 +201,127 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
 .download-btn{
   background:#0284c7;color:#fff;border:none;padding:9px 16px;border-radius:8px;font-weight:bold;font-size:13px;margin-top:6px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;
 }
+
+.player-status-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.dot-online{background:#4ade80;box-shadow:0 0 6px #4ade80}
+.dot-offline{background:#94a3b8}
+.status-pill-online{background:rgba(74,222,128,0.15);color:#4ade80;border:1px solid rgba(74,222,128,0.4);padding:2px 8px;border-radius:12px;font-size:10px;font-weight:bold}
+.status-pill-offline{background:rgba(148,163,184,0.15);color:#94a3b8;border:1px solid rgba(148,163,184,0.3);padding:2px 8px;border-radius:12px;font-size:10px;font-weight:bold}
+.chat-player-btn{background:#2563eb;color:#fff;border:none;padding:6px 11px;border-radius:8px;font-size:11px;font-weight:bold;display:inline-flex;align-items:center;gap:4px}
+.chat-player-btn:hover{background:#1d4ed8}
+
+.chat-messages-box{
+  background:#080b16;border:1px solid #252b45;border-radius:12px;padding:12px;
+  height:270px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin:10px 0;
+}
+.chat-bubble{max-width:80%;padding:9px 12px;border-radius:12px;font-size:13px;line-height:1.4;word-wrap:break-word}
+.chat-mine{align-self:flex-end;background:#7e22ce;color:#fff;border-bottom-right-radius:3px}
+.chat-theirs{align-self:flex-start;background:#1e293b;color:#f1f5f9;border-bottom-left-radius:3px}
+.chat-meta{font-size:10px;opacity:0.75;margin-top:3px;display:block}
+.quick-invite-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
+.quick-chip{
+  background:#0f172a;border:1px solid #38bdf8;color:#38bdf8;padding:5px 10px;
+  border-radius:14px;font-size:11px;font-weight:bold;white-space:nowrap;cursor:pointer;
+}
+.quick-chip:hover{background:#0284c7;color:#fff}
+
+
+.rewards-hub-box{
+  background:#111629;border:1px solid #334155;border-radius:16px;padding:16px;margin-bottom:16px;
+}
+.streak-grid{
+  display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0;
+}
+.streak-day{
+  background:#080b16;border:1px solid #252b45;border-radius:10px;padding:8px 4px;text-align:center;
+}
+.streak-day.claimed{
+  background:rgba(22,163,74,0.18);border-color:#4ade80;
+}
+.streak-day.today-ready{
+  background:rgba(147,51,234,0.22);border-color:#c084fc;box-shadow:0 0 8px rgba(192,132,252,0.35);
+}
+.streak-day .d-num{font-size:10px;color:#94a3b8;display:block}
+.streak-day .d-coins{font-size:12px;font-weight:bold;color:#facc15;margin-top:2px;display:block}
+.streak-day .d-st{font-size:9px;margin-top:2px;display:block;color:#cbd5e1}
+
+.spin-wheel-wrap{
+  display:flex;flex-direction:column;align-items:center;gap:10px;margin:10px 0;
+}
+.wheel-pointer{
+  font-size:22px;line-height:1;color:#facc15;text-shadow:0 0 10px rgba(250,204,21,0.7);margin-bottom:-6px;z-index:2;
+}
+.wheel-disc{
+  width:170px;height:170px;border-radius:50%;border:4px solid #c084fc;
+  background:conic-gradient(
+    #9333ea 0deg 90deg,
+    #2563eb 90deg 180deg,
+    #059669 180deg 270deg,
+    #d97706 270deg 360deg
+  );
+  display:flex;align-items:center;justify-content:center;position:relative;
+  transition:transform 2.6s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+  box-shadow:0 8px 25px rgba(0,0,0,0.6);
+}
+.wheel-inner-hub{
+  width:56px;height:56px;border-radius:50%;background:#080b16;border:2px solid #facc15;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:bold;color:#facc15;text-align:center;
+}
+.wheel-labels-row{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:6px;font-size:11px;
+}
+.wheel-chip{
+  background:#080b16;border:1px solid #334155;padding:3px 8px;border-radius:8px;color:#e2e8f0;font-weight:bold;
+}
+
+.voucher-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px;
+}
+.voucher-card{
+  background:#080b16;border:1px solid #3b4261;border-radius:12px;padding:12px;
+}
+.voucher-card h4{font-size:14px;color:#38bdf8;margin-bottom:4px}
+.voucher-card p{font-size:12px;color:#cbd5e1;line-height:1.45}
+
+
+.tournaments-hub-box{
+  background:#111629;border:1px solid #334155;border-radius:16px;padding:16px;margin:18px 0;
+}
+.tournaments-hub-header{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.tournaments-hub-body{
+  margin-top:14px;display:none;
+}
+.tournaments-hub-body.open-hub{
+  display:block;
+}
+.cs-br-switch-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;
+}
+.cs-br-tab-btn{
+  padding:11px;border-radius:12px;border:1px solid #334155;background:#080b16;
+  color:#cbd5e1;font-weight:bold;font-size:13px;text-align:center;
+}
+.cs-br-tab-btn.active-cs{
+  background:linear-gradient(135deg,#9333ea,#6d28d9);border-color:#c084fc;color:#fff;
+}
+.cs-br-tab-btn.active-br{
+  background:linear-gradient(135deg,#2563eb,#1d4ed8);border-color:#60a5fa;color:#fff;
+}
+.format-section-box{
+  background:#080b16;border:1px solid #252b45;border-radius:14px;padding:12px;margin-bottom:14px;
+}
+.format-section-title{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:14px;font-weight:bold;color:#38bdf8;margin-bottom:10px;
+  padding-bottom:6px;border-bottom:1px solid #1e293b;
+}
+.expiry-pill{
+  display:inline-block;background:rgba(245,158,11,0.15);border:1px solid #f59e0b;
+  color:#fbbf24;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:bold;margin-left:6px;
+}
+
 </style>
 </head>
 
@@ -223,18 +344,20 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
       <button id="tabRegBtn" onclick="toggleAuthMode('register')">REGISTER (🎁 रु ५ Bonus)</button>
     </div>
 
-    <input id="userEmail" type="email" placeholder="आफ्नो Real Gmail (e.g. name@gmail.com)">
-    <input id="userPassword" type="password" placeholder="Password (कम्तिमा ६ अक्षर)">
-    
-    <div id="regExtra" style="display:none">
-      <input id="userIGN" type="text" placeholder="गेम Nickname / IGN">
-      <input id="userGameUid" type="text" placeholder="Game UID (खेलाडी आईडी)">
-      <div style="background:rgba(74,222,128,0.1); border:1px dashed #4ade80; color:#4ade80; padding:8px; border-radius:8px; font-size:12px; margin-top:4px;">
-        🎁 नयाँ खेलाडीलाई दर्ता गर्दा <b>रु ५ बोनस</b> तुरुन्त मिल्नेछ!
+    <form id="authForm" onsubmit="event.preventDefault(); handleAuth();" autocomplete="on">
+      <input id="userEmail" name="email" type="email" autocomplete="username email" placeholder="आफ्नो Real Gmail (e.g. name@gmail.com)" required>
+      <input id="userPassword" name="password" type="password" autocomplete="current-password" placeholder="Password (कम्तिमा ६ अक्षर)" required>
+      
+      <div id="regExtra" style="display:none">
+        <input id="userIGN" name="ign" type="text" autocomplete="nickname" placeholder="गेम Nickname / IGN">
+        <input id="userGameUid" name="gameUid" type="text" placeholder="Game UID (खेलाडी आईडी)">
+        <div style="background:rgba(74,222,128,0.1); border:1px dashed #4ade80; color:#4ade80; padding:8px; border-radius:8px; font-size:12px; margin-top:4px;">
+          🎁 नयाँ खेलाडीलाई दर्ता गर्दा <b>रु ५ बोनस</b> तुरुन्त मिल्नेछ!
+        </div>
       </div>
-    </div>
 
-    <button id="authActionBtn" class="btn" style="background:#9333ea" onclick="handleAuth()">🔐 LOGIN</button>
+      <button id="authActionBtn" type="submit" class="btn" style="background:#9333ea">🔐 LOGIN</button>
+    </form>
     
     <div id="forgotBox">
       <button class="forgot-btn" onclick="handleForgotPassword()" style="background:none;border:none;color:#a855f7;margin-top:10px;text-decoration:underline;font-size:12px;">🔑 Password बिर्सनुभयो? (Forgot Password)</button>
@@ -274,8 +397,10 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
   <div class="header">
     <div class="logo" onclick="secretAdminTap()">🎮 Game<span> Esports</span></div>
     
-    <!-- THREE-DOT MENU FOR NAVIGATION -->
-    <div class="menu-container">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button onclick="enableSoundAndAlerts()" title="Enable Notification Sound" style="background:#1e1b4b;border:1px solid #9333ea;color:#e879f9;padding:7px 10px;border-radius:8px;font-size:13px;font-weight:bold">🔔 Sound</button>
+      <!-- THREE-DOT MENU FOR NAVIGATION -->
+      <div class="menu-container">
       <button class="menu-btn" onclick="toggleMenuDropdown(event)">⋮</button>
       <div id="navDropdownMenu" class="menu-dropdown">
         <button onclick="showPage('home'); closeMenu()">🏠 Home</button>
@@ -284,6 +409,7 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
         <button onclick="showPage('registrations'); closeMenu()">🏅 Join</button>
         <button onclick="showPage('walletPage'); closeMenu()">💰 Wallet</button>
         <button onclick="logout(); closeMenu()" style="color:#f87171">🚪 Logout</button>
+      </div>
       </div>
     </div>
   </div>
@@ -316,7 +442,59 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
             <p style="color:#c084fc;font-size:12px;font-weight:bold">🪙 मेरो खाता (ONLINE BALANCE)</p>
             <h1>रु <span id="myPoints">0</span></h1>
           </div>
+          <div style="text-align:right">
+            <p style="color:#facc15;font-size:12px;font-weight:bold">🪙 REWARD COINS</p>
+            <h2 style="color:#facc15;font-size:20px;margin-top:2px"><span id="myCoins">0</span> Coins</h2>
+            <button onclick="convertCoinsToRupees()" style="margin-top:4px;background:#eab308;color:#111;border:none;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:bold">💱 रु मा बदल्नुहोस्</button>
+          </div>
         </div>
+      </div>
+
+      <!-- 🎁 DAILY COINS STREAK, DAILY SPIN & MATCH VOUCHERS HUB -->
+      <div class="rewards-hub-box" id="dailyRewardsHub">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+          <h3 style="font-size:15px;color:#facc15">🎁 Daily Coins Streak (दिन १: 20 → दिन ७: 140 Coins)</h3>
+          <span id="streakStatusLabel" style="font-size:11px;color:#c084fc;font-weight:bold">Day 0/7</span>
+        </div>
+        <div id="streakDaysGrid" class="streak-grid"></div>
+        <button id="claimDailyBonusBtn" class="btn" style="background:linear-gradient(135deg,#9333ea,#7e22ce)" onclick="claimDailyStreakCoin()">🪙 CLAIM TODAY'S COINS</button>
+
+        <hr style="border:none;border-top:1px solid #252b45;margin:16px 0">
+
+        <h3 style="font-size:15px;color:#38bdf8">🎡 Daily Free Spin (10, 20, 50, 60 Coins)</h3>
+        <div class="spin-wheel-wrap">
+          <div class="wheel-pointer">▼</div>
+          <div id="spinWheelDisc" class="wheel-disc">
+            <div class="wheel-inner-hub">SPIN<br>COINS</div>
+          </div>
+          <div class="wheel-labels-row">
+            <span class="wheel-chip">🪙 10 Coins</span>
+            <span class="wheel-chip">🪙 20 Coins</span>
+            <span class="wheel-chip">🪙 50 Coins</span>
+            <span class="wheel-chip">🪙 60 Coins</span>
+          </div>
+          <button id="dailySpinBtn" class="btn" style="max-width:260px;background:#0284c7" onclick="spinDailyCoinWheel()">🎡 SPIN NOW (1 Free / Day)</button>
+          <small id="spinResultText" style="color:#4ade80;font-weight:bold;min-height:16px"></small>
+        </div>
+
+        <hr style="border:none;border-top:1px solid #252b45;margin:16px 0">
+
+        <h3 style="font-size:15px;color:#4ade80">🎟️ Match Vouchers (Coins बाट क्लेम गर्नुहोस्)</h3>
+        <div class="voucher-grid">
+          <div class="voucher-card">
+            <h4>💥 CS Rank Matches भाउचर</h4>
+            <p>मूल्य: <b style="color:#facc15">120 Coins</b></p>
+            <p id="csVoucherCountText" style="color:#94a3b8">तपाईंसँग भएको भाउचर: <b>0</b></p>
+            <button class="btn" style="background:#16a34a;padding:9px;font-size:12px" onclick="claimMatchVoucher('CS')">🎟️ CS म्याच भाउचर क्लेम (120)</button>
+          </div>
+          <div class="voucher-card">
+            <h4>🗺️ BR Rank Matches भाउचर</h4>
+            <p>मूल्य: <b style="color:#facc15">200 Coins</b></p>
+            <p id="brVoucherCountText" style="color:#94a3b8">तपाईंसँग भएको भाउचर: <b>0</b></p>
+            <button class="btn" style="background:#2563eb;padding:9px;font-size:12px" onclick="claimMatchVoucher('BR')">🎟️ BR म्याच भाउचर क्लेम (200)</button>
+          </div>
+        </div>
+        <div id="claimedVouchersList" style="margin-top:10px;font-size:12px;color:#cbd5e1"></div>
       </div>
 
       <div style="background:linear-gradient(135deg, #059669, #0d9488);padding:14px;border-radius:14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center">
@@ -330,7 +508,7 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
       <div class="stats">
         <div class="stat"><h2 id="tournamentCount">0</h2><p>Tournaments</p></div>
         <div class="stat"><h2 id="playerCount">0</h2><p>Joined Games</p></div>
-        <div class="stat"><h2>🏆 #1</h2><p>Rank</p></div>
+        <div class="stat"><h2 id="userRankDisplay">🏆 #1</h2><p>Rank</p></div>
       </div>
 
       <div class="filter-container">
@@ -359,10 +537,28 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
         </div>
       </div>
 
-      <h3 style="margin:20px 0 10px;">🔥 Available Tournaments (कम्प्युटर & Players)</h3>
-      <div id="homeTournamentList" class="tournament-grid"></div>
+      <div class="tournaments-hub-box" id="homeTournamentsHubBox">
+        <div class="tournaments-hub-header">
+          <div>
+            <h3 style="font-size:16px;color:#fff">🏆 टुर्नामेन्ट लिस्ट (CS & BR)</h3>
+            <small style="color:#94a3b8">दाबेपछि भित्र CS र BR अलग-अलग तथा Format अनुसार छुट्टै बक्समा देखिन्छन् (२४ घण्टामा स्वतः हट्ने)</small>
+          </div>
+          <button id="toggleTournamentsHubBtn" class="btn" style="width:auto;margin:0;padding:9px 14px;background:#9333ea;font-size:12px" onclick="toggleTournamentsHubBox()">📂 टुर्नामेन्ट लिस्ट खोल्नुहोस्</button>
+        </div>
 
-      <h3 style="margin:25px 0 10px;">🏆 Global Leaderboard</h3>
+        <div id="homeTournamentsHubBody" class="tournaments-hub-body open-hub">
+          <div class="cs-br-switch-row">
+            <button id="hubTabCS" class="cs-br-tab-btn active-cs" onclick="switchHubModeTab('CS')">💥 CS टुर्नामेन्ट (Max 12 Slots)</button>
+            <button id="hubTabBR" class="cs-br-tab-btn" onclick="switchHubModeTab('BR')">🗺️ BR टुर्नामेन्ट (Max 48 Slots)</button>
+          </div>
+          <div id="homeTournamentList"></div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin:25px 0 10px;">
+        <h3>👥 Players (Online / Offline & Chat)</h3>
+        <span id="homeOnlineCountBadge" style="font-size:11px;color:#4ade80;font-weight:bold">🟢 0 Online</span>
+      </div>
       <div id="leaderboard" class="leaderboard"></div>
     </div>
   </div>
@@ -393,7 +589,11 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
         </div>
       </div>
 
-      <div id="tournamentList" class="tournament-grid"></div>
+      <div class="cs-br-switch-row" style="margin-top:12px">
+        <button id="pageTabCS" class="cs-br-tab-btn active-cs" onclick="switchHubModeTab('CS')">💥 CS टुर्नामेन्ट (1v1, 2v2, 3v3, 4v4, 6v6)</button>
+        <button id="pageTabBR" class="cs-br-tab-btn" onclick="switchHubModeTab('BR')">🗺️ BR टुर्नामेन्ट (Max 48 Slots)</button>
+      </div>
+      <div id="tournamentList"></div>
     </div>
   </div>
 
@@ -465,7 +665,8 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
       <div class="points-wallet">
         <p>हालको ब्यालेन्स</p>
         <h1>रु <span id="walletPageBalance">0</span></h1>
-        <small style="color:#cbd5e1">१ क्वाइन = रु १</small>
+        <small style="color:#facc15;font-weight:bold;display:block;margin-top:4px">🪙 Reward Coins: <span id="walletPageCoins">0</span> Coins (10 Coins = रु 1)</small>
+        <button onclick="convertCoinsToRupees()" style="margin-top:8px;background:#eab308;color:#111;border:none;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:bold">💱 Coins लाई रु मा बदल्नुहोस्</button>
       </div>
 
       <div class="tab-btn-group">
@@ -502,18 +703,33 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
       </div>
 
       <div id="secWithdraw" class="register-box" style="display:none">
-        <h3>🏦 रकम निकाल्नुहोस् (Withdraw Request)</h3>
+        <h3>🏦 रकम निकाल्नुहोस् / रिचार्ज (Withdraw & Recharge)</h3>
         <div class="rule-notice" style="background:rgba(239,68,68,0.12);border-color:#ef4444;color:#fca5a5">
-          🕒 <b>विथड्रल सूचना:</b> पैसा विथड्रल गरेको <b>२ देखि ८ घण्टासम्म</b> तपाईंको वालेटमा रकम आइपुग्नेछ।
+          🕒 <b>विथड्रल / रिचार्ज सूचना:</b> पैसा विथड्रल वा रिचार्ज गरेको <b>२ देखि ८ घण्टासम्म</b> तपाईंको खाता/नम्बरमा रकम आइपुग्नेछ।
         </div>
-        <select id="withMethod">
-          <option value="eSewa">eSewa ID (Mobile Number)</option>
-          <option value="Khalti">Khalti ID (Mobile Number)</option>
-          <option value="Bank">Bank Account (Name, A/C No, Bank Name)</option>
+        <label style="font-size:12px;color:#cbd5e1">माध्यम / सेवा छान्नुहोस्:</label>
+        <select id="withMethod" onchange="onWithdrawMethodChanged()">
+          <option value="Phone Recharge">📱 फोन रिचार्ज (नम्बरमा रिचार्ज)</option>
+          <option value="eSewa">🟢 ईसेवा वालेट रिचार्ज (eSewa Wallet)</option>
+          <option value="Diamond Top-Up">💎 डाइमण्ड टपअप (Diamond Top-Up)</option>
         </select>
-        <input id="withAccount" type="text" placeholder="खाता नम्बर / मोबाइल नम्बर">
-        <input id="withAmount" type="number" min="50" placeholder="निकाल्ने रकम (न्यूनतम रु ५०)">
-        <button class="btn" style="background:#16a34a" onclick="submitWithdraw()">💸 REQUEST WITHDRAWAL</button>
+
+        <div id="withdrawPhoneExtra" style="margin-top:6px">
+          <label style="font-size:12px;color:#38bdf8">📞 अपरेटर (Operator):</label>
+          <select id="withOperator">
+            <option value="NTC (Namaste)">NTC (Namaste)</option>
+            <option value="Ncell">Ncell</option>
+            <option value="SmartCell / Other">SmartCell / Other</option>
+          </select>
+        </div>
+
+        <div id="withdrawDiamondNotice" style="display:none;background:rgba(56,189,248,0.12);border:1px dashed #38bdf8;color:#bae6fd;padding:10px;border-radius:10px;font-size:12px;margin:8px 0">
+          💎 <b>डाइमण्ड टपअप अप्सन:</b> डाइमण्ड टपअपको अप्सन यहाँ राखिएको छ। डाइमण्डको दर/प्याकेज विवरण पछि अपडेट गरिनेछ; अहिले फोन रिचार्ज र ईसेवा वालेट रिचार्ज सक्रिय छन्।
+        </div>
+
+        <input id="withAccount" type="text" placeholder="मोबाइल नम्बर / ईसेवा आईडी">
+        <input id="withAmount" type="number" min="10" placeholder="रकम लेख्नुहोस् (न्यूनतम रु १०)">
+        <button id="submitWithdrawBtn" class="btn" style="background:#16a34a" onclick="submitWithdraw()">💸 REQUEST WITHDRAW / RECHARGE</button>
       </div>
 
       <div style="display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px">
@@ -535,19 +751,29 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
       <option value="PUBG">🪂 PUBG Mobile</option>
       <option value="Blood Strike">⚡ Blood Strike</option>
     </select>
-    <label style="font-size:12px;color:#cbd5e1">म्याच प्रकार (Format):</label>
-    <select id="pHostVs">
-      <option value="1v1">⚔️ 1v1 Solo Challenge</option>
-      <option value="2v2">⚔️ 2v2 Duo Custom</option>
-      <option value="4v4">⚔️ 4v4 Squad Clash</option>
-      <option value="6v6">⚔️ 6v6 Custom</option>
+    <label style="font-size:12px;color:#cbd5e1">मोड छान्नुहोस् (CS / BR):</label>
+    <select id="pHostMode" onchange="onPlayerModeChanged()">
+      <option value="CS">💥 CS टुर्नामेन्ट (अधिकतम 12 Slots)</option>
+      <option value="BR">🗺️ BR टुर्नामेन्ट (अधिकतम 48 Slots)</option>
     </select>
-    <label style="font-size:12px;color:#34d399;font-weight:bold">🔑 तपाईंको Custom Room ID:</label>
-    <input id="pHostRoomId" type="text" placeholder="Game को Room ID लेख्नुहोस्">
-    <label style="font-size:12px;color:#34d399;font-weight:bold">🔒 Room Password:</label>
-    <input id="pHostRoomPass" type="text" placeholder="Room को Password">
+    <label style="font-size:12px;color:#cbd5e1">म्याच प्रकार (Format):</label>
+    <select id="pHostVs" onchange="onPlayerVsChanged()">
+      <option value="1v1">⚔️ 1v1 (2 Slots)</option>
+      <option value="2v2">⚔️ 2v2 (4 Slots)</option>
+      <option value="3v3">⚔️ 3v3 (6 Slots)</option>
+      <option value="4v4">⚔️ 4v4 (8 Slots)</option>
+      <option value="6v6">⚔️ 6v6 (12 Slots)</option>
+      <option value="BR Match">🗺️ BR Match (Max 48 Slots)</option>
+    </select>
+    <label style="font-size:12px;color:#38bdf8">👥 Total Slots (CS Max 12 / BR Max 48):</label>
+    <input id="pHostSlots" type="number" min="2" max="48" value="2" oninput="clampPlayerSlots()">
     <label style="font-size:12px;color:#cbd5e1">💰 Entry Fee प्रति खेलाडी (रु) [Free को लागि 0]:</label>
     <input id="pHostFee" type="number" min="0" placeholder="Entry Fee (e.g. 0, 5, 10)">
+    <label style="font-size:12px;color:#facc15;font-weight:bold">🏆 Prize Pool (प्राइज कति राख्ने / के राख्ने?):</label>
+    <input id="pHostPrize" type="text" placeholder="प्राइज रकम वा विवरण लेख्नुहोस् (e.g. 10, 20, 50)">
+    <div class="rule-notice" style="margin-top:8px;margin-bottom:8px;background:rgba(56,189,248,0.1);border-color:#38bdf8;color:#bae6fd">
+      ℹ️ <b>Room ID र Password सूचना:</b> सुरुमा Room ID र Password हाल्नु पर्दैन। स्लट भरिएपछि / जोइन रिक्वेस्ट आएपछि मात्र Room ID र Password सेट गर्न मिल्ने बनाइनेछ।
+    </div>
     <label style="font-size:12px;color:#cbd5e1">🛡️ Gloo Wall / Ammo:</label>
     <select id="pHostWall">
       <option value="Unlimited Wall">Unlimited Gloo Wall</option>
@@ -621,6 +847,273 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
   </div>
 </div>
 
+
+<div id="playerChatModalOverlay" class="custom-modal-overlay">
+  <div class="custom-modal" style="border-color:#38bdf8">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252b45;padding-bottom:8px;">
+      <div>
+        <div class="modal-title" style="color:#38bdf8;margin-bottom:2px" id="chatTargetName">💬 Player Chat</div>
+        <div id="chatTargetStatus" style="font-size:11px;color:#94a3b8">○ Offline</div>
+      </div>
+      <button onclick="closePlayerChat()" style="background:#1e293b;border:none;color:#fff;padding:6px 10px;border-radius:8px;font-weight:bold">✖</button>
+    </div>
+
+    <div class="quick-invite-row" style="margin-top:8px">
+      <button type="button" class="quick-chip" onclick="sendQuickChallenge('⚔️ आऊ 1v1 Versus खेलम!')">⚔️ 1v1 खेलम</button>
+      <button type="button" class="quick-chip" onclick="sendQuickChallenge('🔥 आऊ CS Custom खेलम!')">🔥 CS खेलम</button>
+      <button type="button" class="quick-chip" onclick="sendQuickChallenge('🎮 गेम खेलम रेडी छौ?')">🎮 गेम खेलम</button>
+      <button type="button" class="quick-chip" onclick="sendQuickChallenge('🔑 Room ID र Password पठाऊ है!')">🔑 Room ID पठाऊ</button>
+    </div>
+
+    <div id="playerChatMessages" class="chat-messages-box">
+      <div class="empty">कुराकानी सुरु गर्नुहोस्...</div>
+    </div>
+
+    <form onsubmit="event.preventDefault(); sendPlayerChatMessage();" style="display:flex;gap:8px;align-items:center;margin-top:6px;">
+      <input id="playerChatInput" type="text" placeholder="मेसेज लेख्नुहोस् (e.g. आऊ 1v1 खेलम)..." style="margin:0;flex:1" autocomplete="off">
+      <button type="submit" class="btn" style="width:auto;margin:0;padding:12px 16px;background:#16a34a">📤 SEND</button>
+    </form>
+  </div>
+</div>
+
+
+<script>
+const DAILY_STREAK_REWARDS = [20, 40, 60, 80, 100, 120, 140];
+const SPIN_PRIZE_POOL = [50, 10, 20, 60];
+const VOUCHER_COSTS = {
+  CS: { cost: 120, title: "CS Rank Matches भाउचर", codePrefix: "CS-RANK" },
+  BR: { cost: 200, title: "BR Rank Matches भाउचर", codePrefix: "BR-RANK" }
+};
+const COIN_TO_RUPEE_RATE = 10; // 10 Coins = रु 1
+
+let currentUserCoins = 0;
+let currentStreakDay = 0;
+let lastStreakClaimDate = "";
+let lastSpinDate = "";
+let currentWheelAngle = 0;
+let isSpinningWheel = false;
+let userVouchers = [];
+
+function getLocalDateKey(offsetDays = 0){
+  const d = new Date(Date.now() + offsetDays * 86400000);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function renderRewardsUI(){
+  const coinsEl = document.getElementById("myCoins");
+  const wCoinsEl = document.getElementById("walletPageCoins");
+  if(coinsEl) coinsEl.innerText = Number(currentUserCoins || 0);
+  if(wCoinsEl) wCoinsEl.innerText = Number(currentUserCoins || 0);
+
+  const todayKey = getLocalDateKey(0);
+  const yesterdayKey = getLocalDateKey(-1);
+
+  let effectiveStreak = Number(currentStreakDay || 0);
+  if(lastStreakClaimDate && lastStreakClaimDate !== todayKey && lastStreakClaimDate !== yesterdayKey){
+    effectiveStreak = 0;
+  }
+
+  const canClaimToday = (lastStreakClaimDate !== todayKey);
+  const nextStreakIndex = canClaimToday ? (effectiveStreak % 7) : Math.max(0, ((effectiveStreak - 1) % 7));
+  const nextClaimDayNumber = canClaimToday ? ((effectiveStreak % 7) + 1) : (((effectiveStreak - 1) % 7) + 1);
+  const nextRewardCoins = DAILY_STREAK_REWARDS[nextStreakIndex];
+
+  const streakLabel = document.getElementById("streakStatusLabel");
+  if(streakLabel){
+    streakLabel.innerText = `Streak: ${canClaimToday ? effectiveStreak : nextClaimDayNumber}/7 Days`;
+  }
+
+  const grid = document.getElementById("streakDaysGrid");
+  if(grid){
+    grid.innerHTML = "";
+    DAILY_STREAK_REWARDS.forEach((amt, idx) => {
+      const dayNum = idx + 1;
+      const box = document.createElement("div");
+      let cls = "streak-day";
+      let stText = "🔒";
+
+      if(!canClaimToday && dayNum <= nextClaimDayNumber){
+        cls += " claimed";
+        stText = "✅";
+      } else if(canClaimToday && dayNum <= effectiveStreak){
+        cls += " claimed";
+        stText = "✅";
+      } else if(canClaimToday && dayNum === nextClaimDayNumber){
+        cls += " today-ready";
+        stText = "आज";
+      }
+
+      box.className = cls;
+      box.innerHTML = `<span class="d-num">Day ${dayNum}</span><span class="d-coins">+${amt}</span><span class="d-st">${stText}</span>`;
+      grid.appendChild(box);
+    });
+  }
+
+  const claimBtn = document.getElementById("claimDailyBonusBtn");
+  if(claimBtn){
+    if(canClaimToday){
+      claimBtn.disabled = false;
+      claimBtn.innerText = `🪙 CLAIM DAY ${nextClaimDayNumber} BONUS (+${nextRewardCoins} Coins)`;
+    } else {
+      claimBtn.disabled = true;
+      claimBtn.innerText = `✅ आजको Bonus Claim भइसक्यो (भोलि फेरि आउनुहोस्)`;
+    }
+  }
+
+  const spinBtn = document.getElementById("dailySpinBtn");
+  const canSpinToday = (lastSpinDate !== todayKey);
+  if(spinBtn){
+    spinBtn.disabled = !canSpinToday || isSpinningWheel;
+    spinBtn.innerText = canSpinToday ? "🎡 SPIN NOW (1 Free / Day)" : "✅ आजको Spin सकियो (भोलि फेरि आउनुहोस्)";
+  }
+
+  const csList = userVouchers.filter(v => v.type === "CS");
+  const brList = userVouchers.filter(v => v.type === "BR");
+  const csTxt = document.getElementById("csVoucherCountText");
+  const brTxt = document.getElementById("brVoucherCountText");
+  if(csTxt) csTxt.innerHTML = `तपाईंसँग भएको भाउचर: <b>${csList.length}</b>`;
+  if(brTxt) brTxt.innerHTML = `तपाईंसँग भएको भाउचर: <b>${brList.length}</b>`;
+
+  const vBox = document.getElementById("claimedVouchersList");
+  if(vBox){
+    if(!userVouchers.length){
+      vBox.innerHTML = `<span style="color:#94a3b8">अहिलेसम्म कुनै Match Voucher क्लेम गर्नुभएको छैन।</span>`;
+    } else {
+      vBox.innerHTML = `<b style="color:#38bdf8">🎟️ मेरा भाउचरहरू:</b> ` + userVouchers.slice().reverse().slice(0, 6).map(v =>
+        `<span style="display:inline-block;background:#1e293b;border:1px solid #334155;padding:3px 8px;border-radius:6px;margin:2px">${escapeHTML(v.type)} (${escapeHTML(v.code)})</span>`
+      ).join("");
+    }
+  }
+}
+
+function claimDailyStreakCoin(){
+  if(!currentUid) return;
+  const todayKey = getLocalDateKey(0);
+  if(lastStreakClaimDate === todayKey){
+    alert("तपाईंले आजको Daily Coins Bonus पहिले नै क्लेम गरिसक्नुभएको छ!");
+    return;
+  }
+
+  const yesterdayKey = getLocalDateKey(-1);
+  let baseStreak = Number(currentStreakDay || 0);
+  if(lastStreakClaimDate && lastStreakClaimDate !== yesterdayKey){
+    baseStreak = 0;
+  }
+
+  const nextStreak = (baseStreak % 7) + 1;
+  const rewardCoins = DAILY_STREAK_REWARDS[nextStreak - 1];
+  const updatedCoins = Number(currentUserCoins || 0) + rewardCoins;
+
+  db.ref("users/" + currentUid).update({
+    coins: updatedCoins,
+    streakDay: nextStreak,
+    lastStreakClaimDate: todayKey
+  }).then(()=>{
+    addHistory(currentUid, 0, `Daily Streak Day ${nextStreak} Bonus (+${rewardCoins} Coins)`);
+    triggerNotification("🪙 Daily Coins Claimed!", `Day ${nextStreak} बाट तपाईंले +${rewardCoins} Coins पाउनुभयो!`);
+  });
+}
+
+function spinDailyCoinWheel(){
+  if(!currentUid || isSpinningWheel) return;
+  const todayKey = getLocalDateKey(0);
+  if(lastSpinDate === todayKey){
+    alert("तपाईंले आजको Daily Spin गरिसक्नुभएको छ! भोलि फेरि प्रयास गर्नुहोस्।");
+    return;
+  }
+
+  isSpinningWheel = true;
+  renderRewardsUI();
+
+  const prizeIndex = Math.floor(Math.random() * SPIN_PRIZE_POOL.length);
+  const wonCoins = SPIN_PRIZE_POOL[prizeIndex];
+  const targetSliceCenter = prizeIndex * 90 + 45;
+  const extraSpins = 360 * 5;
+  currentWheelAngle = currentWheelAngle + extraSpins + (360 - (currentWheelAngle % 360)) - targetSliceCenter;
+
+  const wheelEl = document.getElementById("spinWheelDisc");
+  if(wheelEl){
+    wheelEl.style.transform = `rotate(${currentWheelAngle}deg)`;
+  }
+
+  const resEl = document.getElementById("spinResultText");
+  if(resEl) resEl.innerText = "🎡 स्पिन घुम्दैछ...";
+
+  setTimeout(() => {
+    const updatedCoins = Number(currentUserCoins || 0) + wonCoins;
+    db.ref("users/" + currentUid).update({
+      coins: updatedCoins,
+      lastSpinDate: todayKey
+    }).then(() => {
+      addHistory(currentUid, 0, `Daily Spin Reward (+${wonCoins} Coins)`);
+      if(resEl) resEl.innerText = `🎉 बधाई छ! तपाईंले +${wonCoins} Coins जित्नुभयो!`;
+      triggerNotification("🎡 Daily Spin Won!", `स्पिनबाट तपाईंले +${wonCoins} Coins पाउनुभयो!`);
+      isSpinningWheel = false;
+      renderRewardsUI();
+    });
+  }, 2700);
+}
+
+function convertCoinsToRupees(){
+  if(!currentUid) return;
+  const availCoins = Number(currentUserCoins || 0);
+  if(availCoins < COIN_TO_RUPEE_RATE){
+    alert(`कम्तिमा ${COIN_TO_RUPEE_RATE} Coins भएपछि मात्र रु १ मा बदल्न मिल्छ! (हाल: ${availCoins} Coins)`);
+    return;
+  }
+
+  const convertibleRupees = Math.floor(availCoins / COIN_TO_RUPEE_RATE);
+  const usedCoins = convertibleRupees * COIN_TO_RUPEE_RATE;
+  const remainingCoins = availCoins - usedCoins;
+
+  if(!confirm(`${usedCoins} Coins लाई रु ${convertibleRupees} मा बदल्ने हो? (बाँकी ${remainingCoins} Coins रहनेछ)`)){
+    return;
+  }
+
+  db.ref("users/" + currentUid + "/coins").set(remainingCoins);
+  db.ref("users/" + currentUid + "/points").transaction(cur => Number(cur || 0) + convertibleRupees);
+  addHistory(currentUid, convertibleRupees, `Converted ${usedCoins} Coins to रु ${convertibleRupees}`);
+  alert(`✅ ${usedCoins} Coins बाट रु ${convertibleRupees} तपाईंको ब्यालेन्समा थपियो!`);
+}
+
+function claimMatchVoucher(type){
+  if(!currentUid) return;
+  const cfg = VOUCHER_COSTS[type];
+  if(!cfg) return;
+
+  const availCoins = Number(currentUserCoins || 0);
+  if(availCoins < cfg.cost){
+    alert(`❌ ${cfg.title} क्लेम गर्न ${cfg.cost} Coins चाहिन्छ! तपाईंको खातामा ${availCoins} Coins मात्र छ।`);
+    return;
+  }
+
+  if(!confirm(`${cfg.title} (${cfg.cost} Coins) क्लेम गर्ने हो?`)){
+    return;
+  }
+
+  const nextCoins = availCoins - cfg.cost;
+  const voucherCode = `${cfg.codePrefix}-${Math.floor(1000 + Math.random() * 9000)}`;
+  const voucherObj = {
+    id: Date.now().toString(),
+    type: type,
+    title: cfg.title,
+    cost: cfg.cost,
+    code: voucherCode,
+    claimedAt: new Date().toLocaleString()
+  };
+
+  db.ref("users/" + currentUid + "/coins").set(nextCoins);
+  db.ref("vouchers/" + currentUid).push(voucherObj);
+  addHistory(currentUid, 0, `Claimed ${cfg.title} [${voucherCode}] (-${cfg.cost} Coins)`);
+  alert(`🎟️ ${cfg.title} सफलतापूर्वक क्लेम भयो!
+कोड: ${voucherCode}`);
+}
+</script>
+
+
 <!-- ================= 4. COMPUTER (ADMIN) DASHBOARD ================= -->
 <div id="adminDashboard" style="display:none">
   <div class="header">
@@ -638,13 +1131,14 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
       <div class="admin-stat"><h2 id="adminPendingCount">0</h2><p>Pending Dep</p></div>
     </div>
 
-    <!-- 📢 ADMIN BROADCAST MESSAGE PANEL -->
+    <!-- 📢 ADMIN BROADCAST MESSAGE & LIVE SOUND ALERT PANEL -->
     <div class="add-box" style="border:1px solid #9333ea; margin-bottom:16px;">
-      <h3 style="color:#c084fc">📢 Send Broadcast Announcement to All Users (सबै युजरलाई सूचना पठाउने)</h3>
-      <textarea id="adminBroadcastInput" rows="3" placeholder="सबै युजरहरूको होमपेजमा देखाउने महत्त्वपूर्ण सूचना वा मेसेज यहाँ लेख्नुहोस्..." style="margin-top:8px;"></textarea>
-      <div style="display:flex; gap:10px; margin-top:8px;">
-        <button class="btn" style="background:#9333ea; flex:1;" onclick="sendBroadcastMessage()">🚀 PUBLISH BROADCAST</button>
-        <button class="btn" style="background:#dc2626; flex:1;" onclick="clearBroadcastMessage()">🗑️ CLEAR / HIDE NOTICE</button>
+      <h3 style="color:#c084fc">📢 Send Broadcast & Live Sound Alert to All Players (सबैको फोनमा आवाजसहित मेसेज पठाउने)</h3>
+      <textarea id="adminBroadcastInput" rows="3" placeholder="सबै प्लेयरहरूको फोनमा टक्क आवाज र नोटिफिकेसनसहित पठाउने अपडेट/मेसेज यहाँ लेख्नुहोस्..." style="margin-top:8px;"></textarea>
+      <div style="display:flex; gap:10px; margin-top:8px; flex-wrap:wrap;">
+        <button class="btn" style="background:#9333ea; flex:1;" onclick="sendBroadcastMessage()">🔔 SEND SOUND ALERT + NOTICE</button>
+        <button class="btn" style="background:#0284c7; flex:1;" onclick="sendQuickPingAlert()">⚡ TEST PING ALL PHONES</button>
+        <button class="btn" style="background:#dc2626; flex:1;" onclick="clearBroadcastMessage()">🗑️ HIDE NOTICE</button>
       </div>
     </div>
 
@@ -754,10 +1248,11 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
       <div class="vs-btn-group" id="adminVsPills">
         <span class="vs-btn" onclick="selectAdminVs('1v1', 2, this)">⚔️ 1v1</span>
         <span class="vs-btn" onclick="selectAdminVs('2v2', 4, this)">⚔️ 2v2</span>
+        <span class="vs-btn" onclick="selectAdminVs('3v3', 6, this)">⚔️ 3v3</span>
         <span class="vs-btn active-vs" onclick="selectAdminVs('4v4', 8, this)">⚔️ 4v4</span>
         <span class="vs-btn" onclick="selectAdminVs('6v6', 12, this)">⚔️ 6v6</span>
-        <span class="vs-btn" onclick="selectAdminVs('BR Solo', 48, this)">🗺️ Solo</span>
-        <span class="vs-btn" onclick="selectAdminVs('BR Squad', 48, this)">🗺️ Squad</span>
+        <span class="vs-btn" onclick="selectAdminVs('BR Solo', 48, this)">🗺️ Solo (Max 48)</span>
+        <span class="vs-btn" onclick="selectAdminVs('BR Squad', 48, this)">🗺️ Squad (Max 48)</span>
       </div>
       <input id="newGameTitle" placeholder="टुर्नामेन्ट शीर्षक">
       <div style="background:#080b16;padding:12px;border-radius:10px;margin:8px 0;border:1px solid #252b45">
@@ -788,7 +1283,7 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
       <input id="newFee" type="number" min="0" placeholder="Entry Fee (रु) [0 भए Free Entry]" oninput="handleAdminFeeInput()">
       <label style="font-size:12px;color:#cbd5e1;display:block">प्राइज पूल (रु):</label>
       <input id="newPrize" type="number" min="0" placeholder="Prize Pool (रु)">
-      <input id="newSlots" type="number" min="1" placeholder="Total Slots">
+      <input id="newSlots" type="number" min="1" max="48" placeholder="Total Slots (CS Max 12 / BR Max 48)" oninput="clampAdminSlots()">
       <button class="btn" style="background:#16a34a" onclick="addTournament()">➕ PUBLISH TOURNAMENT</button>
     </div>
   </div>
@@ -906,20 +1401,48 @@ let onlineReports = [];
 let onlineQrRequests = [];
 let lastKnownPoints = null;
 
+let sharedAudioCtx = null;
+
+function unlockAudioContext() {
+  try {
+    if (!sharedAudioCtx) {
+      sharedAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (sharedAudioCtx.state === "suspended") {
+      sharedAudioCtx.resume();
+    }
+  } catch (e) {}
+}
+
+document.addEventListener("touchstart", unlockAudioContext, { passive: true });
+document.addEventListener("click", unlockAudioContext, { passive: true });
+
 function playBeepSound() {
   try {
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(800, audioCtx.currentTime);
-    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
-    osc.start();
-    osc.stop(audioCtx.currentTime + 0.4);
+    if (navigator.vibrate) {
+      navigator.vibrate([250, 100, 300]);
+    }
+    unlockAudioContext();
+    const audioCtx = sharedAudioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+
+    // Crisp double-chime notification tone (Ding-Dong!)
+    const notes = [880, 1174.66]; // A5 -> D6
+    notes.forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now + i * 0.16);
+      gain.gain.setValueAtTime(0.001, now + i * 0.16);
+      gain.gain.exponentialRampToValueAtTime(0.45, now + i * 0.16 + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.16 + 0.35);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + i * 0.16);
+      osc.stop(now + i * 0.16 + 0.36);
+    });
   } catch (e) {
-    console.log("Audio play error");
+    console.log("Audio play error", e);
   }
 }
 
@@ -945,14 +1468,36 @@ db.ref("adminSettings/email").on("value", snap => {
 function triggerNotification(title, msg){
   playBeepSound();
   const banner = document.getElementById("notifyBanner");
-  document.getElementById("notifyText").innerHTML = `<b>${title}</b>: ${msg}`;
-  banner.style.display = "flex";
-
-  if("Notification" in window && Notification.permission === "granted"){
-    new Notification(title, { body: msg, icon: "🎮" });
+  if(banner){
+    document.getElementById("notifyText").innerHTML = `🔔 <b>${escapeHTML(title)}</b>: ${escapeHTML(msg)}`;
+    banner.style.display = "flex";
+    clearTimeout(window._notifyBannerTimer);
+    window._notifyBannerTimer = setTimeout(()=>{ banner.style.display = "none"; }, 8000);
   }
 
-  setTimeout(()=>{ banner.style.display = "none"; }, 6000);
+  if("Notification" in window && Notification.permission === "granted"){
+    try {
+      new Notification(title, {
+        body: msg,
+        vibrate: [250, 100, 300],
+        tag: "game-esports-alert-" + Date.now()
+      });
+    } catch (e) {}
+  }
+}
+
+function enableSoundAndAlerts(){
+  unlockAudioContext();
+  playBeepSound();
+  if("Notification" in window && Notification.permission !== "granted"){
+    Notification.requestPermission().then(perm => {
+      if(perm === "granted"){
+        triggerNotification("🔔 Alerts Active!", "अब एडमिनको हरेक अपडेटमा आवाज र नोटिफिकेसन आउनेछ!");
+      }
+    });
+  } else {
+    triggerNotification("🔊 Sound Test OK!", "नोटिफिकेसन आवाज र भाइब्रेसन सुचारु छ!");
+  }
 }
 
 function hideNotification(){
@@ -965,18 +1510,21 @@ if("Notification" in window && Notification.permission !== "granted"){
 
 function toggleAuthMode(mode){
   authMode = mode;
+  const passEl = document.getElementById("userPassword");
   if(mode === "register"){
     document.getElementById("tabRegBtn").classList.add("active-tab");
     document.getElementById("tabLoginBtn").classList.remove("active-tab");
     document.getElementById("regExtra").style.display = "block";
     document.getElementById("forgotBox").style.display = "none";
     document.getElementById("authActionBtn").innerText = "📝 REGISTER & CLAIM रु ५ BONUS";
+    if(passEl) passEl.setAttribute("autocomplete", "new-password");
   } else {
     document.getElementById("tabLoginBtn").classList.add("active-tab");
     document.getElementById("tabRegBtn").classList.remove("active-tab");
     document.getElementById("regExtra").style.display = "none";
     document.getElementById("forgotBox").style.display = "block";
     document.getElementById("authActionBtn").innerText = "🔐 LOGIN";
+    if(passEl) passEl.setAttribute("autocomplete", "current-password");
   }
 }
 
@@ -1092,10 +1640,7 @@ auth.onAuthStateChanged(user => {
       } else {
         currentUid = user.uid;
         currentEmail = user.email;
-        db.ref("users/" + currentUid).update({
-          status: "active",
-          lastActive: new Date().toLocaleString()
-        });
+        setupUserPresence(currentUid);
 
         listenToUserData(currentUid);
         openApp();
@@ -1109,6 +1654,155 @@ auth.onAuthStateChanged(user => {
     document.getElementById("adminLogin").style.display = "none";
     document.getElementById("login").style.display = "flex";
   }
+});
+
+let presenceHeartbeatTimer = null;
+let presenceWatchdogTimer = null;
+const ONLINE_TIMEOUT_MS = 40000; // 40 seconds without active heartbeat = Offline
+
+function isPlayerActuallyOnline(u){
+  if(!u) return false;
+  if(u.status !== "active") return false;
+  const ts = Number(u.lastActiveTs || 0);
+  if(!ts) return false;
+  return (Date.now() - ts) <= ONLINE_TIMEOUT_MS;
+}
+
+function formatElapsedDuration(elapsedMs){
+  const sec = Math.max(1, Math.floor(elapsedMs / 1000));
+  if(sec < 60) return `${sec}s अगाडि`;
+  const min = Math.floor(sec / 60);
+  if(min < 60) return `${min}m अगाडि`;
+  const hr = Math.floor(min / 60);
+  if(hr < 24) return `${hr}h अगाडि`;
+  const day = Math.floor(hr / 24);
+  return `${day}d अगाडि`;
+}
+
+function getPresenceDetail(u){
+  if(!u) return { online: false, label: "Offline" };
+  const now = Date.now();
+  const lastTs = Number(u.lastActiveTs || 0);
+  const isActuallyOn = isPlayerActuallyOnline(u);
+
+  if(isActuallyOn){
+    const activeAgoSec = lastTs ? Math.max(0, Math.floor((now - lastTs) / 1000)) : 0;
+    return {
+      online: true,
+      label: activeAgoSec <= 3 ? "Active Now" : `Active (${activeAgoSec}s ago)`
+    };
+  }
+
+  // Offline: calculate how many seconds/minutes ago they went offline
+  const offTs = Number(u.offlineSinceTs || 0);
+  let refTs = 0;
+  if(u.status === "offline" && offTs > 0){
+    refTs = offTs;
+  } else if(lastTs > 0){
+    // If they didn't trigger offline event cleanly, they became stale after ONLINE_TIMEOUT_MS
+    refTs = (u.status === "active") ? (lastTs + ONLINE_TIMEOUT_MS) : lastTs;
+  }
+
+  if(refTs > 0){
+    const elapsed = Math.max(1000, now - refTs);
+    return {
+      online: false,
+      label: `Offline (${formatElapsedDuration(elapsed)})`
+    };
+  }
+  return { online: false, label: "Offline" };
+}
+
+function setUserOnlineState(uid, state){
+  if(!uid) return;
+  const nowTs = Date.now();
+  const payload = {
+    status: state,
+    lastActiveTs: nowTs,
+    lastActive: new Date(nowTs).toLocaleString()
+  };
+  if(state === "offline"){
+    payload.offlineSinceTs = nowTs;
+  } else {
+    payload.offlineSinceTs = null;
+  }
+  db.ref("users/" + uid).update(payload);
+}
+
+function setupUserPresence(uid){
+  if(!uid) return;
+  const userStatusRef = db.ref("users/" + uid);
+  const connectedRef = db.ref(".info/connected");
+
+  connectedRef.on("value", snap => {
+    if(snap.val() === true){
+      userStatusRef.onDisconnect().update({
+        status: "offline",
+        offlineSinceTs: firebase.database.ServerValue.TIMESTAMP,
+        lastActive: new Date().toLocaleString()
+      });
+      if(document.visibilityState === "visible" && !document.hidden){
+        setUserOnlineState(uid, "active");
+      } else {
+        setUserOnlineState(uid, "offline");
+      }
+    } else {
+      // Mobile data off or network lost locally
+      renderLeaderboard();
+    }
+  });
+
+  if(presenceHeartbeatTimer) clearInterval(presenceHeartbeatTimer);
+  presenceHeartbeatTimer = setInterval(() => {
+    if(!currentUid) return;
+    if(document.visibilityState === "visible" && !document.hidden && navigator.onLine){
+      setUserOnlineState(currentUid, "active");
+    } else {
+      setUserOnlineState(currentUid, "offline");
+    }
+  }, 15000);
+
+  // Re-evaluate every 1 second for live seconds-ago counters & instant stale-offline detection
+  if(presenceWatchdogTimer) clearInterval(presenceWatchdogTimer);
+  presenceWatchdogTimer = setInterval(() => {
+    renderLeaderboard();
+    if(activeChatTargetUid){
+      updateChatModalHeaderStatus();
+    }
+    if(document.getElementById("adminDashboard") && document.getElementById("adminDashboard").style.display === "block"){
+      displayAdminOnlinePlayers();
+      displayAdminOfflinePlayers();
+    }
+  }, 1000);
+}
+
+document.addEventListener("visibilitychange", () => {
+  if(!currentUid) return;
+  if(document.visibilityState === "hidden" || document.hidden){
+    setUserOnlineState(currentUid, "offline");
+  } else if(document.visibilityState === "visible"){
+    setUserOnlineState(currentUid, "active");
+  }
+});
+
+window.addEventListener("pagehide", () => {
+  if(currentUid) setUserOnlineState(currentUid, "offline");
+});
+
+window.addEventListener("beforeunload", () => {
+  if(currentUid) setUserOnlineState(currentUid, "offline");
+});
+
+window.addEventListener("offline", () => {
+  if(currentUid) setUserOnlineState(currentUid, "offline");
+  renderLeaderboard();
+});
+
+window.addEventListener("online", () => {
+  if(currentUid && document.visibilityState === "visible"){
+    setUserOnlineState(currentUid, "active");
+  }
+  renderLeaderboard();
 });
 
 function listenToUserData(uid){
@@ -1150,7 +1844,19 @@ function listenToUserData(uid){
       }
       document.getElementById("editUserIgn").value = data.ign || "";
       document.getElementById("editUserUid").value = data.gameUid || "";
+
+      currentUserCoins = Number(data.coins || 0);
+      currentStreakDay = Number(data.streakDay || 0);
+      lastStreakClaimDate = data.lastStreakClaimDate || "";
+      lastSpinDate = data.lastSpinDate || "";
+      renderRewardsUI();
     }
+  });
+
+  db.ref("vouchers/" + uid).on("value", snap => {
+    const val = snap.val();
+    userVouchers = val ? Object.values(val) : [];
+    renderRewardsUI();
   });
 
   db.ref("qrRequests/" + uid).on("value", snap => {
@@ -1175,8 +1881,19 @@ function listenToUserData(uid){
   });
 
   db.ref("history/" + uid).on("value", snap => {
-    onlineHistory = snap.val() || [];
+    const val = snap.val();
+    onlineHistory = Array.isArray(val) ? val : (val ? Object.values(val) : []);
     updateHistory();
+  });
+
+  db.ref("chatNotifications/" + uid).on("value", snap => {
+    const notif = snap.val();
+    if(!notif || !notif.id) return;
+    if(lastNotifiedChatId === notif.id) return;
+    lastNotifiedChatId = notif.id;
+    if(activeChatTargetUid !== notif.fromUid){
+      triggerNotification("💬 " + (notif.fromName || "Player"), notif.text);
+    }
   });
 }
 
@@ -1249,6 +1966,25 @@ function initGlobalListeners(){
       noticeBox.style.display = "block";
     } else {
       noticeBox.style.display = "none";
+    }
+  });
+
+  // 🔔 Live Global Admin Update Listener (Triggers sound + notification on ALL players' phones)
+  let initialAlertLoaded = false;
+  let lastSeenGlobalAlertId = localStorage.getItem("lastSeenGlobalAlertId") || "";
+  db.ref("globalAlerts").on("value", snap => {
+    const alertData = snap.val();
+    if(!alertData || !alertData.id) return;
+    if(!initialAlertLoaded){
+      initialAlertLoaded = true;
+      lastSeenGlobalAlertId = String(alertData.id);
+      localStorage.setItem("lastSeenGlobalAlertId", lastSeenGlobalAlertId);
+      return;
+    }
+    if(String(alertData.id) !== lastSeenGlobalAlertId){
+      lastSeenGlobalAlertId = String(alertData.id);
+      localStorage.setItem("lastSeenGlobalAlertId", lastSeenGlobalAlertId);
+      triggerNotification(alertData.title || "📢 Admin Update!", alertData.message || "नयाँ अपडेट आएको छ!");
     }
   });
 }
@@ -1344,30 +2080,188 @@ function setVsFilter(vsFormat, btn){
   renderTournaments();
 }
 
+
+const MATCH_EXPIRY_MS = 24 * 60 * 60 * 1000; // 24 hours
+let activeHubModeTab = "CS"; // "CS" or "BR"
+let tournamentsHubOpen = true;
+
+function isTournamentExpired(t){
+  if(!t) return false;
+  const createdAt = Number(t.createdAt || t.id || 0);
+  if(!createdAt) return false;
+  return (Date.now() - createdAt) >= MATCH_EXPIRY_MS;
+}
+
+function getRemainingHoursLabel(t){
+  const createdAt = Number(t.createdAt || t.id || 0);
+  if(!createdAt) return "24h भित्र";
+  const remMs = Math.max(0, (createdAt + MATCH_EXPIRY_MS) - Date.now());
+  const remHrs = Math.ceil(remMs / (60 * 60 * 1000));
+  return `${remHrs}h बाँकी`;
+}
+
+function enforceSlotLimit(mode, requestedSlots){
+  const n = Math.max(2, Number(requestedSlots || 2));
+  if(mode === "BR"){
+    return Math.min(48, n);
+  }
+  return Math.min(12, n); // CS max 12 slots
+}
+
+function clampPlayerSlots(){
+  const mode = document.getElementById("pHostMode").value;
+  const inp = document.getElementById("pHostSlots");
+  const maxAllowed = mode === "BR" ? 48 : 12;
+  let val = Number(inp.value || 2);
+  if(val > maxAllowed){
+    val = maxAllowed;
+    alert(mode === "BR" ? "BR टुर्नामेन्टमा अधिकतम ४८ जना (48 Slots) मात्र राख्न पाइन्छ!" : "CS टुर्नामेन्टमा अधिकतम १२ जना (12 Slots) मात्र राख्न पाइन्छ!");
+  }
+  if(val < 2) val = 2;
+  inp.value = val;
+}
+
+function onPlayerModeChanged(){
+  const mode = document.getElementById("pHostMode").value;
+  const vsSel = document.getElementById("pHostVs");
+  const slotsInp = document.getElementById("pHostSlots");
+  if(mode === "BR"){
+    vsSel.value = "BR Match";
+    slotsInp.value = 48;
+  } else {
+    if(vsSel.value === "BR Match") vsSel.value = "1v1";
+    const map = { "1v1": 2, "2v2": 4, "3v3": 6, "4v4": 8, "6v6": 12 };
+    slotsInp.value = map[vsSel.value] || 2;
+  }
+  clampPlayerSlots();
+}
+
+function onPlayerVsChanged(){
+  const mode = document.getElementById("pHostMode").value;
+  const vs = document.getElementById("pHostVs").value;
+  const slotsInp = document.getElementById("pHostSlots");
+  if(vs === "BR Match" || mode === "BR"){
+    slotsInp.value = 48;
+  } else {
+    const map = { "1v1": 2, "2v2": 4, "3v3": 6, "4v4": 8, "6v6": 12 };
+    slotsInp.value = map[vs] || 2;
+  }
+  clampPlayerSlots();
+}
+
+function clampAdminSlots(){
+  const mode = document.getElementById("newModeSelect").value;
+  const inp = document.getElementById("newSlots");
+  const maxAllowed = mode === "BR" ? 48 : 12;
+  let val = Number(inp.value || 0);
+  if(val > maxAllowed){
+    inp.value = maxAllowed;
+    alert(mode === "BR" ? "BR टुर्नामेन्टमा अधिकतम ४८ जना (48 Slots) मात्र राख्न पाइन्छ!" : "CS टुर्नामेन्टमा अधिकतम १२ जना (12 Slots) मात्र राख्न पाइन्छ!");
+  }
+}
+
+function toggleTournamentsHubBox(){
+  tournamentsHubOpen = !tournamentsHubOpen;
+  const body = document.getElementById("homeTournamentsHubBody");
+  const btn = document.getElementById("toggleTournamentsHubBtn");
+  if(body){
+    if(tournamentsHubOpen) body.classList.add("open-hub");
+    else body.classList.remove("open-hub");
+  }
+  if(btn){
+    btn.innerText = tournamentsHubOpen ? "🔼 लिस्ट लुकाउनुहोस्" : "📂 टुर्नामेन्ट लिस्ट खोल्नुहोस्";
+  }
+}
+
+function switchHubModeTab(mode){
+  activeHubModeTab = mode;
+  ["hubTabCS", "pageTabCS"].forEach(id => {
+    const el = document.getElementById(id);
+    if(el){
+      if(mode === "CS") el.classList.add("active-cs");
+      else el.classList.remove("active-cs");
+    }
+  });
+  ["hubTabBR", "pageTabBR"].forEach(id => {
+    const el = document.getElementById(id);
+    if(el){
+      if(mode === "BR") el.classList.add("active-br");
+      else el.classList.remove("active-br");
+    }
+  });
+  renderTournaments();
+}
+
+function buildGroupedModeBoxesHtml(items, mode){
+  if(!items.length){
+    return `<div class="empty">हाल ${escapeHTML(mode)} टुर्नामेन्ट उपलब्ध छैनन्</div>`;
+  }
+
+  const formatGroups = mode === "CS"
+    ? [
+        { key: "1v1", label: "⚔️ 1v1 बक्स (Max 2 Slots)" },
+        { key: "2v2", label: "⚔️ 2v2 बक्स (Max 4 Slots)" },
+        { key: "3v3", label: "⚔️ 3v3 बक्स (Max 6 Slots)" },
+        { key: "4v4", label: "⚔️ 4v4 बक्स (Max 8 Slots)" },
+        { key: "6v6", label: "⚔️ 6v6 बक्स (Max 12 Slots)" }
+      ]
+    : [
+        { key: "BR Solo", label: "🗺️ BR Solo बक्स (Max 48 Slots)" },
+        { key: "BR Squad", label: "🗺️ BR Squad बक्स (Max 48 Slots)" },
+        { key: "BR Match", label: "🗺️ BR Custom / Match बक्स (Max 48 Slots)" }
+      ];
+
+  const wrap = document.createElement("div");
+
+  formatGroups.forEach(fg => {
+    const matching = items.filter(t => {
+      const f = t.vsFormat || "";
+      if(fg.key === "BR Match") return !["BR Solo", "BR Squad"].includes(f);
+      return f === fg.key;
+    });
+
+    const box = document.createElement("div");
+    box.className = "format-section-box";
+    box.innerHTML = `
+      <div class="format-section-title">
+        <span>${escapeHTML(fg.label)}</span>
+        <span style="font-size:11px;color:#4ade80">${matching.length} Matches</span>
+      </div>
+    `;
+
+    if(!matching.length){
+      box.innerHTML += `<div style="font-size:12px;color:#64748b;padding:8px">यो बक्समा हाल कुनै म्याच छैन</div>`;
+    } else {
+      const grid = document.createElement("div");
+      grid.className = "tournament-grid";
+      matching.forEach(t => grid.appendChild(createTournamentCard(t)));
+      box.appendChild(grid);
+    }
+
+    wrap.appendChild(box);
+  });
+
+  return wrap.outerHTML;
+}
+
 function renderTournaments(){
   const list = document.getElementById("tournamentList");
   const home = document.getElementById("homeTournamentList");
   if(!list || !home) return;
-  list.innerHTML = ""; home.innerHTML = "";
 
   const filtered = onlineTournaments.filter(t => {
+    const notExpired = !isTournamentExpired(t);
     const isModelOpen = (t.status === "Open");
     const matchGame = (selectedGameCategory === "ALL") || (t.gameCategory === selectedGameCategory) || (t.game && t.game.includes(selectedGameCategory));
-    const matchMode = (selectedGameMode === "ALL") || (t.gameMode === selectedGameMode);
+    const matchModeFilter = (selectedGameMode === "ALL") || (t.gameMode === selectedGameMode);
     const matchVs = (selectedVsFormat === "ALL") || (t.vsFormat === selectedVsFormat) || (t.game && t.game.includes(selectedVsFormat));
-    return isModelOpen && matchGame && matchMode && matchVs;
+    return notExpired && isModelOpen && matchGame && matchModeFilter && matchVs;
   });
 
-  if(!filtered.length){
-    list.innerHTML = home.innerHTML = `<div class="empty">यो क्याटेगोरी/फर्म्याटमा हाल कुनै खुला (Open) प्रतियोगिता उपलब्ध छैन</div>`;
-    return;
-  }
-
-  filtered.forEach(t=>{
-    const card = createTournamentCard(t);
-    list.appendChild(card);
-    home.appendChild(card.cloneNode(true));
-  });
+  const modeMatches = filtered.filter(t => (t.gameMode || "CS") === activeHubModeTab);
+  const renderedHtml = buildGroupedModeBoxesHtml(modeMatches, activeHubModeTab);
+  list.innerHTML = renderedHtml;
+  home.innerHTML = renderedHtml;
 }
 
 function createTournamentCard(t){
@@ -1425,6 +2319,7 @@ function createTournamentCard(t){
     </div>
     <span class="status open">● OPEN</span>
     ${modeBadge} ${vsBadge}
+    <span class="expiry-pill">⏳ ${escapeHTML(getRemainingHoursLabel(t))}</span>
     <h3 style="margin-top:6px">${escapeHTML(t.game)}</h3>
     <div class="info">
       🎯 Game: <b>${escapeHTML(t.gameCategory || 'General')}</b> | ⚔️ Format: <b style="color:#34d399">${escapeHTML(t.vsFormat || 'Custom')}</b><br>
@@ -1479,9 +2374,9 @@ function confirmJoin(){
     return;
   }
 
-  // सशुल्क म्याच भए मात्र ब्यालेन्स काट्ने
+  // सशुल्क म्याच भए मात्र ब्यालेन्स काट्ने (Transaction सुरक्षित)
   if(fee > 0){
-    db.ref("users/" + currentUid + "/points").set(currentPoints - fee);
+    db.ref("users/" + currentUid + "/points").transaction(cur => Number(cur || 0) - fee);
     addHistory(currentUid, -fee, "Joined " + selectedTournament.game);
   } else {
     addHistory(currentUid, 0, "Joined FREE Match: " + selectedTournament.game);
@@ -1502,7 +2397,7 @@ function confirmJoin(){
   db.ref("registrations/" + currentUid).set(currentRegs);
 
   db.ref("tournaments/" + selectedTournament.id + "/joinedCount").transaction(val => {
-    const nextCount = (val || 1) + 1;
+    const nextCount = (val || 0) + 1;
     if(nextCount >= selectedTournament.slots){
       db.ref("tournaments/" + selectedTournament.id + "/status").set("Closed");
     }
@@ -1514,9 +2409,10 @@ function confirmJoin(){
 }
 
 function openCreateCustomModal(){
-  document.getElementById("pHostRoomId").value = "";
-  document.getElementById("pHostRoomPass").value = "";
-  document.getElementById("pHostFee").value = "";
+  const feeEl = document.getElementById("pHostFee");
+  const prizeEl = document.getElementById("pHostPrize");
+  if(feeEl) feeEl.value = "";
+  if(prizeEl) prizeEl.value = "";
   onPlayerGameSelected();
   document.getElementById("createCustomModalOverlay").style.display = "flex";
 }
@@ -1569,16 +2465,10 @@ function togglePlayerGunPill(gun, el){
 function submitPlayerCustomRoom(){
   const game = document.getElementById("pHostGame").value;
   const vs = document.getElementById("pHostVs").value;
-  const roomId = document.getElementById("pHostRoomId").value.trim();
-  const roomPass = document.getElementById("pHostRoomPass").value.trim();
   const fee = Number(document.getElementById("pHostFee").value || 0);
+  const rawPrizeInput = (document.getElementById("pHostPrize") ? document.getElementById("pHostPrize").value : "").trim();
   const wall = document.getElementById("pHostWall").value;
   const headshot = document.getElementById("pHostHeadshot").value;
-
-  if(!roomId || !roomPass){
-    alert("❌ कृपया आफ्नो Room ID र Password अनिवार्य लेख्नुहोस्!");
-    return;
-  }
 
   const userBal = Number((onlineUsers[currentUid] && onlineUsers[currentUid].points) || 0);
   if(fee > 0 && userBal < fee){
@@ -1589,32 +2479,36 @@ function submitPlayerCustomRoom(){
   }
 
   if(fee > 0){
-    db.ref("users/" + currentUid + "/points").set(userBal - fee);
+    db.ref("users/" + currentUid + "/points").transaction(cur => Number(cur || 0) - fee);
     addHistory(currentUid, -fee, `Hosted ${vs} Custom (${game})`);
   } else {
     addHistory(currentUid, 0, `Hosted FREE ${vs} Custom (${game})`);
   }
 
-  let slots = 2;
-  if(vs === "2v2") slots = 4;
-  if(vs === "4v4") slots = 8;
-  if(vs === "6v6") slots = 12;
+  const mode = document.getElementById("pHostMode") ? document.getElementById("pHostMode").value : (vs === "BR Match" ? "BR" : "CS");
+  const rawSlots = document.getElementById("pHostSlots") ? Number(document.getElementById("pHostSlots").value || 2) : 2;
+  const slots = enforceSlotLimit(mode, rawSlots);
 
-  // CS Custom मा दोब्बर प्राइज नियम (₹५ को १०, ₹१० को २०)
   let totalPrize = 0;
-  if(fee > 0){
+  if(rawPrizeInput !== ""){
+    const parsedNum = Number(rawPrizeInput);
+    totalPrize = !isNaN(parsedNum) ? parsedNum : rawPrizeInput;
+  } else if(fee > 0){
     totalPrize = fee * 2;
   }
 
   const gunsString = playerSelectedGuns.length ? playerSelectedGuns.join(", ") : "ALL GUNS";
+  const hostIgn = (onlineUsers[currentUid] && onlineUsers[currentUid].ign) || "Host";
+  const hostGameUid = (onlineUsers[currentUid] && onlineUsers[currentUid].gameUid) || "HOST";
 
   const tId = Date.now().toString();
   db.ref("tournaments/" + tId).set({
     id: tId,
     game: `${game} ${vs} Challenge`,
     gameCategory: game,
-    gameMode: "CS",
+    gameMode: mode,
     vsFormat: vs,
+    createdAt: Number(tId),
     ruleWall: wall,
     ruleHeadshot: headshot,
     ruleSkill: "Skill YES",
@@ -1625,8 +2519,9 @@ function submitPlayerCustomRoom(){
     prize: totalPrize,
     slots: slots,
     status: "Open",
-    roomId: roomId,
-    roomPass: roomPass,
+    roomId: "",
+    roomPass: "",
+    roomUnlockedAfterFull: true,
     hostedByPlayer: true,
     hostUid: currentUid,
     hostEmail: currentEmail,
@@ -1638,15 +2533,15 @@ function submitPlayerCustomRoom(){
     id: Date.now().toString(),
     tournamentId: tId,
     tournament: `${game} ${vs} Challenge`,
-    playerName: (onlineUsers[currentUid] && onlineUsers[currentUid].ign) || "Host",
-    gameId: roomId,
+    playerName: hostIgn,
+    gameId: hostGameUid,
     entryFee: fee,
     date: new Date().toLocaleString()
   });
   db.ref("registrations/" + currentUid).set(hostRegs);
 
   closeCreateCustomModal();
-  alert(`🎉 तपाईंको Custom Match प्रकाशित भयो!`);
+  alert(`🎉 तपाईंको Custom Match प्रकाशित भयो! स्लट भरिएपछि / जोइन रिक्वेस्ट आएपछि Room ID र Password हाल्न मिल्नेछ।`);
   showPage("registrations");
 }
 
@@ -1730,41 +2625,82 @@ function submitDeposit(){
   currentDepositImageBase64 = "";
 }
 
+function onWithdrawMethodChanged(){
+  const method = document.getElementById("withMethod").value;
+  const phoneExtra = document.getElementById("withdrawPhoneExtra");
+  const diamondNotice = document.getElementById("withdrawDiamondNotice");
+  const accInp = document.getElementById("withAccount");
+  const amtInp = document.getElementById("withAmount");
+
+  if(phoneExtra) phoneExtra.style.display = (method === "Phone Recharge") ? "block" : "none";
+  if(diamondNotice) diamondNotice.style.display = (method === "Diamond Top-Up") ? "block" : "none";
+
+  if(method === "Phone Recharge"){
+    accInp.placeholder = "रिचार्ज गर्ने मोबाइल नम्बर (e.g. 98XXXXXXXX)";
+    amtInp.placeholder = "रिचार्ज रकम (न्यूनतम रु १०)";
+  } else if(method === "eSewa"){
+    accInp.placeholder = "ईसेवा वालेट नम्बर / ID";
+    amtInp.placeholder = "ईसेवा रिचार्ज रकम (न्यूनतम रु ५०)";
+  } else {
+    accInp.placeholder = "Player UID / विवरण (डाइमण्ड दर पछि सेट गरिनेछ)";
+    amtInp.placeholder = "रकम (रु)";
+  }
+}
+
 function submitWithdraw(){
   const method = document.getElementById("withMethod").value;
+  if(method === "Diamond Top-Up"){
+    alert("💎 डाइमण्ड टपअपको अप्सन राखिएको छ। डाइमण्डको विवरण पछि सेट गरिनेछ; अहिले फोन रिचार्ज वा ईसेवा वालेट रिचार्ज प्रयोग गर्नुहोस्।");
+    return;
+  }
+
   const acc = document.getElementById("withAccount").value.trim();
   const amt = Number(document.getElementById("withAmount").value);
+  const op = (method === "Phone Recharge" && document.getElementById("withOperator"))
+    ? document.getElementById("withOperator").value
+    : "";
 
-  if(!acc){alert("कृपया खाता वा मोबाइल नम्बर लेख्नुहोस्!"); return;}
-  if(!amt || amt < 50){alert("न्यूनतम विथड्रल रकम रु ५० हुनुपर्छ!"); return;}
+  const minAmt = (method === "Phone Recharge") ? 10 : 50;
+  if(!acc){
+    alert(method === "Phone Recharge" ? "कृपया रिचार्ज गर्ने मोबाइल नम्बर लेख्नुहोस्!" : "कृपया ईसेवा वालेट नम्बर/आईडी लेख्नुहोस्!");
+    return;
+  }
+  if(!amt || amt < minAmt){
+    alert(`न्यूनतम रकम रु ${minAmt} हुनुपर्छ!`);
+    return;
+  }
 
   const bal = Number((onlineUsers[currentUid] && onlineUsers[currentUid].points) || 0);
   if(bal < amt){alert("❌ तपाईंको खातामा पर्याप्त रकम छैन!"); return;}
 
-  db.ref("users/" + currentUid + "/points").set(bal - amt);
+  db.ref("users/" + currentUid + "/points").transaction(cur => Number(cur || 0) - amt);
 
+  const labelDetail = op ? `${method} - ${op} (${acc})` : `${method} (${acc})`;
   const id = Date.now().toString();
   db.ref("withdrawals/" + id).set({
     id: id,
     uid: currentUid,
     userEmail: currentEmail,
     method: method,
+    operator: op,
     account: acc,
     amount: amt,
     status: "Pending",
     date: new Date().toLocaleString()
   });
 
-  addHistory(currentUid, -amt, `Withdraw Request (${method}: ${acc})`);
-  alert("✅ विथड्रल अनुरोध पठाइयो!\n🕒 २ देखि ८ घण्टाभित्र रकम आइपुग्नेछ।");
+  addHistory(currentUid, -amt, `Request: ${labelDetail}`);
+  alert("✅ अनुरोध पठाइयो!\n🕒 २ देखि ८ घण्टाभित्र रकम आइपुग्नेछ।");
   document.getElementById("withAccount").value = "";
   document.getElementById("withAmount").value = "";
 }
 
 function addHistory(uid, amount, reason){
-  const hist = onlineHistory || [];
-  hist.push({ amount: Number(amount), reason, date: new Date().toLocaleString() });
-  db.ref("history/" + uid).set(hist);
+  db.ref("history/" + uid).transaction(current => {
+    const list = Array.isArray(current) ? current : (current ? Object.values(current) : []);
+    list.push({ amount: Number(amount), reason, date: new Date().toLocaleString() });
+    return list;
+  });
 }
 
 function updateHistory(){
@@ -1831,8 +2767,8 @@ function updateRegistrationList(){
         <p><b>Password:</b> ${escapeHTML(t && t.roomPass ? t.roomPass : "कम्प्युटर/Host ले पठाउँदैछ...")}</p>
       </div>
       <div style="display:flex;gap:8px;margin-top:10px">
-        <button class="add-btn" style="flex:1" onclick="openVictoryModal('${r.tournamentId}', '${escapeHTML(r.tournament)}')">🏆 CLAIM VICTORY (२ प्रुफ)</button>
-        <button class="ban-btn" style="flex:1" onclick="openReportModal('${r.tournamentId}', '${escapeHTML(r.tournament)}')">⚠️ REPORT CHEATER</button>
+        <button class="add-btn" style="flex:1" data-tid="${escapeHTML(r.tournamentId)}" data-tname="${escapeHTML(r.tournament)}" onclick="openVictoryModal(this.dataset.tid, this.dataset.tname)">🏆 CLAIM VICTORY (२ प्रुफ)</button>
+        <button class="ban-btn" style="flex:1" data-tid="${escapeHTML(r.tournamentId)}" data-tname="${escapeHTML(r.tournament)}" onclick="openReportModal(this.dataset.tid, this.dataset.tname)">⚠️ REPORT CHEATER</button>
       </div>
     `;
     list.appendChild(div);
@@ -1994,25 +2930,72 @@ function renderLeaderboard(){
   if(!list) return;
   
   const usersData = onlineUsers || {};
-  const arr = Object.values(usersData).sort((a,b)=>Number(b.points||0)-Number(a.points||0));
+  const arr = Object.values(usersData)
+    .filter(u => u.status !== "banned" && u.status !== "archived")
+    .sort((a,b)=>{
+      const aOn = isPlayerActuallyOnline(a) ? 1 : 0;
+      const bOn = isPlayerActuallyOnline(b) ? 1 : 0;
+      if(bOn !== aOn) return bOn - aOn;
+      return Number(b.points||0) - Number(a.points||0);
+    });
+
+  const rankEl = document.getElementById("userRankDisplay");
+  if(rankEl && currentUid){
+    const byPts = [...arr].sort((a,b)=>Number(b.points||0)-Number(a.points||0));
+    const myIdx = byPts.findIndex(u => u.uid === currentUid);
+    rankEl.innerText = myIdx !== -1 ? `🏆 #${myIdx + 1}` : "🏆 #-";
+  }
+
+  const onlineCount = arr.filter(u => isPlayerActuallyOnline(u)).length;
+  const badgeEl = document.getElementById("homeOnlineCountBadge");
+  if(badgeEl) badgeEl.innerText = `🟢 ${onlineCount} Online`;
+
   list.innerHTML = "";
   if(!arr.length){
     list.innerHTML = `<div class="empty">कुनै खेलाडी उपलब्ध छैनन्</div>`;
     return;
   }
-  arr.slice(0, 10).forEach((u, idx)=>{
+  arr.forEach((u)=>{
+    const isOnline = isPlayerActuallyOnline(u);
+    const isMe = u.uid === currentUid;
+    const displayName = u.ign || (u.email ? u.email.split("@")[0] : "User");
+    const pInfo = getPresenceDetail(u);
+    const statusBadge = pInfo.online
+      ? `<span class="status-pill-online"><span class="player-status-dot dot-online"></span>${escapeHTML(pInfo.label)}</span>`
+      : `<span class="status-pill-offline"><span class="player-status-dot dot-offline"></span>${escapeHTML(pInfo.label)}</span>`;
+
+    const actionCol = isMe
+      ? `<span style="font-size:11px;color:#c084fc;font-weight:bold">(तपाईं)</span>`
+      : `<button class="chat-player-btn" onclick="openPlayerChat('${escapeHTML(u.uid)}')">💬 Chat / खेलम</button>`;
+
     const div = document.createElement("div");
     div.className = "player";
     div.innerHTML = `
-      <span style="font-weight:bold;width:30px;color:#a855f7">#${idx+1}</span>
-      <div class="player-info"><b>${escapeHTML(u.ign || u.email || 'Player')}</b></div>
-      <span class="points" style="color:#94a3b8">🏆 Player</span>
+      <img src="${escapeHTML(u.avatar || 'https://cdn-icons-png.flaticon.com/512/149/149071.png')}" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid ${isOnline ? '#4ade80' : '#334155'}">
+      <div class="player-info">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <b>${escapeHTML(displayName)}</b>
+          ${statusBadge}
+        </div>
+        <small style="color:#64748b;font-size:11px">UID: ${escapeHTML(u.gameUid || 'N/A')}</small>
+      </div>
+      ${actionCol}
     `;
     list.appendChild(div);
   });
+
+  if(activeChatTargetUid){
+    updateChatModalHeaderStatus();
+  }
 }
 
 function logout(){
+  if(currentUid){
+    db.ref("users/" + currentUid).update({
+      status: "offline",
+      lastActive: new Date().toLocaleString()
+    });
+  }
   auth.signOut().then(()=>{
     document.getElementById("app").style.display="none";
     document.getElementById("adminLogin").style.display="none";
@@ -2255,6 +3238,21 @@ function sendIndividualQrToUser(uid, amount){
 }
 
 // 📢 Broadcast Message Functions for Admin
+function pushGlobalAlert(title, message){
+  const alertId = Date.now().toString();
+  db.ref("globalAlerts").set({
+    id: alertId,
+    title: title,
+    message: message,
+    time: new Date().toLocaleString()
+  });
+}
+
+function sendQuickPingAlert(){
+  pushGlobalAlert("⚡ Admin Live Alert!", "नयाँ म्याच र अपडेट चेक गर्नुहोस्!");
+  alert("🔔 सबै अनलाइन प्लेयरहरूको फोनमा आवाजसहितको नोटिफिकेसन पठाइयो!");
+}
+
 function sendBroadcastMessage(){
   const txt = document.getElementById("adminBroadcastInput").value.trim();
   if(!txt){
@@ -2266,7 +3264,8 @@ function sendBroadcastMessage(){
     text: txt,
     time: new Date().toLocaleString()
   }).then(()=>{
-    alert("🚀 सूचना सफलतापूर्वक सबै युजरहरूलाई पठाइयो!");
+    pushGlobalAlert("📢 Admin Update!", txt);
+    alert("🔔 आवाजसहितको नोटिफिकेसन र सूचना सबै प्लेयरहरूको फोनमा पठाइयो!");
     document.getElementById("adminBroadcastInput").value = "";
   });
 }
@@ -2336,8 +3335,7 @@ function rewardWinner(id, uid){
   const prizeAmt = Number(prompt("विजेतालाई कति पुरस्कार (रु) दिने?"));
   if(!prizeAmt || prizeAmt <= 0) return;
 
-  const curBal = Number((onlineUsers[uid] && onlineUsers[uid].points) || 0);
-  db.ref("users/" + uid + "/points").set(curBal + prizeAmt);
+  db.ref("users/" + uid + "/points").transaction(cur => Number(cur || 0) + prizeAmt);
   db.ref("victories/" + id + "/status").set("Rewarded (रु " + prizeAmt + ")");
   addHistory(uid, prizeAmt, "Tournament Prize Won 🏆");
 
@@ -2413,7 +3411,7 @@ function displayAdminOnlinePlayers(){
   list.innerHTML = "";
   
   const allUsersArr = Object.values(onlineUsers);
-  const activeUsers = allUsersArr.filter(u => u.status !== "banned" && u.status !== "archived");
+  const activeUsers = allUsersArr.filter(u => u.status !== "banned" && u.status !== "archived" && isPlayerActuallyOnline(u));
 
   document.getElementById("adminTotalRegisteredPlayers").innerText = allUsersArr.length;
   document.getElementById("onlinePlayerBadge").innerText = activeUsers.length;
@@ -2426,8 +3424,9 @@ function displayAdminOnlinePlayers(){
   activeUsers.forEach((u, index)=>{
     const div = document.createElement("div");
     div.className = "admin-player";
+    const apInfo = getPresenceDetail(u);
     div.innerHTML = `
-      <h3>${index + 1}. 🟢 ${escapeHTML(u.email || u.uid)} <b style="color:#4ade80">● Active</b></h3>
+      <h3>${index + 1}. 🟢 ${escapeHTML(u.email || u.uid)} <b style="color:#4ade80">● ${escapeHTML(apInfo.label)}</b></h3>
       <div class="info">
         IGN: <b>${escapeHTML(u.ign||'N/A')}</b> | UID: <b>${escapeHTML(u.gameUid||'N/A')}</b> | ब्यालेन्स: <b style="color:#4ade80">रु ${Number(u.points||0)}</b><br>
         🕒 Last Seen: <small style="color:#94a3b8">${escapeHTML(u.lastActive || "Recently")}</small>
@@ -2447,7 +3446,7 @@ function displayAdminOfflinePlayers(){
   list.innerHTML = "";
   
   const allUsersArr = Object.values(onlineUsers);
-  const offlineUsers = allUsersArr.filter(u => u.status === "offline");
+  const offlineUsers = allUsersArr.filter(u => u.status !== "banned" && u.status !== "archived" && !isPlayerActuallyOnline(u));
 
   document.getElementById("offlinePlayerBadge").innerText = offlineUsers.length;
 
@@ -2459,8 +3458,9 @@ function displayAdminOfflinePlayers(){
   offlineUsers.forEach((u, index)=>{
     const div = document.createElement("div");
     div.className = "admin-player";
+    const opInfo = getPresenceDetail(u);
     div.innerHTML = `
-      <h3>${index + 1}. ⚪ ${escapeHTML(u.email || u.uid)} <b style="color:#f87171">○ Offline</b></h3>
+      <h3>${index + 1}. ⚪ ${escapeHTML(u.email || u.uid)} <b style="color:#f87171">○ ${escapeHTML(opInfo.label)}</b></h3>
       <div class="info">
         IGN: <b>${escapeHTML(u.ign||'N/A')}</b> | UID: <b>${escapeHTML(u.gameUid||'N/A')}</b> | ब्यालेन्स: <b style="color:#4ade80">रु ${Number(u.points||0)}</b><br>
         🕒 Last Seen: <small style="color:#94a3b8">${escapeHTML(u.lastActive || "Long ago")}</small>
@@ -2631,8 +3631,7 @@ function rejectWithdraw(id){
   if(!confirm("विथड्रल अस्वीकार गरी रकम फिर्ता दिने?")) return;
 
   db.ref("withdrawals/" + id + "/status").set("Rejected");
-  const curBal = Number((onlineUsers[w.uid] && onlineUsers[uid].points) || 0);
-  db.ref("users/" + w.uid + "/points").set(curBal + Number(w.amount));
+  db.ref("users/" + w.uid + "/points").transaction(cur => Number(cur || 0) + Number(w.amount));
   addHistory(w.uid, w.amount, "Refund - Rejected Withdrawal");
   alert("❌ रकम फिर्ता भयो!");
   loadAdmin();
@@ -2694,8 +3693,7 @@ function approveDepositManually(id, uid, defaultAmt){
     return;
   }
 
-  const curBal = Number((onlineUsers[uid] && onlineUsers[uid].points) || 0);
-  db.ref("users/" + uid + "/points").set(curBal + addAmt);
+  db.ref("users/" + uid + "/points").transaction(cur => Number(cur || 0) + addAmt);
   db.ref("deposits/" + id + "/status").set("Approved (रु " + addAmt + ")");
   db.ref("qrRequests/" + uid).remove();
 
@@ -2778,8 +3776,11 @@ function createAdminTournamentCard(t){
 
 function toggleTournamentStatus(id, currentStatus){
   const newStatus = currentStatus === "Open" ? "Closed" : "Open";
+  const t = onlineTournaments.find(x => String(x.id) === String(id));
+  const tName = t ? t.game : "Tournament";
   db.ref("tournaments/" + id + "/status").set(newStatus).then(()=>{
-    alert(`✅ टुर्नामेन्टको स्थिति '${newStatus}' बनाइयो!`);
+    pushGlobalAlert("🔄 Tournament Update!", `${tName} अब ${newStatus} भएको छ!`);
+    alert(`✅ टुर्नामेन्टको स्थिति '${newStatus}' बनाइयो र प्लेयरहरूलाई नोटिफिकेसन पठाइयो!`);
     loadAdmin();
   });
 }
@@ -2787,11 +3788,14 @@ function toggleTournamentStatus(id, currentStatus){
 function saveRoomDetails(id){
   const roomId = document.getElementById("adminRoomId_"+id).value.trim();
   const roomPass = document.getElementById("adminRoomPass_"+id).value.trim();
+  const t = onlineTournaments.find(x => String(x.id) === String(id));
+  const tName = t ? t.game : "Tournament";
 
   db.ref("tournaments/" + id + "/roomId").set(roomId);
   db.ref("tournaments/" + id + "/roomPass").set(roomPass);
 
-  alert("✅ Room ID र Password सेभ भयो!");
+  pushGlobalAlert("🔑 Room ID & Password Ready!", `${tName} को Room ID र Password अपडेट भयो! तुरुन्त जोइन हुनुहोस्।`);
+  alert("✅ Room ID र Password सेभ भयो र सबै प्लेयरहरूको फोनमा आवाजसहित नोटिफिकेसन गयो!");
   loadAdmin();
 }
 
@@ -2818,9 +3822,10 @@ function addTournament(){
   const time = document.getElementById("newTime").value.trim();
   const fee = Number(document.getElementById("newFee").value || 0); // 0 भए Free Entry
   let prize = Number(document.getElementById("newPrize").value || 0);
-  const slots = Number(document.getElementById("newSlots").value);
+  const rawSlots = Number(document.getElementById("newSlots").value);
+  const slots = enforceSlotLimit(gameMode, rawSlots);
 
-  if(!date || !time || slots <= 0){
+  if(!date || !time || rawSlots <= 0){
     alert("कृपया मिति, समय र स्लट अनिवार्य भर्नुहोस्!"); 
     return;
   }
@@ -2833,6 +3838,7 @@ function addTournament(){
   const id = Date.now().toString();
   db.ref("tournaments/" + id).set({
     id: id,
+    createdAt: Number(id),
     game: gameTitle,
     gameCategory: gameCat,
     gameMode: gameMode,
@@ -2850,8 +3856,10 @@ function addTournament(){
     hostedByPlayer: false
   });
 
+  const feeLabel = fee === 0 ? "FREE Entry" : `Entry रु ${fee}`;
+  pushGlobalAlert("🏆 New Tournament Live!", `${gameTitle} (${feeLabel}, Prize रु ${prize}) सुरु भयो!`);
   ["newGameTitle","newDate","newTime","newFee","newPrize","newSlots"].forEach(x=>document.getElementById(x).value="");
-  alert(`🎉 टुर्नामेन्ट सफलतापूर्वक थपियो! (Entry: रु ${fee}, Prize: रु ${prize})`);
+  alert(`🎉 टुर्नामेन्ट थपियो र सबै प्लेयरहरूको फोनमा आवाजसहित नोटिफिकेसन पठाइयो!`);
   loadAdmin();
 }
 
@@ -2868,6 +3876,108 @@ function directBalance(uid, mode){
   alert("✅ ब्यालेन्स अपडेट भयो!");
   loadAdmin();
 }
+
+let activeChatTargetUid = "";
+let activeChatRoomRef = null;
+let lastNotifiedChatId = "";
+
+function getChatRoomId(uid1, uid2){
+  return [uid1, uid2].sort().join("_");
+}
+
+function updateChatModalHeaderStatus(){
+  if(!activeChatTargetUid) return;
+  const target = onlineUsers[activeChatTargetUid];
+  if(!target) return;
+  const name = target.ign || (target.email ? target.email.split("@")[0] : "Player");
+  const isOnline = isPlayerActuallyOnline(target);
+  document.getElementById("chatTargetName").innerText = "💬 " + name;
+  const cpInfo = getPresenceDetail(target);
+  document.getElementById("chatTargetStatus").innerHTML = cpInfo.online
+    ? `<span style="color:#4ade80;font-weight:bold">🟢 ${escapeHTML(cpInfo.label)}</span>`
+    : `<span style="color:#94a3b8">⚪ ${escapeHTML(cpInfo.label)}</span>`;
+}
+
+function openPlayerChat(targetUid){
+  if(!currentUid || !targetUid || targetUid === currentUid) return;
+  activeChatTargetUid = targetUid;
+  updateChatModalHeaderStatus();
+  document.getElementById("playerChatModalOverlay").style.display = "flex";
+
+  if(activeChatRoomRef){
+    activeChatRoomRef.off();
+  }
+
+  const roomId = getChatRoomId(currentUid, targetUid);
+  activeChatRoomRef = db.ref("playerChats/" + roomId).limitToLast(50);
+  activeChatRoomRef.on("value", snap => {
+    const box = document.getElementById("playerChatMessages");
+    if(!box) return;
+    const data = snap.val();
+    if(!data){
+      box.innerHTML = `<div class="empty" style="padding:14px">नमस्ते भन्नुहोस् वा माथिको बटन थिचेर 1v1 / Custom खेलम भन्नुहोस्!</div>`;
+      return;
+    }
+    const msgs = Object.values(data);
+    box.innerHTML = "";
+    msgs.forEach(m => {
+      const isMine = m.senderUid === currentUid;
+      const bubble = document.createElement("div");
+      bubble.className = "chat-bubble " + (isMine ? "chat-mine" : "chat-theirs");
+      bubble.innerHTML = `
+        <div>${escapeHTML(m.text)}</div>
+        <span class="chat-meta">${escapeHTML(m.senderName || '')} • ${escapeHTML(m.time || '')}</span>
+      `;
+      box.appendChild(bubble);
+    });
+    box.scrollTop = box.scrollHeight;
+  });
+}
+
+function closePlayerChat(){
+  document.getElementById("playerChatModalOverlay").style.display = "none";
+  if(activeChatRoomRef){
+    activeChatRoomRef.off();
+    activeChatRoomRef = null;
+  }
+  activeChatTargetUid = "";
+}
+
+function sendQuickChallenge(presetText){
+  document.getElementById("playerChatInput").value = presetText;
+  sendPlayerChatMessage();
+}
+
+function sendPlayerChatMessage(){
+  if(!currentUid || !activeChatTargetUid) return;
+  const input = document.getElementById("playerChatInput");
+  const text = input.value.trim();
+  if(!text) return;
+
+  const myProfile = onlineUsers[currentUid] || {};
+  const senderName = myProfile.ign || (currentEmail ? currentEmail.split("@")[0] : "Player");
+  const roomId = getChatRoomId(currentUid, activeChatTargetUid);
+  const msgId = Date.now().toString();
+  const nowTime = new Date().toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
+
+  db.ref("playerChats/" + roomId + "/" + msgId).set({
+    id: msgId,
+    senderUid: currentUid,
+    senderName: senderName,
+    text: text,
+    time: nowTime
+  });
+
+  // Notify recipient in real time
+  db.ref("chatNotifications/" + activeChatTargetUid).set({
+    id: msgId,
+    fromUid: currentUid,
+    fromName: senderName,
+    text: text
+  });
+
+  input.value = "";
+}
+
+
 </script>
-</body>
-</html>
