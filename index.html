@@ -274,8 +274,9 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
 .wheel-disc{
   width:210px;height:210px;border-radius:50%;border:4px solid #c084fc;
   background:conic-gradient(
-    #9333ea 0deg 45deg,#2563eb 45deg 90deg,#059669 90deg 135deg,#d97706 135deg 180deg,
-    #db2777 180deg 225deg,#0891b2 225deg 270deg,#65a30d 270deg 315deg,#7c3aed 315deg 360deg
+    #9333ea 0deg 51.43deg,#2563eb 51.43deg 102.86deg,#059669 102.86deg 154.29deg,
+    #d97706 154.29deg 205.72deg,#db2777 205.72deg 257.15deg,
+    #0891b2 257.15deg 308.58deg,#65a30d 308.58deg 360deg
   );
   display:flex;align-items:center;justify-content:center;position:relative;
   transition:transform 2.6s cubic-bezier(0.17, 0.67, 0.12, 0.99);
@@ -456,7 +457,8 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
 
       <div class="stats">
         <div class="stat"><h2 id="tournamentCount">0</h2><p>Tournaments</p></div>
-        <div class="stat"><h2 id="playerCount">0</h2><p>Joined Games</p></div>
+        <div class="stat"><h2 id="playerCount">0</h2><p>Joined Matches</p></div>
+        <div class="stat"><h2 id="myCustomCreatedCount">0</h2><p>Custom Created</p></div>
         <div class="stat"><h2 id="userRankDisplay">🏆 #1</h2><p>Rank</p></div>
         <div class="stat"><h2 id="myWeeklyBooyahCount" style="color:#facc15">0</h2><p>Weekly Booyah</p></div>
       </div>
@@ -487,6 +489,13 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
         </div>
       </div>
 
+      <div class="tab-btn-group" style="margin:14px 0;display:flex;gap:8px;flex-wrap:wrap">
+        <button id="homeActivityTabTournaments" class="active-tab" onclick="switchHomeActivityTab('tournaments')">🏆 सबै टुर्नामेन्ट</button>
+        <button id="homeActivityTabJoined" onclick="switchHomeActivityTab('joined')">✅ मैले Join गरेका</button>
+        <button id="homeActivityTabCreated" onclick="switchHomeActivityTab('created')">🛠️ मैले Create गरेका</button>
+      </div>
+
+      <div id="homeActivityTournamentsPanel">
       <div class="tournaments-hub-box" id="homeTournamentsHubBox">
         <div class="tournaments-hub-header">
           <div>
@@ -503,6 +512,15 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
           </div>
           <div id="homeTournamentList"></div>
         </div>
+      </div>
+      </div>
+      <div id="homeActivityJoinedPanel" class="tournaments-hub-box" style="display:none;margin-top:12px">
+        <h3 style="color:#fff;margin-bottom:10px">✅ मैले Join गरेका टुर्नामेन्ट</h3>
+        <div id="homeJoinedMatchesList"></div>
+      </div>
+      <div id="homeActivityCreatedPanel" class="tournaments-hub-box" style="display:none;margin-top:12px">
+        <h3 style="color:#fff;margin-bottom:10px">🛠️ मैले Create गरेका टुर्नामेन्ट</h3>
+        <div id="homeCreatedMatchesList"></div>
       </div>
 
       <div style="display:flex;justify-content:space-between;align-items:center;margin:25px 0 10px;">
@@ -535,14 +553,13 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
             <div class="wheel-inner-hub">SPIN<br>GIFTS</div>
           </div>
           <div class="wheel-labels-row">
-            <span class="wheel-chip">🪙 +100 Coins</span>
-            <span class="wheel-chip">🎟️ रु ४० म्याच भाउचर</span>
-            <span class="wheel-chip">🪙 +50 Coins</span>
-            <span class="wheel-chip">💵 +रु १० ब्यालेन्स</span>
-            <span class="wheel-chip">🎟️ रु २० म्याच भाउचर</span>
-            <span class="wheel-chip">🪙 +75 Coins</span>
-            <span class="wheel-chip">🎁 +रु ५ गिफ्ट बोनस</span>
-            <span class="wheel-chip">🪙 +30 Coins</span>
+            <span class="wheel-chip">💵 रु ५</span>
+            <span class="wheel-chip">💵 रु १०</span>
+            <span class="wheel-chip">🪙 5 Coins</span>
+            <span class="wheel-chip">🪙 10 Coins</span>
+            <span class="wheel-chip">🪙 20 Coins</span>
+            <span class="wheel-chip">🪙 30 Coins</span>
+            <span class="wheel-chip">🪙 50 Coins</span>
           </div>
           <button id="dailySpinBtn" class="btn" style="max-width:260px;background:#0284c7" onclick="spinDailyCoinWheel()">🎡 SPIN NOW (1 Free / Day)</button>
           <small id="spinResultText" style="color:#4ade80;font-weight:bold;min-height:16px"></small>
@@ -550,21 +567,8 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
 
         <hr style="border:none;border-top:1px solid #252b45;margin:16px 0">
 
-        <h3 style="font-size:15px;color:#4ade80">🎟️ Match & Weekly Booyah Vouchers</h3>
-        <div class="voucher-grid">
-          <div class="voucher-card">
-            <h4>💥 CS Rank Matches भाउचर</h4>
-            <p>मूल्य: <b style="color:#facc15">120 Coins</b></p>
-            <p id="csVoucherCountText" style="color:#94a3b8">तपाईंसँग भएको भाउचर: <b>0</b></p>
-            <button class="btn" style="background:#16a34a;padding:9px;font-size:12px" onclick="claimMatchVoucher('CS')">🎟️ CS म्याच भाउचर क्लेम (120)</button>
-          </div>
-          <div class="voucher-card">
-            <h4>🗺️ BR Rank Matches भाउचर</h4>
-            <p>मूल्य: <b style="color:#facc15">200 Coins</b></p>
-            <p id="brVoucherCountText" style="color:#94a3b8">तपाईंसँग भएको भाउचर: <b>0</b></p>
-            <button class="btn" style="background:#2563eb;padding:9px;font-size:12px" onclick="claimMatchVoucher('BR')">🎟️ BR म्याच भाउचर क्लेम (200)</button>
-          </div>
-        </div>
+        <h3 style="font-size:15px;color:#4ade80">🎟️ Weekly Booyah Vouchers</h3>
+        <p style="font-size:12px;color:#cbd5e1">साप्ताहिक Booyah विजेताका भाउचरहरू यहाँ देखिन्छन्।</p>
         <div id="claimedVouchersList" style="margin-top:12px;font-size:12px;color:#cbd5e1"></div>
       </div>
     </div>
@@ -801,13 +805,10 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
       <option value="BR Match">🗺️ BR Match (Max 48 Slots)</option>
     </select>
     <label style="font-size:12px;color:#38bdf8">👥 Total Slots (CS Max 12 / BR Max 48):</label>
-    <input id="pHostSlots" type="number" min="2" max="48" value="2" oninput="clampPlayerSlots()">
+    <input id="pHostSlots" type="number" min="2" max="48" value="2" readonly aria-readonly="true">
     <label style="font-size:12px;color:#facc15;font-weight:bold">🎟️ कुन माध्यमबाट Custom Create गर्ने? (Payment / Card Type):</label>
     <select id="pHostCreateMethod" onchange="onPlayerCreateMethodChange()">
       <option value="wallet">💰 वालेट / रु बाट (Entry Fee: रु)</option>
-      <option value="voucher40">🎟️ रु ४० म्याच भाउचरबाट (40 Rs Voucher)</option>
-      <option value="voucher20">🎟️ रु २० म्याच भाउचरबाट (20 Rs Voucher)</option>
-      <option value="custom_card">🃏 कस्टम कार्डबाट (Custom Room Card)</option>
     </select>
     <small id="pHostMethodHint" style="color:#94a3b8;display:block;margin-bottom:6px">सामान्य Entry Fee तोकेर रुम बनाउनुहोस्।</small>
     <label style="font-size:12px;color:#cbd5e1">💰 Entry Fee प्रति खेलाडी (रु) [Free को लागि 0]:</label>
@@ -819,13 +820,11 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
     </div>
     <label style="font-size:12px;color:#cbd5e1">🛡️ Gloo Wall / Environment:</label>
     <select id="pHostWall">
-      <option value="Limited Wall">Limited Wall (मात्र)</option>
+      <option value="Unlimited Wall" selected>Unlimited Gloo Wall (अनलिमिटेड)</option>
     </select>
     <label style="font-size:12px;color:#cbd5e1">🔫 Gun Limit (गन नियम):</label>
     <select id="pHostGunLimit">
-      <option value="Limited Guns">Limited Guns (तोकिएको गन मात्र)</option>
-      <option value="Unlimited Guns">Unlimited Guns (सबै गन / अनलिमिटेड)</option>
-      <option value="Limited & Unlimited (Both)">Limited + Unlimited (दुवै सिस्टम)</option>
+      <option value="Unlimited Guns" selected>Unlimited Guns / Ammo (अनलिमिटेड)</option>
     </select>
     <label style="font-size:12px;color:#cbd5e1">🎯 शट नियम (Shot Rule):</label>
     <select id="pHostHeadshot">
@@ -854,13 +853,11 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
     <input id="editHostSlots" type="number" min="2" max="48" placeholder="Slots">
     <label style="font-size:12px;color:#cbd5e1">🛡️ Gloo Wall / Environment:</label>
     <select id="editHostWall">
-      <option value="Limited Wall">Limited Wall (मात्र)</option>
+      <option value="Unlimited Wall" selected>Unlimited Gloo Wall (अनलिमिटेड)</option>
     </select>
     <label style="font-size:12px;color:#cbd5e1">🔫 Gun Limit:</label>
     <select id="editHostGunLimit">
-      <option value="Limited Guns">Limited Guns (तोकिएको गन मात्र)</option>
-      <option value="Unlimited Guns">Unlimited Guns (सबै गन / अनलिमिटेड)</option>
-      <option value="Limited & Unlimited (Both)">Limited + Unlimited (दुवै सिस्टम)</option>
+      <option value="Unlimited Guns" selected>Unlimited Guns / Ammo (अनलिमिटेड)</option>
     </select>
     <label style="font-size:12px;color:#cbd5e1">🎯 शट नियम (Shot Rule):</label>
     <select id="editHostHeadshot">
@@ -1118,14 +1115,12 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
         <div id="csRulesFields">
           <label style="font-size:12px;color:#cbd5e1">🛡️ Gloo Wall / Environment (CS):</label>
           <select id="newRuleWall">
-            <option value="Limited Wall">Limited Wall (मात्र)</option>
-          </select>
+      <option value="Unlimited Wall" selected>Unlimited Gloo Wall (अनलिमिटेड)</option>
+    </select>
           <label style="font-size:12px;color:#cbd5e1">🔫 Gun Limit (गन नियम):</label>
           <select id="newRuleGunLimit">
-            <option value="Limited Guns">Limited Guns (तोकिएको गन मात्र)</option>
-            <option value="Unlimited Guns">Unlimited Guns (सबै गन / अनलिमिटेड)</option>
-            <option value="Limited & Unlimited (Both)">Limited + Unlimited (दुवै सिस्टम)</option>
-          </select>
+      <option value="Unlimited Guns" selected>Unlimited Guns / Ammo (अनलिमिटेड)</option>
+    </select>
           <label style="font-size:12px;color:#cbd5e1">🎯 शट नियम (CS):</label>
           <select id="newRuleHeadshot">
             <option value="Normal (Head + Body)">Normal (Head + Body)</option>
@@ -1139,9 +1134,7 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
           </select>
           <label style="font-size:12px;color:#cbd5e1">💰 Limited Ammo / Loadout (CS):</label>
           <select id="newCsEconomyRule">
-            <option value="Default CS Economy">Default CS Economy</option>
-            <option value="Limited Coin / Economy">Limited Coin / Economy</option>
-            <option value="Full Loadout Allowed">Full Loadout Allowed</option>
+            <option value="Unlimited Ammo / Full Loadout" selected>Unlimited Ammo / Full Loadout (अनलिमिटेड)</option>
           </select>
         </div>
         <div id="brRulesFields" style="display:none">
@@ -1212,19 +1205,14 @@ const GAME_GUN_COLLECTION = {
 
 const DAILY_STREAK_REWARDS = [20, 40, 60, 80, 100, 120, 140];
 const SPIN_PRIZE_POOL = [
-  { kind: "coins", amount: 100, label: "🪙 +100 Coins" },
-  { kind: "voucher40", matchFee: 40, label: "🎟️ रु ४० म्याच भाउचर" },
-  { kind: "coins", amount: 50, label: "🪙 +50 Coins" },
+  { kind: "rupees", amount: 5, label: "💵 +रु ५ ब्यालेन्स" },
   { kind: "rupees", amount: 10, label: "💵 +रु १० ब्यालेन्स" },
-  { kind: "voucher20", matchFee: 20, label: "🎟️ रु २० म्याच भाउचर" },
-  { kind: "coins", amount: 75, label: "🪙 +75 Coins" },
-  { kind: "rupees", amount: 5, label: "🎁 +रु ५ गिफ्ट बोनस" },
-  { kind: "coins", amount: 30, label: "🪙 +30 Coins" }
+  { kind: "coins", amount: 5, label: "🪙 +5 Coins" },
+  { kind: "coins", amount: 10, label: "🪙 +10 Coins" },
+  { kind: "coins", amount: 20, label: "🪙 +20 Coins" },
+  { kind: "coins", amount: 30, label: "🪙 +30 Coins" },
+  { kind: "coins", amount: 50, label: "🪙 +50 Coins" }
 ];
-const VOUCHER_COSTS = {
-  CS: { cost: 120, title: "CS Rank Matches भाउचर", codePrefix: "CS-RANK" },
-  BR: { cost: 200, title: "BR Rank Matches भाउचर", codePrefix: "BR-RANK" }
-};
 const WEEKLY_BOOYAH_REWARDS = {
   1: { coins: 500, label: "🥇 Top 1 (500 Coins Voucher)", prefix: "WK-TOP1-500" },
   2: { coins: 300, label: "🥈 Top 2 (300 Coins Voucher)", prefix: "WK-TOP2-300" },
@@ -1585,7 +1573,8 @@ function listenToUserData(uid){
     const list = snap.val() || [];
     onlineRegistrations[uid] = Array.isArray(list) ? list : Object.values(list);
     updateRegistrationList();
-    document.getElementById("playerCount").innerText = onlineRegistrations[uid].length;
+    updateMyTournamentStats();
+    renderHomeActivityLists();
   }, "registrations");
 
   attachSafeListener("history/" + uid, snap => {
@@ -1602,13 +1591,25 @@ function listenToUserData(uid){
   }, "chatNotif");
 }
 
+let expirySweepTimerStarted = false;
 function initGlobalListeners(){
   setAdminErrorBanner("");
+  if(!expirySweepTimerStarted){
+    expirySweepTimerStarted = true;
+    setInterval(() => {
+      cleanupExpiredTournaments(onlineTournaments);
+      renderTournaments();
+      if(isAdminSession) displayAdminTournaments();
+    }, 30000);
+  }
   attachSafeListener("tournaments", snap => {
     const data = snap.val();
     onlineTournaments = data ? Object.values(data) : [];
-    document.getElementById("tournamentCount").innerText = onlineTournaments.length;
+    cleanupExpiredTournaments(onlineTournaments);
+    document.getElementById("tournamentCount").innerText = onlineTournaments.filter(t => !isTournamentExpired(t)).length;
+    updateMyTournamentStats();
     renderTournaments();
+    renderHomeActivityLists();
     if(isAdminSession) loadAdmin();
   }, "tournaments");
 
@@ -1996,7 +1997,7 @@ function renderWheelSlices(){
     const tag = document.createElement("div");
     tag.className = "wheel-slice-label";
     tag.style.transform = `translate(${(Math.cos(rad)*radius).toFixed(1)}px, ${(Math.sin(rad)*radius).toFixed(1)}px) rotate(${(idx*degPerSlice + degPerSlice/2).toFixed(1)}deg) translate(-50%, -50%)`;
-    tag.innerText = item.kind === "coins" ? "🪙 " + item.amount : item.kind === "rupees" ? "💵 रु" + item.amount : "🎟️ रु" + item.matchFee;
+    tag.innerText = item.kind === "coins" ? "🪙 " + item.amount : "रु " + item.amount;
     container.appendChild(tag);
   });
 }
@@ -2043,14 +2044,8 @@ function renderRewardsUI(){
     spinBtn.innerText = canSpin ? "🎡 SPIN NOW (1 Free / Day)" : "✅ आजको Spin सकियो";
   }
 
-  const csList = userVouchers.filter(v => v.type === "CS");
-  const brList = userVouchers.filter(v => v.type === "BR");
   const v20 = userVouchers.filter(v => Number(v.matchFee) === 20 && !v.used);
   const v40 = userVouchers.filter(v => Number(v.matchFee) === 40 && !v.used);
-  const csTxt = document.getElementById("csVoucherCountText"), brTxt = document.getElementById("brVoucherCountText");
-  if(csTxt) csTxt.innerHTML = `तपाईंसँग भएको भाउचर: <b>${csList.length}</b>`;
-  if(brTxt) brTxt.innerHTML = `तपाईंसँग भएको भाउचर: <b>${brList.length}</b>`;
-
   const vBox = document.getElementById("claimedVouchersList");
   if(vBox){
     const entries = window._latestUserVouchers || [];
@@ -2120,15 +2115,7 @@ function spinDailyCoinWheel(){
         if(resEl) resEl.innerText = `🎉 +रु ${won.amount} ब्यालेन्स थपियो!`;
         isSpinningWheel = false; renderRewardsUI();
       });
-    } else {
-      const feeVal = won.matchFee || 20;
-      const code = `${feeVal === 40 ? "SPIN-M40" : "SPIN-M20"}-${Math.floor(1000 + Math.random()*9000)}`;
-      db.ref("users/" + currentUid).update({ lastSpinDate: todayKey });
-      db.ref("vouchers/" + currentUid).push({ id: Date.now().toString(), type: "MATCH_SPIN", matchFee: feeVal, title: `रु ${feeVal} म्याच भाउचर`, code, claimedAt: new Date().toLocaleString() }).then(() => {
-        addHistory(currentUid, 0, `Spin Voucher Won: रु ${feeVal} [${code}]`);
-        if(resEl) resEl.innerText = `🎉 रु ${feeVal} म्याच भाउचर (${code}) जित्नुभयो!`;
-        isSpinningWheel = false; renderRewardsUI();
-      });
+
     }
   }, 2700);
 }
@@ -2145,18 +2132,6 @@ function convertCoinsToRupees(){
   alert(`✅ रु ${rs} थपियो!`);
 }
 
-function claimMatchVoucher(type){
-  if(!currentUid) return;
-  const cfg = VOUCHER_COSTS[type];
-  const avail = Number(currentUserCoins || 0);
-  if(avail < cfg.cost){ alert(`❌ ${cfg.cost} Coins चाहिन्छ!`); return; }
-  if(!confirm(`${cfg.title} (${cfg.cost} Coins) क्लेम गर्ने हो?`)) return;
-  const code = `${cfg.codePrefix}-${Math.floor(1000 + Math.random()*9000)}`;
-  db.ref("users/" + currentUid + "/coins").set(avail - cfg.cost);
-  db.ref("vouchers/" + currentUid).push({ id: Date.now().toString(), type, title: cfg.title, cost: cfg.cost, code, claimedAt: new Date().toLocaleString() });
-  addHistory(currentUid, 0, `Claimed ${cfg.title} [${code}]`);
-  alert(`🎟️ भाउचर क्लेम भयो! कोड: ${code}`);
-}
 
 /* NAVIGATION & FILTERS */
 function openApp(){
@@ -2172,7 +2147,7 @@ function showPage(page){
   const t = document.getElementById(page); if(t) t.classList.add("active");
   document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.remove("active-nav"));
   const n = document.getElementById("nav-" + page); if(n) n.classList.add("active-nav");
-  if(page==="home"){renderTournaments();renderLeaderboard()}
+  if(page==="home"){renderTournaments();renderLeaderboard();renderHomeActivityLists()}
   if(page==="tournaments")renderTournaments();
   if(page==="dailyTasksPage")renderRewardsUI();
   if(page==="weeklyTasksPage")renderWeeklyBooyahLeaderboard();
@@ -2204,6 +2179,17 @@ function setVsFilter(v, btn){ selectedVsFormat = v; document.querySelectorAll(".
 /* TOURNAMENTS */
 const MATCH_EXPIRY_MS = 24 * 60 * 60 * 1000;
 let activeHubModeTab = "CS", tournamentsHubOpen = true;
+let customRoomSubmitting = false, officialTournamentSubmitting = false;
+const expiryRemovalInProgress = new Set();
+function cleanupExpiredTournaments(items){
+  (items || []).forEach(t => {
+    if(!t || !t.id || !isTournamentExpired(t)) return;
+    const key = String(t.id);
+    if(expiryRemovalInProgress.has(key)) return;
+    expiryRemovalInProgress.add(key);
+    db.ref("tournaments/" + key).remove().catch(err => console.warn("Expired tournament cleanup failed", err)).finally(() => expiryRemovalInProgress.delete(key));
+  });
+}
 function isTournamentExpired(t){
   const v = Number(t.validUntilTs || 0);
   if(v > 0) return Date.now() >= v;
@@ -2220,21 +2206,31 @@ function getRemainingHoursLabel(t){
   if(diff <= 0) return "समाप्त";
   return hrs > 0 ? `${hrs}h ${mins}m बाँकी` : `${mins}m बाँकी`;
 }
+function getFixedSlotsForFormat(vs, mode){
+  if(mode === "BR" || vs === "BR Match") return 48;
+  return ({"1v1":2,"2v2":4,"3v3":6,"4v4":8,"6v6":12})[vs] || 2;
+}
 function enforceSlotLimit(mode, n){ const v = Math.max(2, Number(n || 2)); return mode === "BR" ? Math.min(48, v) : Math.min(12, v); }
 function clampPlayerSlots(){
-  const mode = document.getElementById("pHostMode").value, inp = document.getElementById("pHostSlots"), max = mode === "BR" ? 48 : 12;
-  let val = Number(inp.value || 2); if(val > max) val = max; if(val < 2) val = 2; inp.value = val;
+  const mode = document.getElementById("pHostMode").value, vs = document.getElementById("pHostVs").value;
+  document.getElementById("pHostSlots").value = getFixedSlotsForFormat(vs, mode);
 }
 function onPlayerModeChanged(){
-  const mode = document.getElementById("pHostMode").value, vsSel = document.getElementById("pHostVs"), slotsInp = document.getElementById("pHostSlots");
-  if(mode === "BR"){ vsSel.value = "BR Match"; slotsInp.value = 48; }
-  else { if(vsSel.value === "BR Match") vsSel.value = "1v1"; slotsInp.value = ({ "1v1":2,"2v2":4,"3v3":6,"4v4":8,"6v6":12 })[vsSel.value] || 2; }
+  const mode = document.getElementById("pHostMode").value, vsSel = document.getElementById("pHostVs");
+  if(mode === "BR") vsSel.value = "BR Match";
+  else if(vsSel.value === "BR Match") vsSel.value = "1v1";
   clampPlayerSlots();
 }
-function onPlayerVsChanged(){
-  const mode = document.getElementById("pHostMode").value, vs = document.getElementById("pHostVs").value, slotsInp = document.getElementById("pHostSlots");
-  slotsInp.value = (vs === "BR Match" || mode === "BR") ? 48 : (({ "1v1":2,"2v2":4,"3v3":6,"4v4":8,"6v6":12 })[vs] || 2);
-  clampPlayerSlots();
+function onPlayerVsChanged(){ clampPlayerSlots(); }
+function getPublishedAgo(ts){
+  const diff = Math.max(0, Date.now() - Number(ts || 0));
+  if(!ts) return "प्रकाशित समय उपलब्ध छैन";
+  const mins = Math.floor(diff/60000);
+  if(mins < 1) return "अहिले प्रकाशित";
+  if(mins < 60) return `${mins} मिनेटअघि प्रकाशित`;
+  const hrs = Math.floor(mins/60);
+  if(hrs < 24) return `${hrs} घण्टाअघि प्रकाशित`;
+  return `${Math.floor(hrs/24)} दिनअघि प्रकाशित`;
 }
 function clampAdminSlots(){
   const mode = document.getElementById("newModeSelect").value, inp = document.getElementById("newSlots"), max = mode === "BR" ? 48 : 12;
@@ -2267,6 +2263,41 @@ function buildGroupedModeBoxesHtml(items, mode){
   });
   return wrap.outerHTML;
 }
+function switchHomeActivityTab(tab){
+  const tabs = {tournaments:"homeActivityTournamentsPanel", joined:"homeActivityJoinedPanel", created:"homeActivityCreatedPanel"};
+  Object.entries(tabs).forEach(([key,id]) => { const el=document.getElementById(id); if(el) el.style.display = key===tab ? "block" : "none"; });
+  ["tournaments","joined","created"].forEach(key => { const b=document.getElementById("homeActivityTab"+key[0].toUpperCase()+key.slice(1)); if(b) b.classList.toggle("active-tab", key===tab); });
+  renderHomeActivityLists();
+}
+function renderHomeActivityLists(){
+  const joinedBox=document.getElementById("homeJoinedMatchesList"), createdBox=document.getElementById("homeCreatedMatchesList");
+  if(!joinedBox || !createdBox) return;
+  const regs=(onlineRegistrations[currentUid]||[]).filter(r=>r && r.tournamentId!=null);
+  joinedBox.innerHTML = regs.length ? regs.slice().reverse().map(r=>{
+    const t=onlineTournaments.find(x=>String(x.id)===String(r.tournamentId));
+    const name=(t&&t.game)||r.tournament||"Tournament";
+    const expired=t ? isTournamentExpired(t) : false;
+    return `<div class="registration-card"><h3>🎮 ${escapeHTML(name)}</h3><p style="color:#94a3b8;font-size:12px">${expired?"⏰ Expired":"✅ Joined"} · ${escapeHTML(r.date||"")}</p>${t?`<p style="font-size:12px;color:#cbd5e1">Room ID: ${escapeHTML(t.roomId||"पर्खनुहोस्...")} | Pass: ${escapeHTML(t.roomPass||"पर्खनुहोस्...")}</p>`:"<p style='font-size:12px;color:#94a3b8'>टुर्नामेन्ट लिस्टबाट हटिसकेको छ।</p>"}</div>`;
+  }).join("") : `<div class="empty">तपाईंले अहिलेसम्म कुनै टुर्नामेन्ट Join गर्नुभएको छैन।</div>`;
+  const created=onlineTournaments.filter(t=>t && t.hostedByPlayer && String(t.hostUid)===String(currentUid) && !isTournamentExpired(t)).sort((a,b)=>Number(b.createdAt||b.id)-Number(a.createdAt||a.id));
+  createdBox.innerHTML = created.length ? created.map(t=>{
+    const remain=getRemainingHoursLabel(t);
+    const people = t.participants && typeof t.participants === "object" ? Object.values(t.participants) : [];
+    const roster = people.length ? people.map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #334155"><div><b>${escapeHTML(p.playerName||"Player")}</b><div style="font-size:11px;color:#94a3b8">UID: ${escapeHTML(p.gameId||"N/A")}</div></div><button class="btn" style="width:auto;margin:0;padding:6px 9px;background:#7c3aed" onclick="openPlayerChat('${escapeHTML(p.uid||"")}')">💬 Message</button></div>`).join("") : `<small style="color:#94a3b8">अहिलेसम्म कोही Join भएको छैन।</small>`;
+    return `<div class="registration-card"><h3>🛠️ ${escapeHTML(t.game||"Custom Match")}</h3><p style="font-size:12px;color:#94a3b8">🕒 ${escapeHTML(t.date||"")} ${escapeHTML(t.time||"")} · ⏳ ${escapeHTML(remain)}</p><p style="font-size:12px;color:#cbd5e1">👥 Joined: ${Number(t.joinedCount||0)}/${Number(t.slots||0)} · Room ID: ${escapeHTML(t.roomId||"पर्खनुहोस्...")}</p><div class="room-details-box" style="margin-top:8px"><h4>🗺️ ${t.gameMode==="BR"?"BR SHARE":"JOINED PLAYERS"} (${people.length})</h4>${roster}</div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn" style="flex:1;margin:0;background:#0284c7" onclick="openEditHostRoomModal('${escapeHTML(t.id)}')">✏️ EDIT</button><button class="btn" style="flex:1;margin:0;background:#b91c1c" onclick="deletePlayerCustomRoom('${escapeHTML(t.id)}')">🗑️ DELETE</button></div></div>`;
+  }).join("") : `<div class="empty">तपाईंले Create गरेको सक्रिय टुर्नामेन्ट छैन।</div>`;
+}
+
+function updateMyTournamentStats(){
+  const joined = (onlineRegistrations[currentUid] || []).length;
+  const created = onlineTournaments.filter(t => t && t.hostedByPlayer && String(t.hostUid) === String(currentUid) && !isTournamentExpired(t)).length;
+  const joinedEl = document.getElementById("playerCount");
+  const createdEl = document.getElementById("myCustomCreatedCount");
+  if(joinedEl) joinedEl.innerText = joined;
+  if(createdEl) createdEl.innerText = created;
+  renderHomeActivityLists();
+}
+
 function renderTournaments(){
   const list = document.getElementById("tournamentList"), home = document.getElementById("homeTournamentList");
   if(!list || !home) return;
@@ -2284,20 +2315,23 @@ function createTournamentCard(t){
   const card = document.createElement("div"); card.className = "tournament-card";
   const userJoined = currentUid && (onlineRegistrations[currentUid]||[]).some(r=>Number(r.tournamentId)===Number(t.id));
   const isHost = currentUid && t.hostUid === currentUid;
-  const isFull = Number(t.joinedCount || 0) >= Number(t.slots || 12);
+  const actualJoinedCount = Math.max(Number(t.joinedCount || 0), t.participants && typeof t.participants === "object" ? Object.keys(t.participants).length : 0);
+  const isFull = actualJoinedCount >= Number(t.slots || 12);
   const joinButton = isHost ? `<button class="btn" style="background:#0f766e" disabled>👑 तपाईंको आफ्नै रुम</button>`
     : userJoined ? `<button class="btn" style="background:#16a34a" disabled>✅ JOINED</button>`
     : isFull ? `<button class="btn" style="background:#7f1d1d" disabled>🚫 SLOT FULL</button>`
     : `<button class="btn" style="background:${Number(t.fee||0)===0?'#059669':'#2563eb'}" onclick="joinTournament('${t.id}')">${Number(t.fee||0)===0?'🎁 FREE JOIN':'JOIN — रु '+Number(t.fee)}</button>`;
   const roomBox = (userJoined || isHost) ? `<div class="room-details-box"><h4>🔑 Room Credentials</h4><p><b>ID:</b> ${escapeHTML(t.roomId||"पर्खनुहोस्...")}</p><p><b>Pass:</b> ${escapeHTML(t.roomPass||"पर्खनुहोस्...")}</p></div>` : "";
+  const joinedPlayers = t.participants && typeof t.participants === "object" ? Object.values(t.participants) : [];
+  const participantsBox = (t.hostedByPlayer || joinedPlayers.length) ? `<div class="room-details-box" style="margin-top:9px"><h4>👥 ${t.gameMode === "BR" ? "🗺️ BR SHARE • Joined Players" : "Joined Players"} (${joinedPlayers.length})</h4>${joinedPlayers.length ? joinedPlayers.map(p => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #334155"><div><b style="color:#fff">${escapeHTML(p.playerName||p.ign||"Player")}</b><div style="font-size:11px;color:#94a3b8">Game UID: ${escapeHTML(p.gameId||"N/A")}</div></div>${p.uid && p.uid!==currentUid ? `<button class="btn" style="width:auto;margin:0;padding:6px 9px;background:#7c3aed" onclick="openPlayerChat('${escapeHTML(p.uid)}')">💬 Message</button>` : `<small style="color:#4ade80">${p.uid===currentUid?"You":""}</small>`}</div>`).join("") : `<small style="color:#94a3b8">अहिलेसम्म कोही Join भएको छैन।</small>`}</div>` : "";
   const gunsBadges = (t.allowedGuns ? t.allowedGuns.split(", ") : ["ALL GUNS"]).map(g => `<span class="gun-tag">🔫 ${escapeHTML(g)}</span>`).join(" ");
   card.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center"><div class="game-card-emoji">${GAME_EMOJIS[t.gameCategory]||"🎮"}</div><span class="badge-host">${t.hostedByPlayer?'👤 Host':'👑 Official'}</span></div>
     <span class="status open">● OPEN</span><span class="badge-mode ${t.gameMode==='CS'?'badge-cs':'badge-br'}">${t.gameMode==='CS'?'💥 CS':'🗺️ BR'}</span><span class="badge-mode badge-vs">⚔️ ${escapeHTML(t.vsFormat||'Custom')}</span><span class="expiry-pill">⏳ ${escapeHTML(getRemainingHoursLabel(t))}</span>
     <h3 style="margin-top:6px">${escapeHTML(t.game)}</h3>
-    <div class="info">📅 ${escapeHTML(t.date)} | ⏰ ${escapeHTML(t.time)}<br>💰 Entry: <b>${Number(t.fee||0)===0?'FREE':'रु '+Number(t.fee)}</b> | 🏆 Prize: <b style="color:#eab308">रु ${escapeHTML(t.prize)}</b> | 👥 Slots: ${Number(t.joinedCount || 0)}/${Number(t.slots)}</div>
-    <div class="match-rules-box"><span class="rule-tag">🛡️ ${escapeHTML(t.ruleWall||'Limited Wall')}</span><span class="rule-tag">🔫 ${escapeHTML(t.ruleGunLimit||'Limited Guns')}</span><span class="rule-tag">🎯 ${escapeHTML(t.ruleHeadshot||'Normal')}</span><div style="margin-top:4px">${gunsBadges}</div></div>
-    ${joinButton}${roomBox}
+    <div class="info">📅 ${escapeHTML(t.date)} | ⏰ ${escapeHTML(t.time)}<br>🕒 ${escapeHTML(getPublishedAgo(t.createdAt))}<br>💰 Entry: <b>${Number(t.fee||0)===0?'FREE':'रु '+Number(t.fee)}</b> | 🏆 Prize: <b style="color:#eab308">रु ${escapeHTML(t.prize)}</b> | 👥 Slots: ${Math.max(Number(t.joinedCount || 0), t.participants && typeof t.participants === "object" ? Object.keys(t.participants).length : 0)}/${Number(t.slots)}</div>
+    <div class="match-rules-box"><span class="rule-tag">🛡️ ${escapeHTML(t.ruleWall||'Unlimited Wall')}</span><span class="rule-tag">🔫 ${escapeHTML(t.ruleGunLimit||'Unlimited Guns')}</span><span class="rule-tag">🔫 ${escapeHTML(t.ruleAmmo||'Unlimited Ammo')}</span><span class="rule-tag">🎯 ${escapeHTML(t.ruleHeadshot||'Normal')}</span><div style="margin-top:4px">${gunsBadges}</div></div>
+    ${joinButton}${roomBox}${participantsBox}
     ${isHost ? `<div style="display:flex;gap:8px;margin-top:8px"><button class="btn" style="flex:1;margin:0;background:#0284c7" onclick="openEditHostRoomModal('${escapeHTML(t.id)}')">✏️ EDIT</button><button class="btn" style="flex:1;margin:0;background:#b91c1c" onclick="deletePlayerCustomRoom('${escapeHTML(t.id)}')">🗑️ DELETE</button></div>` : ''}
   `;
   return card;
@@ -2310,27 +2344,75 @@ function joinTournament(id){
   if(onlineUsers[currentUid]){ document.getElementById("playerName").value = onlineUsers[currentUid].ign || ""; document.getElementById("gameId").value = onlineUsers[currentUid].gameUid || ""; }
   showPage("join");
 }
-function confirmJoin(){
+async function confirmJoin(){
   if(!selectedTournament || !currentUid) return;
   const name = document.getElementById("playerName").value.trim(), gameId = document.getElementById("gameId").value.trim();
   if(!name || !gameId){ alert("IGN र UID लेख्नुहोस्!"); return; }
-  const fee = Number(selectedTournament.fee || 0), pts = Number((onlineUsers[currentUid] && onlineUsers[currentUid].points) || 0);
-  const voucherEntry = (fee===20||fee===40) && Array.isArray(window._latestUserVouchers) ? window._latestUserVouchers.find(e => !e.val.used && Number(e.val.matchFee)===fee) : null;
-  if(voucherEntry) db.ref(`vouchers/${currentUid}/${voucherEntry.key}/used`).set(true);
-  else if(fee > 0 && pts < fee){ alert("❌ ब्यालेन्स पुगेन!"); showPage("walletPage"); return; }
-  else if(fee > 0){ db.ref("users/" + currentUid + "/points").transaction(c => Number(c||0) - fee); addHistory(currentUid, -fee, "Joined " + selectedTournament.game); }
   if(isTournamentExpired(selectedTournament)){ alert("⏰ यो म्याचको समय समाप्त भइसकेको छ!"); showPage("tournaments"); return; }
-  const curJoined = Number(selectedTournament.joinedCount || 0);
-  const maxSlots = Number(selectedTournament.slots || 12);
-  if(curJoined >= maxSlots){ alert("🚫 स्लट भरिसक्यो!"); showPage("tournaments"); return; }
   const regs = onlineRegistrations[currentUid] || [];
   if(regs.some(r => String(r.tournamentId) === String(selectedTournament.id))){ alert("✅ पहिले नै जोइन छ!"); showPage("registrations"); return; }
-  regs.push({ id: Date.now().toString(), tournamentId: selectedTournament.id, tournament: selectedTournament.game, playerName: name, gameId, entryFee: fee, date: new Date().toLocaleString() });
-  db.ref("registrations/" + currentUid).set(regs);
-  db.ref("tournaments/" + selectedTournament.id + "/joinedCount").transaction(c => Number(c || 0) + 1);
-  alert("🎉 जोइन भयो!"); showPage("registrations");
-}
+  const fee = Number(selectedTournament.fee || 0);
+  const voucherEntry = (fee===20||fee===40) && Array.isArray(window._latestUserVouchers) ? window._latestUserVouchers.find(e => !e.val.used && Number(e.val.matchFee)===fee) : null;
+  const pts = Number((onlineUsers[currentUid] && onlineUsers[currentUid].points) || 0);
+  if(fee > 0 && !voucherEntry && pts < fee){ alert("❌ ब्यालेन्स पुगेन!"); showPage("walletPage"); return; }
 
+  const maxSlots = Number(selectedTournament.slots || 12);
+  const tournamentRef = db.ref("tournaments/" + selectedTournament.id);
+  const joinedAt = Date.now();
+  const playerRecord = { uid: currentUid, playerName: name, gameId, joinedAt, date: new Date(joinedAt).toLocaleString() };
+  try{
+    // Reserve the player and increment the count in one transaction on the whole tournament.
+    const reservation = await tournamentRef.transaction(current => {
+      if(!current || current.status !== "Open") return;
+      const people = current.participants && typeof current.participants === "object" ? current.participants : {};
+      const count = Math.max(Number(current.joinedCount || 0), Object.keys(people).length);
+      if(people[currentUid] || count >= maxSlots) return;
+      people[currentUid] = playerRecord;
+      current.participants = people;
+      current.joinedCount = count + 1;
+      return current;
+    });
+    if(!reservation.committed){ alert("🚫 सबै स्लट भरिइसकेका छन् वा तपाईं पहिले नै Join हुनुहुन्छ।"); showPage("tournaments"); return; }
+
+    if(voucherEntry){
+      await db.ref(`vouchers/${currentUid}/${voucherEntry.key}/used`).set(true);
+    } else if(fee > 0){
+      const debit = await db.ref("users/" + currentUid + "/points").transaction(c => {
+        const balance = Number(c || 0);
+        if(balance < fee) return;
+        return balance - fee;
+      });
+      if(!debit.committed){
+        await tournamentRef.transaction(current => {
+          if(!current || !current.participants || !current.participants[currentUid]) return current;
+          delete current.participants[currentUid];
+          current.joinedCount = Math.max(0, Number(current.joinedCount || 1) - 1);
+          return current;
+        });
+        alert("❌ ब्यालेन्स पुगेन! तपाईंको स्लट सुरक्षित राखिएन।"); showPage("walletPage"); return;
+      }
+      addHistory(currentUid, -fee, "Joined " + selectedTournament.game);
+    }
+
+    const updatedRegs = (onlineRegistrations[currentUid] || []).slice();
+    updatedRegs.push({ id: String(joinedAt), uid: currentUid, tournamentId: selectedTournament.id, tournament: selectedTournament.game, playerName: name, gameId, entryFee: fee, date: new Date(joinedAt).toLocaleString() });
+    await db.ref("registrations/" + currentUid).set(updatedRegs);
+    if(!onlineRegistrations[currentUid]) onlineRegistrations[currentUid] = [];
+    onlineRegistrations[currentUid] = updatedRegs;
+    alert("🎉 Join सफल भयो! तपाईंको Game Name र UID सूचीमा देखिन्छ।");
+    showPage("registrations");
+  }catch(err){
+    console.error(err);
+    // Do not leave a reserved slot behind if the registration save failed.
+    try{ await tournamentRef.transaction(current => {
+      if(!current || !current.participants || !current.participants[currentUid]) return current;
+      delete current.participants[currentUid];
+      current.joinedCount = Math.max(0, Number(current.joinedCount || 1) - 1);
+      return current;
+    }); }catch(e){}
+    alert("❌ Join सेभ भएन। फेरि प्रयास गर्नुहोस्।");
+  }
+}
 function openCreateCustomModal(){ onPlayerGameSelected(); document.getElementById("createCustomModalOverlay").style.display = "flex"; }
 function closeCreateCustomModal(){ document.getElementById("createCustomModalOverlay").style.display = "none"; }
 function onPlayerGameSelected(){
@@ -2364,58 +2446,39 @@ function onPlayerGameSelected(){
   });
 }
 function onPlayerCreateMethodChange(){
-  const method = document.getElementById("pHostCreateMethod").value;
-  const feeEl = document.getElementById("pHostFee");
   const hint = document.getElementById("pHostMethodHint");
-  if(method === "voucher40"){
-    feeEl.value = 40;
-    hint.innerText = "🎟️ रु ४० म्याच भाउचर छान्नुभएको छ — तपाईंको उपलब्ध भाउचर प्रयोग हुनेछ।";
-  } else if(method === "voucher20"){
-    feeEl.value = 20;
-    hint.innerText = "🎟️ रु २० म्याच भाउचर छान्नुभएको छ — तपाईंको उपलब्ध भाउचर प्रयोग हुनेछ।";
-  } else if(method === "custom_card"){
-    hint.innerText = "🃏 कस्टम कार्डबाट रुम बनाइनेछ (Custom Card Hosted)।";
-  } else {
-    hint.innerText = "सामान्य Entry Fee तोकेर रुम बनाउनुहोस्।";
-  }
+  hint.innerText = "💰 वालेटबाट Entry Fee तोकेर रुम बनाउनुहोस्।";
 }
 
 function submitPlayerCustomRoom(){
+  if(!currentUid){ alert("पहिले लगइन गर्नुहोस्!"); return; }
+  if(customRoomSubmitting) return;
+  customRoomSubmitting = true;
+  const submitBtn = document.querySelector('#createCustomModalOverlay button[onclick="submitPlayerCustomRoom()"]');
+  if(submitBtn) submitBtn.disabled = true;
   const game = document.getElementById("pHostGame").value, vs = document.getElementById("pHostVs").value;
-  const mode = document.getElementById("pHostMode").value, slots = enforceSlotLimit(mode, document.getElementById("pHostSlots").value);
+  const mode = document.getElementById("pHostMode").value, slots = getFixedSlotsForFormat(vs, mode);
   const createMethod = document.getElementById("pHostCreateMethod").value;
-  let fee = Number(document.getElementById("pHostFee").value || 0);
+  const fee = Math.max(0, Number(document.getElementById("pHostFee").value || 0));
   const prize = document.getElementById("pHostPrize").value.trim() || (fee*2);
   const wall = document.getElementById("pHostWall").value, gunLimit = document.getElementById("pHostGunLimit").value, headshot = document.getElementById("pHostHeadshot").value;
-
-  if(createMethod === "voucher40" || createMethod === "voucher20"){
-    const needFee = createMethod === "voucher40" ? 40 : 20;
-    fee = needFee;
-    const voucherEntry = Array.isArray(window._latestUserVouchers)
-      ? window._latestUserVouchers.find(e => !e.val.used && Number(e.val.matchFee) === needFee)
-      : null;
-    if(!voucherEntry){
-      alert(`❌ तपाईंसँग उपलब्ध रु ${needFee} म्याच भाउचर छैन! Daily Spin वा Rewards बाट प्राप्त गर्नुहोस्।`);
-      return;
-    }
-    db.ref(`vouchers/${currentUid}/${voucherEntry.key}/used`).set(true);
-    addHistory(currentUid, 0, `Used रु ${needFee} Voucher to Create Custom Room`);
-  }
-
-  const methodBadge = createMethod === "voucher40" ? "रु ४० भाउचर"
-    : createMethod === "voucher20" ? "रु २० भाउचर"
-    : createMethod === "custom_card" ? "कस्टम कार्ड"
-    : "वालेट (रु)";
-
-  const tId = Date.now().toString(), ign = (onlineUsers[currentUid] && onlineUsers[currentUid].ign) || "Host";
-  db.ref("tournaments/" + tId).set({
-    id: tId, createdAt: Number(tId), validUntilTs: Number(tId) + MATCH_EXPIRY_MS, game: `${game} ${vs} Challenge`, gameCategory: game, gameMode: mode, vsFormat: vs,
+  const methodBadge = "वालेट (रु)";
+  const now = Date.now(), tId = String(now), ign = (onlineUsers[currentUid] && onlineUsers[currentUid].ign) || "Host";
+  const roomData = {
+    id: tId, createdAt: now, validUntilTs: now + MATCH_EXPIRY_MS,
+    game: `${game} ${vs} Challenge`, gameCategory: game, gameMode: mode, vsFormat: vs,
     createMethod, createMethodLabel: methodBadge,
     ruleWall: wall, ruleGunLimit: gunLimit, ruleHeadshot: headshot, ruleSkill: "Skill YES", allowedGuns: playerSelectedGuns.join(", "),
-    date: getLocalDateKey(0), time: "Instant Match", fee, prize, slots, status: "Open", roomId: "", roomPass: "",
-    hostedByPlayer: true, hostUid: currentUid, hostIgn: ign, joinedCount: 1
-  });
-  closeCreateCustomModal(); alert(`🎉 रुम प्रकाशित भयो! (${methodBadge})`);
+    date: getLocalDateKey(0), time: new Date(now).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}),
+    fee, prize, slots, status: "Open", roomId: "", roomPass: "",
+    ruleAmmo: "Unlimited Ammo", hostedByPlayer: true, hostUid: currentUid, hostIgn: ign, joinedCount: 0
+  };
+  // Keep every custom room published by this player. Each room expires on its own
+  // 24-hour timer; creating a new room must not delete the previous one.
+  db.ref("tournaments/" + tId).set(roomData)
+    .then(() => { closeCreateCustomModal(); renderHomeActivityLists(); alert(`🎉 Custom Room प्रकाशित भयो! यो २४ घण्टापछि मात्र Expire हुनेछ। (${methodBadge})`); })
+    .catch(err => { console.error(err); alert("❌ रुम प्रकाशित हुन सकेन। इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।"); })
+    .finally(() => { customRoomSubmitting = false; if(submitBtn) submitBtn.disabled = false; });
 }
 function openEditHostRoomModal(tId){
   const room = onlineTournaments.find(t => String(t.id) === String(tId)); if(!room) return;
@@ -2423,8 +2486,8 @@ function openEditHostRoomModal(tId){
   document.getElementById("editHostFee").value = Number(room.fee||0);
   document.getElementById("editHostPrize").value = room.prize||"";
   document.getElementById("editHostSlots").value = Number(room.slots||2);
-  document.getElementById("editHostWall").value = "Limited Wall";
-  document.getElementById("editHostGunLimit").value = room.ruleGunLimit || "Limited Guns";
+  document.getElementById("editHostWall").value = room.ruleWall || "Unlimited Wall";
+  document.getElementById("editHostGunLimit").value = room.ruleGunLimit || "Unlimited Guns";
   document.getElementById("editHostHeadshot").value = room.ruleHeadshot || "Normal (Head + Body)";
   document.getElementById("editHostCredsNotice").innerText = "ℹ️ स्लट भरिएपछि वा खेलाडी जोइन भएपछि Room ID र Password सुरक्षित साथ सेभ गर्नुहोस्।";
   document.getElementById("editHostGameRoomId").value = room.roomId||"";
@@ -2439,13 +2502,21 @@ function saveHostRoomEdits(){
     prize: document.getElementById("editHostPrize").value.trim(),
     slots: Number(document.getElementById("editHostSlots").value||2),
     ruleWall: document.getElementById("editHostWall").value,
-    ruleGunLimit: document.getElementById("editHostGunLimit").value,
+    ruleGunLimit: "Unlimited Guns",
+    ruleAmmo: "Unlimited Ammo",
     ruleHeadshot: document.getElementById("editHostHeadshot").value,
     roomId: document.getElementById("editHostGameRoomId").value.trim(),
     roomPass: document.getElementById("editHostGameRoomPass").value.trim()
   }).then(()=>{ closeEditHostRoomModal(); alert("✅ अपडेट भयो!"); });
 }
-function deletePlayerCustomRoom(tId){ if(confirm("रुम हटाउने?")) db.ref("tournaments/" + tId).remove(); }
+function deletePlayerCustomRoom(tId){
+  const room = onlineTournaments.find(t => String(t.id) === String(tId));
+  if(!room || String(room.hostUid) !== String(currentUid)){ alert("यो Custom Room हटाउने अनुमति तपाईंलाई छैन।"); return; }
+  if(confirm("यो Custom Room र यसको Joined Players सूची पनि हटाउने?")) {
+    db.ref("tournaments/" + tId).remove().then(()=>{ renderHomeActivityLists(); alert("✅ Custom Room हटाइयो।"); })
+      .catch(err=>{ console.error(err); alert("❌ हटाउन सकिएन।"); });
+  }
+}
 
 /* WALLET & REGISTRATIONS */
 function requestAdminQR(){
@@ -2819,25 +2890,30 @@ function displayAdminTournaments(){
 function saveRoomDetails(id){ db.ref("tournaments/" + id).update({ roomId: document.getElementById("adminRoomId_"+id).value.trim(), roomPass: document.getElementById("adminRoomPass_"+id).value.trim() }).then(()=>alert("✅ सेभ भयो!")); }
 function deleteTournament(id){ if(confirm("डिलिट गर्ने?")) db.ref("tournaments/" + id).remove(); }
 function addTournament(){
+  if(officialTournamentSubmitting) return;
+  officialTournamentSubmitting = true;
+  const publishBtn = document.querySelector('button[onclick="addTournament()"]');
+  if(publishBtn) publishBtn.disabled = true;
   const gameCat = document.getElementById("newGameSelect").value, gameMode = document.getElementById("newModeSelect").value, vsFormat = adminSelectedVsFormat || "4v4";
-  const date = document.getElementById("newDate").value.trim() || getLocalDateKey(0);
-  const validUntilRaw = document.getElementById("newValidUntil").value;
-  const validUntilTs = validUntilRaw ? new Date(validUntilRaw).getTime() : (Date.now() + 6 * 3600000);
-  const time = validUntilRaw ? new Date(validUntilRaw).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " सम्म" : "6h सम्म";
-  const fee = Number(document.getElementById("newFee").value || 0), slots = enforceSlotLimit(gameMode, document.getElementById("newSlots").value);
+  const now = Date.now(), date = getLocalDateKey(0);
+  const validUntilTs = now + MATCH_EXPIRY_MS;
+  const time = new Date(now).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+  const fee = Number(document.getElementById("newFee").value || 0), slots = gameMode === "CS" ? getFixedSlotsForFormat(vsFormat, gameMode) : enforceSlotLimit(gameMode, document.getElementById("newSlots").value);
   let prize = Number(document.getElementById("newPrize").value || 0);
   if(gameMode==="CS" && fee>0) prize = fee*2;
-  if(!slots){ alert("स्लट भर्नुहोस्!"); return; }
-  const id = Date.now().toString();
+  if(!slots || slots < 2){ alert("कम्तीमा २ वटा स्लट भर्नुहोस्!"); officialTournamentSubmitting = false; if(publishBtn) publishBtn.disabled = false; return; }
+  const id = String(now);
   db.ref("tournaments/" + id).set({
-    id, createdAt: Number(id), validUntilTs, game: document.getElementById("newGameTitle").value.trim() || `${gameCat} ${vsFormat} (${gameMode})`,
-    gameCategory: gameCat, gameMode, vsFormat, ruleWall: "Limited Wall",
-    ruleGunLimit: document.getElementById("newRuleGunLimit").value || "Limited Guns",
+    id, createdAt: now, validUntilTs, game: document.getElementById("newGameTitle").value.trim() || `${gameCat} ${vsFormat} (${gameMode})`,
+    gameCategory: gameCat, gameMode, vsFormat, ruleWall: "Unlimited Wall",
+    ruleGunLimit: "Unlimited Guns", ruleAmmo: document.getElementById("newCsEconomyRule")?.value || "Unlimited Ammo / Full Loadout",
     ruleHeadshot: document.getElementById("newRuleHeadshot").value, ruleSkill: document.getElementById("newRuleSkill").value,
     allowedGuns: currentlySelectedGuns.join(", "), date, time, fee, prize, slots, joinedCount: 0, status: "Open", roomId: "", roomPass: "", hostedByPlayer: false
-  });
-  pushGlobalAlert("🏆 New Tournament!", `${gameCat} ${vsFormat} सुरु भयो!`);
-  alert("🎉 थपियो!");
+  }).then(()=>{
+    pushGlobalAlert("🏆 New Tournament!", `${gameCat} ${vsFormat} सुरु भयो!`);
+    alert("🎉 टुर्नामेन्ट प्रकाशित भयो! अहिलेबाट २४ घण्टापछि स्वतः हट्नेछ।");
+  }).catch(err=>{ console.error(err); alert("❌ टुर्नामेन्ट प्रकाशित भएन। फेरि प्रयास गर्नुहोस्।"); })
+    .finally(()=>{ officialTournamentSubmitting = false; if(publishBtn) publishBtn.disabled = false; });
 }
 function deletePlayerPermanently(uid){ if(confirm("सधैंको लागि DELETE गर्ने?")) db.ref().update({ [`users/${uid}`]:null, [`registrations/${uid}`]:null, [`history/${uid}`]:null, [`vouchers/${uid}`]:null, [`qrRequests/${uid}`]:null }); }
 function directBalance(uid, mode){ const amt = Number(prompt(mode===1?"कति थप्ने?":"कति घटाउने?")); if(!amt) return; db.ref("users/" + uid + "/points").transaction(c=>Number(c||0)+amt*mode); }
