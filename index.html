@@ -530,7 +530,6 @@ button:focus-visible, .btn:focus-visible, .mode-btn:focus-visible, .vs-btn:focus
         <button onclick="showPage('home'); closeMenu()">🏠 Home</button>
         <button onclick="showPage('tournaments'); closeMenu()">🏆 Games</button>
         <button onclick="showPage('dailyTasksPage'); closeMenu()">🎁 Daily Task</button>
-        <button onclick="showPage('weeklyTasksPage'); closeMenu()">🏆 Weekly Task</button>
         <button onclick="showPage('profilePage'); closeMenu()">👤 Profile</button>
         <button onclick="showPage('registrations'); closeMenu()">🏅 Join</button>
         <button onclick="showPage('walletPage'); closeMenu()">💰 Wallet</button>
@@ -585,8 +584,7 @@ button:focus-visible, .btn:focus-visible, .mode-btn:focus-visible, .vs-btn:focus
         <div class="stat"><h2 id="playerCount">0</h2><p>Joined Matches</p></div>
         <div class="stat"><h2 id="myCustomCreatedCount">0</h2><p>Custom Created</p></div>
         <div class="stat"><h2 id="userRankDisplay">🏆 #1</h2><p>Rank</p></div>
-        <div class="stat"><h2 id="myWeeklyBooyahCount" style="color:#facc15">0</h2><p>Weekly Booyah</p></div>
-      </div>
+        </div>
 
       <div class="filter-container">
         <div class="filter-title">🎮 Select Game:</div>
@@ -690,31 +688,7 @@ button:focus-visible, .btn:focus-visible, .mode-btn:focus-visible, .vs-btn:focus
           <small id="spinResultText" style="color:#4ade80;font-weight:bold;min-height:16px"></small>
         </div>
 
-        <hr style="border:none;border-top:1px solid #252b45;margin:16px 0">
-
-        <h3 style="font-size:15px;color:#4ade80">🎟️ Weekly Booyah Vouchers</h3>
-        <p style="font-size:12px;color:#cbd5e1">साप्ताहिक Booyah विजेताका भाउचरहरू यहाँ देखिन्छन्।</p>
-        <div id="claimedVouchersList" style="margin-top:12px;font-size:12px;color:#cbd5e1"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- WEEKLY TASKS & AUTO BOOYAH LEADERBOARD PAGE -->
-  <div id="weeklyTasksPage" class="page">
-    <div class="container">
-      <h2 style="margin-bottom:14px">🏆 Weekly Task & Auto Booyah Leaders</h2>
-      <div class="weekly-booyah-box" id="weeklyBooyahSection">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-          <div>
-            <h3 style="font-size:16px;color:#facc15">🏆 Weekly Booyah Leaderboard (Weekly Winners)</h3>
-            <small id="weeklyPeriodLabel" style="color:#cbd5e1">Top 3 players with the most Booyahs / match wins each week receive coin vouchers</small>
-          </div>
-          <span style="background:rgba(250,204,21,0.15);border:1px solid #facc15;color:#fde047;padding:4px 10px;border-radius:10px;font-size:11px;font-weight:bold">🎟️ Top 1: 500 • Top 2: 300 • Top 3: 200</span>
-        </div>
-
-        <div id="weeklyPodiumGrid" class="podium-grid"></div>
-        <div id="weeklyVoucherClaimArea"></div>
-        <div id="weeklyLeaderboardRows" style="margin-top:8px"></div>
+        
       </div>
     </div>
   </div>
@@ -778,7 +752,7 @@ button:focus-visible, .btn:focus-visible, .mode-btn:focus-visible, .vs-btn:focus
         <button class="clear-hist-btn" onclick="clearAllPlayedMatches()">🧹 Clear All Matches</button>
       </div>
       <div class="rule-notice" style="background:rgba(56,189,248,0.1);border-color:#38bdf8;color:#bae6fd">
-        ℹ️ <b>Rules:</b> After the match, tap <b>CLAIM VICTORY</b> and submit 2 required screenshots (Booyah and Match History). Approved wins are automatically counted on the Weekly Booyah Leaderboard.
+        ℹ️ <b>Rules:</b> After the match, tap <b>CLAIM VICTORY</b> and submit 2 required screenshots (Booyah and Match History).
       </div>
       <div id="registrationList"></div>
     </div>
@@ -900,7 +874,6 @@ button:focus-visible, .btn:focus-visible, .mode-btn:focus-visible, .vs-btn:focus
     <button id="nav-home" class="active-nav" onclick="showPage('home')"><span>🏠</span>Home</button>
     <button id="nav-tournaments" onclick="showPage('tournaments')"><span>🏆</span>Tournament</button>
     <button id="nav-dailyTasksPage" onclick="showPage('dailyTasksPage')"><span>🎁</span>Daily Task</button>
-    <button id="nav-weeklyTasksPage" onclick="showPage('weeklyTasksPage')"><span>🏆</span>Weekly</button>
     <button id="nav-walletPage" onclick="showPage('walletPage')"><span>💰</span>Wallet</button>
   </div>
 </div>
@@ -1116,17 +1089,6 @@ button:focus-visible, .btn:focus-visible, .mode-btn:focus-visible, .vs-btn:focus
       <div class="admin-stat"><h2 id="adminPendingCount">0</h2><p>Pending Dep</p></div>
     </div>
 
-    <!-- 🏆 WEEKLY BOOYAH REWARD DISTRIBUTION (ADMIN) -->
-    <div class="add-box" style="border:1px solid #f59e0b;margin-bottom:16px">
-      <h3 style="color:#facc15">🏆 Weekly Booyah Leaderboard & Voucher Control (Top 1: 500 • Top 2: 300 • Top 3: 200 Coins)</h3>
-      <p style="font-size:12px;color:#cbd5e1;margin:4px 0 10px">यहाँबाट साप्ताहिक बोया विजेता हेर्न, म्यानुअल Booyah थप्न, र Top 1/2/3 को Coins Voucher जारी/रिसेट गर्न सकिन्छ।</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-        <button class="btn" style="width:auto;background:#eab308;color:#111;padding:9px 14px;font-size:12px" onclick="issueWeeklyBooyahVouchersNow()">🎟️ ISSUE TOP 3 VOUCHERS NOW</button>
-        <button class="btn" style="width:auto;background:#475569;padding:9px 14px;font-size:12px" onclick="resetWeeklyBooyahCycle()">🔄 START NEW WEEK CYCLE</button>
-      </div>
-      <div id="adminWeeklyBooyahList"></div>
-    </div>
-
     <div class="add-box" style="border:1px solid #9333ea; margin-bottom:16px;">
       <h3 style="color:#c084fc">📢 Send Broadcast & Live Sound Alert to All Players</h3>
       <textarea id="adminBroadcastInput" rows="3" placeholder="सबै प्लेयरहरूको फोNo messagesा टक्क आवाज र नोटिफिकेसनसहित पठाउने अपडेट/मेसेज यहाँ लेख्नुहोस्..." style="margin-top:8px;"></textarea>
@@ -1162,7 +1124,20 @@ button:focus-visible, .btn:focus-visible, .mode-btn:focus-visible, .vs-btn:focus
       <span>📸 Deposit Verification (<span id="depBadge">0</span>)</span> <span>▼</span>
     </div>
     <div id="accDeposits" class="accordion-content admin-panel">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:10px">
+        <button class="clear-hist-btn" onclick="clearAllDeposits()">🗑️ CLEAR ALL DEPOSIT HISTORY</button>
+      </div>
       <div id="adminDepositList"></div>
+    </div>
+
+    <div class="accordion-header" onclick="toggleAccordion('accPlayerMatches')">
+      <span>🏅 Players Joined Matches History (<span id="playerMatchesBadge">0</span>)</span> <span>▼</span>
+    </div>
+    <div id="accPlayerMatches" class="accordion-content admin-panel">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:10px">
+        <button class="clear-hist-btn" onclick="clearAllPlayersJoinedMatches()">🗑️ CLEAR ALL JOINED MATCHES</button>
+      </div>
+      <div id="adminPlayerMatchesList"></div>
     </div>
 
     <div class="accordion-header" onclick="toggleAccordion('accWithdraws')">
@@ -1299,13 +1274,9 @@ button:focus-visible, .btn:focus-visible, .mode-btn:focus-visible, .vs-btn:focus
       <div style="background:#080b16;padding:10px;border-radius:10px;border:1px solid #334155;margin:8px 0">
         <label style="font-size:12px;color:#38bdf8;font-weight:bold;display:block">📅 मिति र समय (Auto-selected Today):</label>
         <input id="newDate" type="date" style="margin-top:4px">
-        <label style="font-size:12px;color:#facc15;font-weight:bold;display:block;margin-top:6px">⏳ Tournament Expiry अवधि (१ देखि १० दिन):</label>
-        <select id="newExpiryDays" style="margin-top:4px">
-          <option value="1">१ दिन</option><option value="2">२ दिन</option><option value="3">३ दिन</option>
-          <option value="4">४ दिन</option><option value="5">५ दिन</option><option value="6">६ दिन</option>
-          <option value="7">७ दिन</option><option value="8">८ दिन</option><option value="9">९ दिन</option><option value="10">१० दिन</option>
-        </select>
-        <small style="color:#94a3b8">पब्लिस गरेको समयदेखि तपाईंले छानेको दिन पूरा भएपछि मात्र म्याच स्वतः बन्द/हट्नेछ।</small>
+        <label style="font-size:12px;color:#facc15;font-weight:bold;display:block;margin-top:6px">⏰ कति बजेसम्म चल्ने / उपलब्ध हुने (Valid Until):</label>
+        <input id="newValidUntil" type="datetime-local" style="margin-top:4px">
+        <small style="color:#94a3b8">पब्लिस गरेपछि यो समय सकिएसँगै म्याच स्वतः बन्द/हट्नेछ।</small>
       </div>
       <label style="font-size:12px;color:#cbd5e1;display:block">इन्ट्री शुल्क [Free को लागि 0 लेख्नुहोस्]:</label>
       <input id="newFee" type="number" min="0" placeholder="Entry Fee (रु) [0 भए Free Entry]" oninput="handleAdminFeeInput()">
@@ -1583,10 +1554,16 @@ function handleAuth(){
     }
     auth.createUserWithEmailAndPassword(email, pass).then(cred => {
       db.ref("history/" + cred.user.uid).set([{ amount: 5, reason: "🎉 Welcome Registration Bonus", date: new Date().toLocaleString() }]);
-      return db.ref("users/" + cred.user.uid).set({
-        uid: cred.user.uid, email, ign, gameUid,
-        avatar: "https://cdn-icons-png.flaticon.com/512/149/149071.png",
-        points: 5, coins: 0, status: "active", lastActive: new Date().toLocaleString()
+      const emailKey = encodeURIComponent(email.toLowerCase());
+      return db.ref().update({
+        [`emailToUid/${emailKey}`]: cred.user.uid,
+        [`users/${cred.user.uid}`]: {
+          uid: cred.user.uid, email, ign, gameUid,
+          avatar: "https://cdn-icons-png.flaticon.com/512/149/149071.png",
+          points: 5, coins: 0, status: "active",
+          lastActive: new Date().toLocaleString(),
+          lastActiveTs: Date.now()
+        }
       });
     }).then(() => {
       btn.disabled = false; btn.innerText = "🔐 LOGIN";
@@ -1600,8 +1577,16 @@ function handleAuth(){
       btn.disabled = false; btn.innerText = "🔐 LOGIN";
       db.ref("users/" + cred.user.uid).once("value", snap => {
         const u = snap.val();
-        if(u && u.status === "banned"){ auth.signOut(); alert("🚫 Your अकाउन्ट ब्यान गरिएको छ!"); }
-        else { db.ref("users/" + cred.user.uid).update({ status: "active", lastActive: new Date().toLocaleString() }); openApp(); }
+        if(!u){
+          auth.signOut();
+          alert("पुरानो अकाउन्ट डिलिट भइसकेको छ। कृपया REGISTER ट्याबबाट नयाँ पासपोर्ट, IGN र UID राखेर फेरि दर्ता गर्नुहोस्।");
+        } else if(u.status === "banned"){
+          auth.signOut();
+          alert("🚫 Your अकाउन्ट ब्यान गरिएको छ!");
+        } else {
+          db.ref("users/" + cred.user.uid).update({ status: "active", lastActive: new Date().toLocaleString(), lastActiveTs: Date.now() });
+          openApp();
+        }
       });
     }).catch(err => {
       btn.disabled = false; btn.innerText = "🔐 LOGIN";
@@ -1850,6 +1835,23 @@ function initGlobalListeners(){
     onlineReports = data ? Object.values(data) : [];
     if(isAdminSession) displayAdminReports();
   }, "reports");
+
+  attachSafeListener("registrations", snap => {
+    const raw = snap.val() || {};
+    const norm = {};
+    Object.entries(raw).forEach(([uid, val]) => {
+      if(Array.isArray(val)) norm[uid] = val;
+      else if(val && typeof val === "object") norm[uid] = Object.values(val);
+      else norm[uid] = [];
+    });
+    onlineRegistrations = norm;
+    if(currentUid){
+      updateRegistrationList();
+      updateMyTournamentStats();
+      renderHomeActivityLists();
+    }
+    if(isAdminSession) displayAdminPlayerMatches();
+  }, "registrations");
 
   attachSafeListener("broadcastNotice", snap => {
     const notice = snap.val();
@@ -2370,27 +2372,20 @@ function cleanupExpiredTournaments(items){
     db.ref("tournaments/" + key).remove().catch(err => console.warn("Expired tournament cleanup failed", err)).finally(() => expiryRemovalInProgress.delete(key));
   });
 }
-function getTournamentExpiryTimestamp(t){
-  const explicitEnd = Number(t && t.validUntilTs || 0);
-  if(explicitEnd > 0) return explicitEnd;
-  const created = Number(t && (t.createdAt || t.id) || 0);
-  if(!created) return 0;
-  const days = Math.min(10, Math.max(1, Number(t && t.expiryDays || 1)));
-  return created + days * 24 * 60 * 60 * 1000;
-}
 function isTournamentExpired(t){
-  const end = getTournamentExpiryTimestamp(t);
-  return end > 0 && Date.now() >= end;
+  const v = Number(t.validUntilTs || 0);
+  if(v > 0) return Date.now() >= v;
+  const c = Number(t.createdAt || t.id || 0);
+  return c > 0 && (Date.now() - c) >= MATCH_EXPIRY_MS;
 }
 function getRemainingHoursLabel(t){
-  const end = getTournamentExpiryTimestamp(t);
-  if(!end) return "समय उपलब्ध छैन";
+  const v = Number(t.validUntilTs || 0);
+  const end = v > 0 ? v : (Number(t.createdAt || t.id || 0) + MATCH_EXPIRY_MS);
+  if(!end) return "24h भित्र";
   const diff = Math.max(0, end - Date.now());
-  if(diff <= 0) return "समाप्त";
-  const days = Math.floor(diff / 86400000);
-  const hrs = Math.floor((diff % 86400000) / 3600000);
+  const hrs = Math.floor(diff / 3600000);
   const mins = Math.floor((diff % 3600000) / 60000);
-  if(days > 0) return `${days}d ${hrs}h बाँकी`;
+  if(diff <= 0) return "समाप्त";
   return hrs > 0 ? `${hrs}h ${mins}m बाँकी` : `${mins}m बाँकी`;
 }
 function getFixedSlotsForFormat(vs, mode){
@@ -2959,7 +2954,7 @@ function loadAdmin(){
   document.getElementById("repBadge").innerText = pRep;
   displayAdminWeeklyBooyah();
   displayAdminOnlinePlayers(); displayAdminOfflinePlayers(); displayAdminArchivedPlayers(); displayAdminBannedPlayers();
-  displayAdminQrRequests(); displayAdminVictories(); displayAdminReports(); displayAdminWithdrawals(); displayAdminDeposits(); displayAdminTournaments();
+  displayAdminQrRequests(); displayAdminVictories(); displayAdminReports(); displayAdminWithdrawals(); displayAdminDeposits(); displayAdminPlayerMatches(); displayAdminTournaments();
 }
 
 function displayAdminQrRequests(){
@@ -2992,7 +2987,7 @@ function displayAdminVictories(){
         ${v.proofImage1?`<a href="${v.proofImage1}" target="_blank"><img src="${v.proofImage1}" class="payment-preview"></a>`:""}
         ${v.proofImage2?`<a href="${v.proofImage2}" target="_blank"><img src="${v.proofImage2}" class="payment-preview"></a>`:""}
       </div>
-      ${v.status==="Pending"?`<button class="add-btn" onclick="rewardWinner('${v.id}','${v.uid}')">🎁 APPROVE & +1 BOOYAH</button><button class="deduct-btn" onclick="rejectVictory('${v.id}')">❌ REJECT</button>`:""}
+      ${v.status==="Pending"?`<button class="add-btn" onclick="rewardWinner('${v.id}','${v.uid}')">🎁 APPROVE & REWARD</button><button class="deduct-btn" onclick="rejectVictory('${v.id}')">❌ REJECT</button>`:""}
       <button class="del-btn" onclick="deleteVictoryProof('${v.id}')">🗑️ DELETE</button>
     </div>
   `).join("") : `<div class="empty">No victory claims found</div>`;
@@ -3010,9 +3005,9 @@ function rewardWinner(id, uid){
     return prev;
   });
   db.ref("victories/" + id).update({ status: "Rewarded (Rs. " + prizeAmt + ")", weekKey: wk, rewardedAt: Date.now() });
-  addHistory(uid, prizeAmt, "Tournament Prize Won 🏆 (+1 Weekly Booyah)");
+  addHistory(uid, prizeAmt, "Tournament Prize Won 🏆");
   setTimeout(() => autoIssueTop3VouchersSilent(), 600);
-  alert(`🎉 Rs. ${prizeAmt} थपियो, Weekly Booyah +1 भयो र Top 3 Voucher Auto-Update हुँदैछ!`);
+  alert(`🎉 Rs. ${prizeAmt} विजेतालाई थपियो!`);
 }
 function rejectVictory(id){ db.ref("victories/" + id + "/status").set("Rejected"); }
 function deleteVictoryProof(id){ db.ref("victories/" + id).remove(); }
@@ -3060,7 +3055,69 @@ function approveWithdraw(id){ db.ref("withdrawals/" + id + "/status").set("Appro
 function rejectWithdraw(id){ const w = onlineWithdrawals.find(x=>String(x.id)===String(id)); if(!w) return; db.ref("withdrawals/" + id + "/status").set("Rejected"); db.ref("users/" + w.uid + "/points").transaction(c=>Number(c||0)+Number(w.amount)); }
 function displayAdminDeposits(){
   const list = document.getElementById("adminDepositList"); if(!list) return;
-  list.innerHTML = onlineDeposits.length ? onlineDeposits.slice().reverse().map(d => `<div class="admin-player"><b>${escapeHTML(d.userEmail)}</b> — Rs. ${Number(d.amount)} (${escapeHTML(d.status)})${d.image?`<br><img src="${d.image}" class="payment-preview">`:""}${d.status==="Pending"?`<br><button class="add-btn" onclick="approveDepositManually('${d.id}','${d.uid}',${d.amount})">APPROVE</button><button class="deduct-btn" onclick="rejectDeposit('${d.id}')">REJECT</button>`:""}</div>`).join("") : `<div class="empty">Empty</div>`;
+  list.innerHTML = onlineDeposits.length ? onlineDeposits.slice().reverse().map(d => `<div class="admin-player"><b>${escapeHTML(d.userEmail)}</b> — Rs. ${Number(d.amount)} (${escapeHTML(d.status)})${d.date?`<br><small style="color:#94a3b8">${escapeHTML(d.date)}</small>`:""}${d.image?`<br><img src="${d.image}" class="payment-preview">`:""}<br>${d.status==="Pending"?`<button class="add-btn" onclick="approveDepositManually('${d.id}','${d.uid}',${d.amount})">APPROVE</button><button class="deduct-btn" onclick="rejectDeposit('${d.id}')">REJECT</button>`:""}<button class="del-btn" onclick="deleteDepositRecord('${escapeHTML(d.id)}')">🗑️ DELETE</button></div>`).join("") : `<div class="empty">Empty</div>`;
+}
+function deleteDepositRecord(id){
+  if(!id) return;
+  if(!confirm("यो Deposit history हटाउने?")) return;
+  db.ref("deposits/" + id).remove()
+    .then(() => alert("✅ Deposit history हटाइयो।"))
+    .catch(err => alert("❌ हटाउन सकिएन: " + err.message));
+}
+function clearAllDeposits(){
+  if(!confirm("सबै Deposit Verification history डिलिट गर्ने?")) return;
+  db.ref("deposits").remove()
+    .then(() => alert("✅ सबै Deposit history हटाइयो।"))
+    .catch(err => alert("❌ हटाउन सकिएन: " + err.message));
+}
+function displayAdminPlayerMatches(){
+  const list = document.getElementById("adminPlayerMatchesList");
+  const badge = document.getElementById("playerMatchesBadge");
+  if(!list) return;
+  const entries = [];
+  Object.entries(onlineRegistrations || {}).forEach(([uid, arr]) => {
+    if(!Array.isArray(arr)) return;
+    arr.forEach((r, idx) => {
+      if(r) entries.push({ uid, idx, reg: r });
+    });
+  });
+  if(badge) badge.innerText = entries.length;
+  if(!entries.length){
+    list.innerHTML = `<div class="empty">कुनै प्लेयरको Joined Match history छैन</div>`;
+    return;
+  }
+  list.innerHTML = entries.slice().reverse().map(e => {
+    const u = onlineUsers[e.uid] || {};
+    const label = u.email || u.ign || e.uid;
+    return `<div class="admin-player">
+      <b>${escapeHTML(label)}</b> — 🎮 ${escapeHTML(e.reg.tournament || "Tournament")}
+      <div class="info">IGN: <b>${escapeHTML(e.reg.playerName || u.ign || "N/A")}</b> | UID: <b>${escapeHTML(e.reg.gameId || u.gameUid || "N/A")}</b>${e.reg.date ? ` | ${escapeHTML(e.reg.date)}` : ""}</div>
+      <button class="del-btn" style="margin-left:0" onclick="deletePlayerJoinedMatch('${escapeHTML(e.uid)}', ${Number(e.idx)})">🗑️ DELETE MATCH</button>
+      <button class="del-btn" onclick="clearSinglePlayerMatches('${escapeHTML(e.uid)}')">🧹 CLEAR PLAYER MATCHES</button>
+    </div>`;
+  }).join("");
+}
+function deletePlayerJoinedMatch(uid, idx){
+  if(!uid) return;
+  const arr = Array.isArray(onlineRegistrations[uid]) ? onlineRegistrations[uid].slice() : [];
+  if(idx < 0 || idx >= arr.length) return;
+  if(!confirm("यो Joined Match history हटाउने?")) return;
+  arr.splice(idx, 1);
+  const req = arr.length ? db.ref("registrations/" + uid).set(arr) : db.ref("registrations/" + uid).remove();
+  req.then(() => alert("✅ Joined Match हटाइयो।")).catch(err => alert("❌ हटाउन सकिएन: " + err.message));
+}
+function clearSinglePlayerMatches(uid){
+  if(!uid) return;
+  if(!confirm("यो प्लेयरको सबै Joined Matches history हटाउने?")) return;
+  db.ref("registrations/" + uid).remove()
+    .then(() => alert("✅ प्लेयरको Joined Matches हटाइयो।"))
+    .catch(err => alert("❌ हटाउन सकिएन: " + err.message));
+}
+function clearAllPlayersJoinedMatches(){
+  if(!confirm("सबै प्लेयरहरूको Joined Matches history डिलिट गर्ने?")) return;
+  db.ref("registrations").remove()
+    .then(() => alert("✅ सबै Joined Matches history हटाइयो।"))
+    .catch(err => alert("❌ हटाउन सकिएन: " + err.message));
 }
 function approveDepositManually(id, uid, defAmt){
   const addAmt = Number(prompt("कति rupees Add?", defAmt)); if(!addAmt) return;
@@ -3089,8 +3146,7 @@ function addTournament(){
   if(publishBtn) publishBtn.disabled = true;
   const gameCat = document.getElementById("newGameSelect").value, gameMode = document.getElementById("newModeSelect").value, vsFormat = adminSelectedVsFormat || "4v4";
   const now = Date.now(), date = getLocalDateKey(0);
-  const expiryDays = Math.min(10, Math.max(1, Number(document.getElementById("newExpiryDays").value || 1)));
-  const validUntilTs = now + expiryDays * 24 * 60 * 60 * 1000;
+  const validUntilTs = now + MATCH_EXPIRY_MS;
   const time = new Date(now).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
   const fee = Number(document.getElementById("newFee").value || 0), slots = gameMode === "CS" ? getFixedSlotsForFormat(vsFormat, gameMode) : enforceSlotLimit(gameMode, document.getElementById("newSlots").value);
   let prize = Number(document.getElementById("newPrize").value || 0);
@@ -3098,18 +3154,40 @@ function addTournament(){
   if(!slots || slots < 2){ alert("Fill at least 2 slots!"); officialTournamentSubmitting = false; if(publishBtn) publishBtn.disabled = false; return; }
   const id = String(now);
   db.ref("tournaments/" + id).set({
-    id, createdAt: now, expiryDays, validUntilTs, game: document.getElementById("newGameTitle").value.trim() || `${gameCat} ${vsFormat} (${gameMode})`,
+    id, createdAt: now, validUntilTs, game: document.getElementById("newGameTitle").value.trim() || `${gameCat} ${vsFormat} (${gameMode})`,
     gameCategory: gameCat, gameMode, vsFormat, ruleWall: "Unlimited Wall",
     ruleGunLimit: "Unlimited Guns", ruleAmmo: document.getElementById("newCsEconomyRule")?.value || "Unlimited Ammo / Full Loadout",
     ruleHeadshot: document.getElementById("newRuleHeadshot").value, ruleSkill: document.getElementById("newRuleSkill").value,
     allowedGuns: currentlySelectedGuns.join(", "), date, time, fee, prize, slots, joinedCount: 0, status: "Open", roomId: "", roomPass: "", hostedByPlayer: false
   }).then(()=>{
     pushGlobalAlert("🏆 New Tournament!", `${gameCat} ${vsFormat} सुRs. Done!`);
-    alert(`🎉 Tournament published! यो ${expiryDays} दिनपछि स्वतः Expire हुनेछ।`);
+    alert("🎉 Tournament published! It will automatically expire after 24 hours.");
   }).catch(err=>{ console.error(err); alert("❌ Tournament could not be published. Please try again."); })
     .finally(()=>{ officialTournamentSubmitting = false; if(publishBtn) publishBtn.disabled = false; });
 }
-function deletePlayerPermanently(uid){ if(confirm("Permanently DELETE?")) db.ref().update({ [`users/${uid}`]:null, [`registrations/${uid}`]:null, [`history/${uid}`]:null, [`vouchers/${uid}`]:null, [`qrRequests/${uid}`]:null }); }
+function deletePlayerPermanently(uid){
+  const player = onlineUsers && onlineUsers[uid];
+  if(!player){ alert("खेलाडीको विवरण फेला परेन।"); return; }
+  const email = String(player.email || "").trim().toLowerCase();
+  const confirmText = `यो खेलाडी (${email || uid}) को पुरानो सबै डाटा डिलिट गर्ने? पछि त्यही Gmail र नयाँ पासपोर्ट/IGN/UID राखेर रजिस्टर गर्दा नयाँ अकाउन्ट खुल्नेछ।`;
+  if(!confirm(confirmText)) return;
+  const updates = {
+    [`users/${uid}`]: null,
+    [`registrations/${uid}`]: null,
+    [`history/${uid}`]: null,
+    [`vouchers/${uid}`]: null,
+    [`qrRequests/${uid}`]: null,
+    [`chatNotifications/${uid}`]: null,
+    [`deletedPlayerLogs/${uid}`]: { uid, email, deletedAt: Date.now(), deletedBy: currentEmail || "admin", allowReRegister: true }
+  };
+  if(email){
+    updates[`emailToUid/${encodeURIComponent(email)}`] = null;
+    updates[`permanentDeletedEmails/${encodeURIComponent(email)}`] = null;
+  }
+  db.ref().update(updates)
+    .then(() => alert("✅ पुरानो सबै डाटा हटाइयो! Re-register खुला छ। (नोट: Firebase Auth बाट पनि पुरानो user record हटाउन Cloud Function चाहिन्छ।)"))
+    .catch(err => alert("Delete असफल: " + err.message));
+}
 function directBalance(uid, mode){ const amt = Number(prompt(mode===1?"कति Add?":"कति Subtract?")); if(!amt) return; db.ref("users/" + uid + "/points").transaction(c=>Number(c||0)+amt*mode); }
 
 /* PLAYER CHAT */
