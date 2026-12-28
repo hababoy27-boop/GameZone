@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ne">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -322,6 +322,130 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
 }
 .bottom-nav button span { font-size: 19px; line-height: 1; }
 .bottom-nav button.active-nav { color: #c084fc; }
+
+/* ===== GAME ESPORTS NEON UI REFRESH ===== */
+:root{
+  --bg:#050817;--panel:#0c1430;--panel2:#101d42;--line:#263b79;
+  --purple:#9b35ff;--blue:#08baff;--cyan:#16e0ff;--text:#f5f7ff;--muted:#aab6dc;
+}
+html{scroll-behavior:smooth}
+body{
+  background:radial-gradient(ellipse at 12% 0%,rgba(91,35,190,.22),transparent 35%),
+             radial-gradient(ellipse at 95% 20%,rgba(0,166,255,.15),transparent 32%),var(--bg);
+  color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Devanagari",Arial,sans-serif;
+}
+.header{
+  background:rgba(5,9,28,.94);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(95,105,255,.42);
+  box-shadow:0 8px 28px rgba(0,0,0,.28)
+}
+.logo span{color:#d64bff;text-shadow:0 0 14px #9b35ff}
+.container{max-width:1080px}
+.login-box,.points-wallet,.rule-notice,.menu-dropdown,
+.container>section,.container .card,.container .panel,
+#customRoomModal>div,#editRoomModal>div{
+  background:linear-gradient(145deg,rgba(17,27,64,.97),rgba(7,13,35,.98));
+  border:1px solid rgba(66,102,201,.55);border-radius:17px;
+  box-shadow:0 12px 30px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.035)
+}
+.login-box{border:1px solid rgba(168,70,255,.6);box-shadow:0 0 35px rgba(126,34,206,.18)}
+input,select,textarea{
+  background:#070d25;border:1px solid #30477f;color:#f7f8ff;
+  border-radius:12px;min-height:43px;transition:border-color .18s,box-shadow .18s,transform .18s
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--cyan);box-shadow:0 0 0 3px rgba(8,186,255,.13),0 0 16px rgba(8,186,255,.12)
+}
+button,.btn,.cat-btn,.mode-btn,.vs-btn{
+  border-radius:12px;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease,border-color .16s ease;
+  font-weight:750;letter-spacing:.1px
+}
+button:hover,.btn:hover,.cat-btn:hover,.mode-btn:hover,.vs-btn:hover{
+  filter:brightness(1.13);transform:translateY(-1px)
+}
+button:active,.btn:active,.cat-btn:active,.mode-btn:active,.vs-btn:active{
+  transform:scale(.975)
+}
+button:focus-visible,.btn:focus-visible{
+  outline:2px solid var(--cyan);outline-offset:3px
+}
+.btn{
+  background:linear-gradient(110deg,#7425f5,#244dff 58%,#00b9ef);
+  border:1px solid rgba(135,190,255,.55);
+  box-shadow:0 5px 18px rgba(65,55,255,.25)
+}
+.cat-btn,.mode-btn,.vs-btn,.menu-btn{
+  background:linear-gradient(145deg,#111d43,#0a1230);
+  border:1px solid #30477f;color:#dce6ff
+}
+.cat-btn.active-cat,.mode-btn.active-mode,.vs-btn.active{
+  background:linear-gradient(110deg,#7b22e9,#244cff);
+  border-color:#c17aff;color:#fff;box-shadow:0 0 16px rgba(151,54,255,.35)
+}
+.points-wallet{
+  background:linear-gradient(120deg,#17134a,#25105a 55%,#092b58);
+  border-color:#7447df;box-shadow:0 8px 28px rgba(67,35,180,.2)
+}
+.wallet-balance-box h1{color:#ffe45e;text-shadow:0 0 12px rgba(255,220,70,.2)}
+.rule-notice{background:rgba(126,87,15,.15);border-color:#b88b2a;color:#ffe69a}
+#notifyBanner{background:linear-gradient(110deg,#7c26ed,#174dff,#00aeea);border:1px solid #a77cff}
+.menu-dropdown{background:#0b1431;border-color:#465b9b}
+.menu-dropdown button:hover{background:linear-gradient(90deg,#7125d8,#174fbd)}
+/* Common content cards and tournament tiles */
+.tournament-card,.match-card,.room-card,.task-card,.wallet-card,.stat-card,
+.player-card,.history-card,.voucher-card,.leaderboard-card{
+  background:linear-gradient(145deg,#111d43,#090f29)!important;
+  border:1px solid #2c4b91!important;border-radius:15px!important;
+  box-shadow:0 7px 22px rgba(0,0,0,.2)
+}
+h1,h2,h3,h4{color:#f7f8ff}
+small,.muted,.subtext{color:var(--muted)}
+hr{border-color:rgba(91,119,190,.3)}
+/* Make primary action buttons stand out without flattening danger buttons */
+button[id*="publish" i],button[id*="create" i],button[id*="join" i],
+button[id*="confirm" i],button[id*="save" i],button[id*="submit" i]{
+  background:linear-gradient(105deg,#8428ed,#3152ff 60%,#00b8e8);
+  color:#fff;border:1px solid rgba(142,190,255,.55);
+  box-shadow:0 5px 17px rgba(71,65,255,.22)
+}
+button[id*="delete" i],button[id*="cancel" i],button[id*="logout" i]{
+  background:linear-gradient(110deg,#8e243d,#501a36);border:1px solid #b34b68;color:#fff
+}
+button:disabled{filter:grayscale(.4);box-shadow:none}
+.bottom-nav,.nav-bottom,.mobile-nav{
+  background:rgba(5,10,30,.96);backdrop-filter:blur(14px);
+  border-top:1px solid rgba(83,112,210,.55);box-shadow:0 -8px 24px rgba(0,0,0,.3)
+}
+@media(max-width:600px){
+  .container{padding:12px 10px 34px}
+  .header{padding:10px 12px}
+  .login-box{padding:22px 17px}
+  button,.btn{min-height:40px}
+  .cat-btn-group,.vs-btn-group{scrollbar-width:thin}
+}
+
+
+/* Premium touch feedback: glow, press depth, ripple and keyboard focus */
+button, .btn, .mode-btn, .vs-btn, .cs-br-tab-btn, .nav-btn, [role="button"] {
+  position: relative; overflow: hidden; isolation: isolate;
+  transform: translateZ(0); transition: transform .16s cubic-bezier(.2,.8,.2,1),
+  box-shadow .22s ease, filter .22s ease, border-color .22s ease;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+button::after, .btn::after, .mode-btn::after, .vs-btn::after, .cs-br-tab-btn::after, .nav-btn::after {
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.28) 48%,transparent 78%);
+  transform:translateX(-130%); transition:transform .48s ease; z-index:2;
+}
+button:hover, .btn:hover, .mode-btn:hover, .vs-btn:hover, .cs-br-tab-btn:hover, .nav-btn:hover {
+  filter:brightness(1.14) saturate(1.16); box-shadow:0 0 18px rgba(139,92,246,.42), 0 8px 22px rgba(0,0,0,.28);
+}
+button:hover::after, .btn:hover::after, .mode-btn:hover::after, .vs-btn:hover::after, .cs-br-tab-btn:hover::after, .nav-btn:hover::after {transform:translateX(130%)}
+button:active, .btn:active, .mode-btn:active, .vs-btn:active, .cs-br-tab-btn:active, .nav-btn:active {transform:scale(.94) translateY(1px);filter:brightness(1.25)}
+button:focus-visible, .btn:focus-visible, .mode-btn:focus-visible, .vs-btn:focus-visible, .cs-br-tab-btn:focus-visible, .nav-btn:focus-visible {outline:2px solid #67e8f9;outline-offset:3px}
+.tap-ripple {position:absolute; border-radius:50%; pointer-events:none; z-index:5; width:18px;height:18px; background:rgba(255,255,255,.48); transform:translate(-50%,-50%) scale(0); animation:tapRipple .58s ease-out forwards}
+@keyframes tapRipple {to {transform:translate(-50%,-50%) scale(15);opacity:0}}
+@media (prefers-reduced-motion:reduce) {button,.btn,.mode-btn,.vs-btn,.cs-br-tab-btn,.nav-btn,button::after,.tap-ripple {animation:none!important;transition:none!important}}
 </style>
 </head>
 
@@ -337,22 +461,22 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
   <div class="login-box">
     <div class="game-logo" onclick="secretAdminTap()" style="cursor:pointer">🎮</div>
     <h1>Game<span style="color:#9333ea"> Esports</span></h1>
-    <p id="authSub">वास्तविक Gmail र पासवर्डबाट लगइन गर्नुहोस्</p>
+    <p id="authSub">Sign in with your real Gmail and password</p>
 
     <div class="tab-btn-group" style="margin-bottom:12px">
       <button id="tabLoginBtn" class="active-tab" onclick="toggleAuthMode('login')">LOGIN</button>
-      <button id="tabRegBtn" onclick="toggleAuthMode('register')">REGISTER (🎁 रु ५ Bonus)</button>
+      <button id="tabRegBtn" onclick="toggleAuthMode('register')">REGISTER (🎁 Rs. 5 Bonus)</button>
     </div>
 
     <form id="authForm" onsubmit="event.preventDefault(); handleAuth();" autocomplete="on">
-      <input id="userEmail" name="email" type="email" autocomplete="username email" placeholder="आफ्नो Real Gmail (e.g. name@gmail.com)" required>
-      <input id="userPassword" name="password" type="password" autocomplete="current-password" placeholder="Password (कम्तिमा ६ अक्षर)" required>
+      <input id="userEmail" name="email" type="email" autocomplete="username email" placeholder="Your Gmail (e.g. name@gmail.com)" required>
+      <input id="userPassword" name="password" type="password" autocomplete="current-password" placeholder="Password (at least 6 characters)" required>
       
       <div id="regExtra" style="display:none">
-        <input id="userIGN" name="ign" type="text" autocomplete="nickname" placeholder="गेम Nickname / IGN">
-        <input id="userGameUid" name="gameUid" type="text" placeholder="Game UID (खेलाडी आईडी)">
+        <input id="userIGN" name="ign" type="text" autocomplete="nickname" placeholder="Game Nickname / IGN">
+        <input id="userGameUid" name="gameUid" type="text" placeholder="Game UID (Player ID)">
         <div style="background:rgba(74,222,128,0.1); border:1px dashed #4ade80; color:#4ade80; padding:8px; border-radius:8px; font-size:12px; margin-top:4px;">
-          🎁 नयाँ खेलाडीलाई दर्ता गर्दा <b>रु ५ बोनस</b> तुरुन्त मिल्नेछ!
+          🎁 New players receive <b>Rs. ५ बोनस</b> तुरुन्त मिल्नेछ!
         </div>
       </div>
 
@@ -360,7 +484,7 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
     </form>
     
     <div id="forgotBox">
-      <button class="forgot-btn" onclick="handleForgotPassword()" style="background:none;border:none;color:#a855f7;margin-top:10px;text-decoration:underline;font-size:12px;">🔑 Password बिर्सनुभयो? (Forgot Password)</button>
+      <button class="forgot-btn" onclick="handleForgotPassword()" style="background:none;border:none;color:#a855f7;margin-top:10px;text-decoration:underline;font-size:12px;">🔑 Forgot Password?</button>
     </div>
   </div>
 </div>
@@ -369,14 +493,14 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
 <div id="adminLogin" style="display:none">
   <div class="login-box" id="adminLoginSection">
     <div class="game-logo">💻</div>
-    <h1>कम्प्युटर Login</h1>
+    <h1>Admin Login</h1>
     <p>Game Esports Cloud Dashboard</p>
-    <input id="adminEmailInput" type="email" placeholder="कम्प्युटर Real Gmail" required>
-    <input id="adminPassword" type="password" placeholder="कम्प्युटर Password" required>
-    <button class="btn" style="background:#eab308;color:#111" onclick="adminLogin()">🔐 LOGIN AS कम्प्युटर</button>
+    <input id="adminEmailInput" type="email" placeholder="Admin Gmail" required>
+    <input id="adminPassword" type="password" placeholder="Admin Password" required>
+    <button class="btn" style="background:#eab308;color:#111" onclick="adminLogin()">🔐 LOGIN AS ADMIN</button>
     
     <div class="forgot-password-link" style="text-align:center; margin-top:12px;">
-      <a href="#" onclick="showAdminResetModal(event)" style="color:#a855f7; font-size:12px; text-decoration:underline;">Forgot कम्प्युटर Password?</a>
+      <a href="#" onclick="showAdminResetModal(event)" style="color:#a855f7; font-size:12px; text-decoration:underline;">Forgot Admin Password?</a>
     </div>
 
     <button class="btn" style="background:#303752; margin-top:10px;" onclick="backToLogin()">⬅ BACK</button>
@@ -384,9 +508,9 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
 
   <div class="login-box" id="adminResetSection" style="display:none;">
     <div class="game-logo">🔑</div>
-    <h1>Reset कम्प्युटर Password</h1>
-    <p>आफ्नो आधिकारिक (Real) कम्प्युटर जिमेल लेख्नुहोस्</p>
-    <input id="adminResetEmailInput" type="email" placeholder="कम्प्युटर Real Gmail" required>
+    <h1>Reset Admin Password</h1>
+    <p>Enter your official admin Gmail</p>
+    <input id="adminResetEmailInput" type="email" placeholder="Admin Gmail" required>
     <button class="btn" style="background:#eab308;color:#111" onclick="handleAdminPasswordReset()">📤 SEND RESET LINK</button>
     <button class="btn" style="background:#303752; margin-top:10px;" onclick="hideAdminResetModal()">⬅ CANCEL</button>
   </div>
@@ -395,10 +519,11 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
 <!-- 3. USER APP -->
 <div id="app" style="display:none">
   <div class="header">
-    <div class="logo" onclick="secretAdminTap()">🎮 Game<span> Esports</span></div>
+    <div class="logo" onclick="secretAdminTap()">🎮 Game<span>Zone</span> <small style="display:block;font-size:9px;letter-spacing:2px;color:#facc15">TOURNAMENT</small></div>
     
     <div style="display:flex;align-items:center;gap:8px;">
-      <button onclick="enableSoundAndAlerts()" title="Enable Notification Sound" style="background:#1e1b4b;border:1px solid #9333ea;color:#e879f9;padding:7px 10px;border-radius:8px;font-size:13px;font-weight:bold">🔔 Sound</button>
+      <button class="menu-btn" onclick="openNotificationCenter()" title="Notifications" style="position:relative">🔔<i id="notificationDot" style="position:absolute;right:2px;top:1px;width:7px;height:7px;background:#fb3b62;border-radius:50%;box-shadow:0 0 8px #fb3b62"></i></button>
+      <button class="menu-btn" onclick="openSettings()" title="Settings">⚙️</button>
       <div class="menu-container">
       <button class="menu-btn" onclick="toggleMenuDropdown(event)">⋮</button>
       <div id="navDropdownMenu" class="menu-dropdown">
@@ -419,7 +544,7 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
   <div id="home" class="page active">
     <div class="container">
       <div id="userBroadcastBox" style="display:none; background:linear-gradient(135deg,#9333ea,#c084fc); border:1px solid #e879f9; padding:14px 16px; border-radius:14px; margin-bottom:16px; box-shadow:0 4px 20px rgba(147,51,234,0.4);">
-        <h4 style="color:#fff; font-size:14px; margin-bottom:4px;">📢 एडमिनको सूचना (Official Announcement)</h4>
+        <h4 style="color:#fff; font-size:14px; margin-bottom:4px;">📢 Admin Announcement (Official Announcement)</h4>
         <p id="userBroadcastText" style="color:#f3e8ff; font-size:13px; line-height:1.5; margin-top:4px;"></p>
       </div>
 
@@ -436,21 +561,21 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
         </div>
         <div class="wallet-balance-box">
           <div>
-            <p style="color:#c084fc;font-size:12px;font-weight:bold">🪙 मेरो खाता (ONLINE BALANCE)</p>
-            <h1>रु <span id="myPoints">0</span></h1>
+            <p style="color:#c084fc;font-size:12px;font-weight:bold">🪙 My Account (ONLINE BALANCE)</p>
+            <h1>Rs. <span id="myPoints">0</span></h1>
           </div>
           <div style="text-align:right">
             <p style="color:#facc15;font-size:12px;font-weight:bold">🪙 REWARD COINS</p>
             <h2 style="color:#facc15;font-size:20px;margin-top:2px"><span id="myCoins">0</span> Coins</h2>
-            <button onclick="convertCoinsToRupees()" style="margin-top:4px;background:#eab308;color:#111;border:none;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:bold">💱 रु मा बदल्नुहोस्</button>
+            <button onclick="convertCoinsToRupees()" style="margin-top:4px;background:#eab308;color:#111;border:none;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:bold">💱 Convert to Rupees</button>
           </div>
         </div>
       </div>
 
       <div style="background:linear-gradient(135deg, #059669, #0d9488);padding:14px;border-radius:14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center">
         <div>
-          <h3 style="font-size:15px">⚔️ आफ्नै Custom Room बनाउने?</h3>
-          <p style="font-size:12px;color:#e2e8f0;margin-top:2px">आफ्नो Room ID राख्नुहोस्, गन छान्नुहोस् र खेल सुरु गर्नुहोस्!</p>
+          <h3 style="font-size:15px">⚔️ Create Your Own Custom Room?</h3>
+          <p style="font-size:12px;color:#e2e8f0;margin-top:2px">Enter your Room ID, choose the settings, and start playing!</p>
         </div>
         <button class="btn" style="width:auto;padding:8px 14px;background:#fff;color:#059669;margin:0" onclick="openCreateCustomModal()">➕ CREATE ROOM</button>
       </div>
@@ -464,7 +589,7 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
       </div>
 
       <div class="filter-container">
-        <div class="filter-title">🎮 गेम छान्नुहोस्:</div>
+        <div class="filter-title">🎮 Select Game:</div>
         <div class="cat-btn-group">
           <button class="cat-btn active-cat" onclick="setGameFilter('ALL', this)">🌐 ALL</button>
           <button class="cat-btn" onclick="setGameFilter('Free Fire', this)">🔥 Free Fire</button>
@@ -472,16 +597,16 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
           <button class="cat-btn" onclick="setGameFilter('Blood Strike', this)">⚡ Blood Strike</button>
         </div>
 
-        <div class="filter-title" style="margin-top:10px">⚔️ मोड छान्नुहोस्:</div>
+        <div class="filter-title" style="margin-top:10px">⚔️ Select Mode:</div>
         <div class="mode-btn-group">
-          <button class="mode-btn active-mode" onclick="setModeFilter('ALL', this)">सबै मोड</button>
+          <button class="mode-btn active-mode" onclick="setModeFilter('ALL', this)">All Modes</button>
           <button class="mode-btn" onclick="setModeFilter('CS', this)">💥 CS (Short)</button>
           <button class="mode-btn" onclick="setModeFilter('BR', this)">🗺️ BR (Long)</button>
         </div>
 
-        <div class="filter-title" style="margin-top:10px">👥 म्याच प्रकार (Format):</div>
+        <div class="filter-title" style="margin-top:10px">👥 Match Format:</div>
         <div class="vs-btn-group">
-          <button class="vs-btn active-vs" onclick="setVsFilter('ALL', this)">सबै Format</button>
+          <button class="vs-btn active-vs" onclick="setVsFilter('ALL', this)">All Formats</button>
           <button class="vs-btn" onclick="setVsFilter('1v1', this)">⚔️ 1v1</button>
           <button class="vs-btn" onclick="setVsFilter('2v2', this)">⚔️ 2v2</button>
           <button class="vs-btn" onclick="setVsFilter('4v4', this)">⚔️ 4v4</button>
@@ -490,36 +615,36 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
       </div>
 
       <div class="tab-btn-group" style="margin:14px 0;display:flex;gap:8px;flex-wrap:wrap">
-        <button id="homeActivityTabTournaments" class="active-tab" onclick="switchHomeActivityTab('tournaments')">🏆 सबै टुर्नामेन्ट</button>
-        <button id="homeActivityTabJoined" onclick="switchHomeActivityTab('joined')">✅ मैले Join गरेका</button>
-        <button id="homeActivityTabCreated" onclick="switchHomeActivityTab('created')">🛠️ मैले Create गरेका</button>
+        <button id="homeActivityTabTournaments" class="active-tab" onclick="switchHomeActivityTab('tournaments')">🏆 All Tournaments</button>
+        <button id="homeActivityTabJoined" onclick="switchHomeActivityTab('joined')">✅ Joined Tournaments</button>
+        <button id="homeActivityTabCreated" onclick="switchHomeActivityTab('created')">🛠️ Created Tournaments</button>
       </div>
 
       <div id="homeActivityTournamentsPanel">
       <div class="tournaments-hub-box" id="homeTournamentsHubBox">
         <div class="tournaments-hub-header">
           <div>
-            <h3 style="font-size:16px;color:#fff">🏆 टुर्नामेन्ट लिस्ट (CS & BR)</h3>
-            <small style="color:#94a3b8">दाबेपछि भित्र CS र BR अलग-अलग तथा Format अनुसार छुट्टै बक्समा देखिन्छन् (२४ घण्टामा स्वतः हट्ने)</small>
+            <h3 style="font-size:16px;color:#fff">🏆 Tournament List (CS & BR)</h3>
+            <small style="color:#94a3b8">Tap to view CS and BR separately by format (auto-removes after 24 hours)</small>
           </div>
-          <button id="toggleTournamentsHubBtn" class="btn" style="width:auto;margin:0;padding:9px 14px;background:#9333ea;font-size:12px" onclick="toggleTournamentsHubBox()">🔼 लिस्ट लुकाउनुहोस्</button>
+          <button id="toggleTournamentsHubBtn" class="btn" style="width:auto;margin:0;padding:9px 14px;background:#9333ea;font-size:12px" onclick="toggleTournamentsHubBox()">🔼 Hide List</button>
         </div>
 
         <div id="homeTournamentsHubBody" class="tournaments-hub-body open-hub">
           <div class="cs-br-switch-row">
-            <button id="hubTabCS" class="cs-br-tab-btn active-cs" onclick="switchHubModeTab('CS')">💥 CS टुर्नामेन्ट (Max 12 Slots)</button>
-            <button id="hubTabBR" class="cs-br-tab-btn" onclick="switchHubModeTab('BR')">🗺️ BR टुर्नामेन्ट (Max 48 Slots)</button>
+            <button id="hubTabCS" class="cs-br-tab-btn active-cs" onclick="switchHubModeTab('CS')">💥 CS Tournament (Max 12 Slots)</button>
+            <button id="hubTabBR" class="cs-br-tab-btn" onclick="switchHubModeTab('BR')">🗺️ BR Tournament (Max 48 Slots)</button>
           </div>
           <div id="homeTournamentList"></div>
         </div>
       </div>
       </div>
       <div id="homeActivityJoinedPanel" class="tournaments-hub-box" style="display:none;margin-top:12px">
-        <h3 style="color:#fff;margin-bottom:10px">✅ मैले Join गरेका टुर्नामेन्ट</h3>
+        <h3 style="color:#fff;margin-bottom:10px">✅ Joined Tournaments टुर्नामेन्ट</h3>
         <div id="homeJoinedMatchesList"></div>
       </div>
       <div id="homeActivityCreatedPanel" class="tournaments-hub-box" style="display:none;margin-top:12px">
-        <h3 style="color:#fff;margin-bottom:10px">🛠️ मैले Create गरेका टुर्नामेन्ट</h3>
+        <h3 style="color:#fff;margin-bottom:10px">🛠️ Created Tournaments टुर्नामेन्ट</h3>
         <div id="homeCreatedMatchesList"></div>
       </div>
 
@@ -537,7 +662,7 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
       <h2 style="margin-bottom:14px">🎁 Daily Tasks & Rewards</h2>
       <div class="rewards-hub-box" id="dailyRewardsHub">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
-          <h3 style="font-size:15px;color:#facc15">🎁 Daily Coins Streak (दिन १: 20 → दिन ७: 140 Coins)</h3>
+          <h3 style="font-size:15px;color:#facc15">🎁 Daily Coins Streak (Day 1: 20 → Day 7: 140 Coins)</h3>
           <span id="streakStatusLabel" style="font-size:11px;color:#c084fc;font-weight:bold">Day 0/7</span>
         </div>
         <div id="streakDaysGrid" class="streak-grid"></div>
@@ -553,8 +678,8 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
             <div class="wheel-inner-hub">SPIN<br>GIFTS</div>
           </div>
           <div class="wheel-labels-row">
-            <span class="wheel-chip">💵 रु ५</span>
-            <span class="wheel-chip">💵 रु १०</span>
+            <span class="wheel-chip">💵 Rs. ५</span>
+            <span class="wheel-chip">💵 Rs. १०</span>
             <span class="wheel-chip">🪙 5 Coins</span>
             <span class="wheel-chip">🪙 10 Coins</span>
             <span class="wheel-chip">🪙 20 Coins</span>
@@ -581,8 +706,8 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
       <div class="weekly-booyah-box" id="weeklyBooyahSection">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
           <div>
-            <h3 style="font-size:16px;color:#facc15">🏆 Weekly Booyah Leaderboard (साप्ताहिक विजेता)</h3>
-            <small id="weeklyPeriodLabel" style="color:#cbd5e1">हप्तामा सबैभन्दा धेरै Booyah / म्याच जित्ने Top 3 लाई Coins Voucher</small>
+            <h3 style="font-size:16px;color:#facc15">🏆 Weekly Booyah Leaderboard (Weekly Winners)</h3>
+            <small id="weeklyPeriodLabel" style="color:#cbd5e1">Top 3 players with the most Booyahs / match wins each week receive coin vouchers</small>
           </div>
           <span style="background:rgba(250,204,21,0.15);border:1px solid #facc15;color:#fde047;padding:4px 10px;border-radius:10px;font-size:11px;font-weight:bold">🎟️ Top 1: 500 • Top 2: 300 • Top 3: 200</span>
         </div>
@@ -606,12 +731,12 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
           <button class="cat-btn" onclick="setGameFilter('Blood Strike', this)">⚡ Blood Strike</button>
         </div>
         <div class="mode-btn-group">
-          <button class="mode-btn active-mode" onclick="setModeFilter('ALL', this)">सबै मोड</button>
+          <button class="mode-btn active-mode" onclick="setModeFilter('ALL', this)">All Modes</button>
           <button class="mode-btn" onclick="setModeFilter('CS', this)">💥 CS Custom</button>
           <button class="mode-btn" onclick="setModeFilter('BR', this)">🗺️ BR Ranked</button>
         </div>
         <div class="vs-btn-group">
-          <button class="vs-btn active-vs" onclick="setVsFilter('ALL', this)">सबै Format</button>
+          <button class="vs-btn active-vs" onclick="setVsFilter('ALL', this)">All Formats</button>
           <button class="vs-btn" onclick="setVsFilter('1v1', this)">⚔️ 1v1</button>
           <button class="vs-btn" onclick="setVsFilter('2v2', this)">⚔️ 2v2</button>
           <button class="vs-btn" onclick="setVsFilter('4v4', this)">⚔️ 4v4</button>
@@ -620,8 +745,8 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
       </div>
 
       <div class="cs-br-switch-row" style="margin-top:12px">
-        <button id="pageTabCS" class="cs-br-tab-btn active-cs" onclick="switchHubModeTab('CS')">💥 CS टुर्नामेन्ट (1v1, 2v2, 3v3, 4v4, 6v6)</button>
-        <button id="pageTabBR" class="cs-br-tab-btn" onclick="switchHubModeTab('BR')">🗺️ BR टुर्नामेन्ट (Max 48 Slots)</button>
+        <button id="pageTabCS" class="cs-br-tab-btn active-cs" onclick="switchHubModeTab('CS')">💥 CS Tournament (1v1, 2v2, 3v3, 4v4, 6v6)</button>
+        <button id="pageTabBR" class="cs-br-tab-btn" onclick="switchHubModeTab('BR')">🗺️ BR Tournament (Max 48 Slots)</button>
       </div>
       <div id="tournamentList"></div>
     </div>
@@ -635,8 +760,8 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
         <h3 id="selectedGame">Tournament</h3>
         <p id="joinInfo" style="color:#9299b8;margin:8px 0;font-size:13px;line-height:1.6"></p>
         <div class="points-wallet">
-          <p>उपलब्ध ब्यालेन्स</p>
-          <h2>रु <span id="joinPoints">0</span></h2>
+          <p>Available Balance</p>
+          <h2>Rs. <span id="joinPoints">0</span></h2>
         </div>
         <input id="playerName" placeholder="Player In-Game Name (IGN)">
         <input id="gameId" placeholder="Game UID / Player ID">
@@ -653,7 +778,7 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
         <button class="clear-hist-btn" onclick="clearAllPlayedMatches()">🧹 Clear All Matches</button>
       </div>
       <div class="rule-notice" style="background:rgba(56,189,248,0.1);border-color:#38bdf8;color:#bae6fd">
-        ℹ️ <b>नियम:</b> गेम सकिएपछि <b>CLAIM VICTORY</b> मा थिचेर २ वटा स्क्रिनसट (Booyah र Match History) अनिवार्य पठाउनुहोस्। Approve भएपछि Weekly Booyah Leaderboard मा स्वतः गनिन्छ।
+        ℹ️ <b>Rules:</b> After the match, tap <b>CLAIM VICTORY</b> and submit 2 required screenshots (Booyah and Match History). Approved wins are automatically counted on the Weekly Booyah Leaderboard.
       </div>
       <div id="registrationList"></div>
     </div>
@@ -662,7 +787,7 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
   <!-- MY PROFILE PAGE -->
   <div id="profilePage" class="page">
     <div class="container">
-      <h2>👤 मेरो प्रोफाइल (My Profile)</h2>
+      <h2>👤 My Profile</h2>
       <div class="profile-card-box" style="background:linear-gradient(135deg,#111629,#1e1b4b);border:2px solid #9333ea;padding:18px;border-radius:16px;margin-bottom:16px;display:flex;align-items:center;gap:16px;">
         <div class="profile-avatar-container" style="position:relative;width:70px;height:70px;border-radius:50%;overflow:hidden;border:2px solid #c084fc;background:#080b16;flex-shrink:0">
           <img id="profileAvatarImg" class="profile-avatar-img" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Avatar" style="width:100%;height:100%;object-fit:cover">
@@ -675,13 +800,13 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
       </div>
 
       <div class="register-box">
-        <h3 style="color:#a855f7;margin-bottom:10px">⚙️ प्रोफाइल अपडेट गर्नुहोस्</h3>
-        <label style="font-size:12px;color:#cbd5e1">📸 प्रोफाइल पिक्चर फेर्नुहोस्:</label>
+        <h3 style="color:#a855f7;margin-bottom:10px">⚙️ Update Profile</h3>
+        <label style="font-size:12px;color:#cbd5e1">📸 Change Profile Picture:</label>
         <input type="file" accept="image/*" onchange="uploadProfileAvatar(event)">
-        <label style="font-size:12px;color:#cbd5e1;margin-top:6px;display:block">गेम Nickname / IGN:</label>
-        <input id="editUserIgn" type="text" placeholder="तपाईंको गेम नाम">
-        <label style="font-size:12px;color:#cbd5e1">Game UID (खेलाडी आईडी):</label>
-        <input id="editUserUid" type="text" placeholder="तपाईंको गेम UID">
+        <label style="font-size:12px;color:#cbd5e1;margin-top:6px;display:block">Game Nickname / IGN:</label>
+        <input id="editUserIgn" type="text" placeholder="Your Game Name">
+        <label style="font-size:12px;color:#cbd5e1">Game UID (Player ID):</label>
+        <input id="editUserUid" type="text" placeholder="Your Game UID">
         <button class="btn" style="background:#9333ea;margin-top:12px" onclick="saveUserProfileChanges()">💾 UPDATE PROFILE</button>
       </div>
     </div>
@@ -692,28 +817,28 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
     <div class="container">
       <h2>💰 Online Wallet & Banking</h2>
       <div class="points-wallet">
-        <p>हालको ब्यालेन्स</p>
-        <h1>रु <span id="walletPageBalance">0</span></h1>
-        <small style="color:#facc15;font-weight:bold;display:block;margin-top:4px">🪙 Reward Coins: <span id="walletPageCoins">0</span> Coins (10 Coins = रु 1)</small>
-        <button onclick="convertCoinsToRupees()" style="margin-top:8px;background:#eab308;color:#111;border:none;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:bold">💱 Coins लाई रु मा बदल्नुहोस्</button>
+        <p>Current Balance</p>
+        <h1>Rs. <span id="walletPageBalance">0</span></h1>
+        <small style="color:#facc15;font-weight:bold;display:block;margin-top:4px">🪙 Reward Coins: <span id="walletPageCoins">0</span> Coins (10 Coins = Rs. 1)</small>
+        <button onclick="convertCoinsToRupees()" style="margin-top:8px;background:#eab308;color:#111;border:none;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:bold">💱 Coins लाई Convert to Rupees</button>
       </div>
 
       <div class="tab-btn-group">
-        <button id="tabDepBtn" class="active-tab" onclick="switchWalletSubTab('deposit')">➕ Deposit (पैसा हाल्ने)</button>
-        <button id="tabWithBtn" onclick="switchWalletSubTab('withdraw')">➖ Withdraw (पैसा निकाल्ने)</button>
+        <button id="tabDepBtn" class="active-tab" onclick="switchWalletSubTab('deposit')">➕ Deposit (Add Funds)</button>
+        <button id="tabWithBtn" onclick="switchWalletSubTab('withdraw')">➖ Withdraw (Withdraw Funds)</button>
       </div>
 
       <div id="secDeposit" class="register-box">
-        <h3>📲 वालेट डिपोजिट (Deposit Steps)</h3>
+        <h3>📲 Wallet Deposit (Steps)</h3>
         <div style="background:#080b16;padding:12px;border-radius:12px;border:1px solid #252b45;margin:10px 0">
-          <label style="font-size:12px;color:#a855f7;font-weight:bold;display:block">१. कति रुपैयाँ डिपोजिट गर्ने हो रकम लेख्नुहोस्:</label>
-          <input id="depAmount" type="number" min="10" placeholder="रकम (e.g. 50, 100, 200)">
-          <button class="btn" style="background:#0284c7" onclick="requestAdminQR()">📲 REQUEST कम्प्युटर QR (क्युआर कोड माग्नुहोस्)</button>
+          <label style="font-size:12px;color:#a855f7;font-weight:bold;display:block">१. Enter the amount you want to deposit:</label>
+          <input id="depAmount" type="number" min="10" placeholder="Amount (e.g. 50, 100, 200)">
+          <button class="btn" style="background:#0284c7" onclick="requestAdminQR()">📲 REQUEST ADMIN QR CODE</button>
         </div>
 
         <div id="receivedQrContainer" class="qr-received-card" style="display:none">
-          <h4 style="color:#38bdf8">✅ कम्प्युटरले तपाईंलाई पठाउनुभएको पेमेन्ट QR कोड:</h4>
-          <p style="font-size:12px;color:#94a3b8;margin-top:2px">रकम: <b id="displayQrAmount" style="color:#4ade80">रु 0</b></p>
+          <h4 style="color:#38bdf8">✅ Payment QR Code Sent by Admin:</h4>
+          <p style="font-size:12px;color:#94a3b8;margin-top:2px">Amount: <b id="displayQrAmount" style="color:#4ade80">Rs. 0</b></p>
           <img id="adminQrImageDisplay" class="qr-img-tag" src="" alt="Computer QR">
           <div style="display:flex;gap:8px;justify-content:center;margin-top:6px;">
             <button class="download-btn" onclick="downloadAdminQR()">⬇️ DOWNLOAD QR</button>
@@ -722,7 +847,7 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
         </div>
 
         <div style="margin-top:14px">
-          <label style="font-size:12px;color:#a855f7;font-weight:bold;display:block">२. पेमेन्ट गरेपछि Transaction ID र Screenshot पठाउनुहोस्:</label>
+          <label style="font-size:12px;color:#a855f7;font-weight:bold;display:block">२. After payment, submit the Transaction ID and screenshot:</label>
           <input id="depTxn" type="text" placeholder="Transaction ID / Remarks">
           <input id="depProof" type="file" accept="image/*" onchange="previewDepositImage(event)">
           <img id="imagePreview" class="payment-preview" style="display:none">
@@ -731,22 +856,22 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
       </div>
 
       <div id="secWithdraw" class="register-box" style="display:none">
-        <h3>🏦 रकम निकाल्नुहोस् / रिचार्ज (Withdraw & Recharge)</h3>
+        <h3>🏦 Withdraw / Recharge</h3>
         <div id="withdrawLockBanner" class="rule-notice" style="display:none;background:rgba(239,68,68,0.18);border-color:#ef4444;color:#fecaca">
-          🔒 <b>विथड्रल लक छ (Locked):</b> विथड्रल सिस्टम अनलक हुनको लागि तपाईंले <b>कम्तिमा १ पटक डिपोजिट (Deposit Approved)</b> गरेको हुनैपर्छ!
+          🔒 <b>Withdrawals Locked:</b> To unlock withdrawals, you must have <b>at least one approved deposit</b> !
         </div>
         <div class="rule-notice" style="background:rgba(239,68,68,0.12);border-color:#ef4444;color:#fca5a5">
-          🕒 <b>विथड्रल / रिचार्ज सूचना:</b> पैसा विथड्रल वा रिचार्ज गरेको <b>२ देखि ८ घण्टासम्म</b> तपाईंको खाता/नम्बरमा रकम आइपुग्नेछ।
+          🕒 <b>Withdrawal / Recharge Notice:</b> After a withdrawal or recharge, <b>within 2 to 8 hours</b> the amount will arrive in your account/number.
         </div>
-        <label style="font-size:12px;color:#cbd5e1">माध्यम / सेवा छान्नुहोस्:</label>
+        <label style="font-size:12px;color:#cbd5e1">Select Method / Service:</label>
         <select id="withMethod" onchange="onWithdrawMethodChanged()">
-          <option value="Phone Recharge">📱 फोन रिचार्ज (नम्बरमा रिचार्ज)</option>
-          <option value="eSewa">🟢 ईसेवा वालेट रिचार्ज (eSewa Wallet)</option>
-          <option value="Diamond Top-Up">💎 डाइमण्ड टपअप (Diamond Top-Up)</option>
+          <option value="Phone Recharge">📱 Phone Recharge</option>
+          <option value="eSewa">🟢 eSewa Wallet Recharge</option>
+          <option value="Diamond Top-Up">💎 Diamond Top-Up (Diamond Top-Up)</option>
         </select>
 
         <div id="withdrawPhoneExtra" style="margin-top:6px">
-          <label style="font-size:12px;color:#38bdf8">📞 अपरेटर (Operator):</label>
+          <label style="font-size:12px;color:#38bdf8">📞 Operator:</label>
           <select id="withOperator">
             <option value="NTC (Namaste)">NTC (Namaste)</option>
             <option value="Ncell">Ncell</option>
@@ -755,11 +880,11 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
         </div>
 
         <div id="withdrawDiamondNotice" style="display:none;background:rgba(56,189,248,0.12);border:1px dashed #38bdf8;color:#bae6fd;padding:10px;border-radius:10px;font-size:12px;margin:8px 0">
-          💎 <b>डाइमण्ड टपअप अप्सन:</b> डाइमण्ड टपअपको अप्सन यहाँ राखिएको छ। डाइमण्डको दर/प्याकेज विवरण पछि अपडेट गरिनेछ; अहिले फोन रिचार्ज र ईसेवा वालेट रिचार्ज सक्रिय छन्।
+          💎 <b>Diamond Top-Up अप्सन:</b> Diamond Top-Upको अप्सन यहाँ राखिएको छ। डाइमण्डको दर/प्याकेज विवरण पछि अपडेट गरिनेछ; अहिले फोन रिचार्ज र ईसेवा वालेट रिचार्ज सक्रिय छन्।
         </div>
 
-        <input id="withAccount" type="text" placeholder="मोबाइल नम्बर / ईसेवा आईडी">
-        <input id="withAmount" type="number" min="10" placeholder="रकम लेख्नुहोस् (न्यूनतम रु १०)">
+        <input id="withAccount" type="text" placeholder="Mobile Number / eSewa ID">
+        <input id="withAmount" type="number" min="10" placeholder="Enter Amount (minimum Rs. 10)">
         <button id="submitWithdrawBtn" class="btn" style="background:#16a34a" onclick="submitWithdraw()">💸 REQUEST WITHDRAW / RECHARGE</button>
       </div>
 
@@ -783,19 +908,19 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
 <!-- ================= MODALS ================= -->
 <div id="createCustomModalOverlay" class="custom-modal-overlay">
   <div class="custom-modal" style="border-color:#059669">
-    <div class="modal-title" style="color:#34d399">⚔️ Create Custom Match (आफ्नो रुम बनाउनुहोस्)</div>
-    <label style="font-size:12px;color:#cbd5e1">गेम छान्नुहोस्:</label>
+    <div class="modal-title" style="color:#34d399">⚔️ Create Custom Match (Create Your Own Room)</div>
+    <label style="font-size:12px;color:#cbd5e1">Select Game:</label>
     <select id="pHostGame" onchange="onPlayerGameSelected()">
       <option value="Free Fire">🔥 Free Fire</option>
       <option value="PUBG">🪂 PUBG Mobile</option>
       <option value="Blood Strike">⚡ Blood Strike</option>
     </select>
-    <label style="font-size:12px;color:#cbd5e1">मोड छान्नुहोस् (CS / BR):</label>
+    <label style="font-size:12px;color:#cbd5e1">Select Mode (CS / BR):</label>
     <select id="pHostMode" onchange="onPlayerModeChanged()">
-      <option value="CS">💥 CS टुर्नामेन्ट (अधिकतम 12 Slots)</option>
-      <option value="BR">🗺️ BR टुर्नामेन्ट (अधिकतम 48 Slots)</option>
+      <option value="CS">💥 CS Tournament (Maximum 12 Slots)</option>
+      <option value="BR">🗺️ BR Tournament (Maximum 48 Slots)</option>
     </select>
-    <label style="font-size:12px;color:#cbd5e1">म्याच प्रकार (Format):</label>
+    <label style="font-size:12px;color:#cbd5e1">Match Format:</label>
     <select id="pHostVs" onchange="onPlayerVsChanged()">
       <option value="1v1">⚔️ 1v1 (2 Slots)</option>
       <option value="2v2">⚔️ 2v2 (4 Slots)</option>
@@ -806,15 +931,21 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
     </select>
     <label style="font-size:12px;color:#38bdf8">👥 Total Slots (CS Max 12 / BR Max 48):</label>
     <input id="pHostSlots" type="number" min="2" max="48" value="2" readonly aria-readonly="true">
-    <label style="font-size:12px;color:#facc15;font-weight:bold">🎟️ कुन माध्यमबाट Custom Create गर्ने? (Payment / Card Type):</label>
+    <label style="font-size:12px;color:#facc15;font-weight:bold">🎟️ Choose Custom Match Payment Method:</label>
     <select id="pHostCreateMethod" onchange="onPlayerCreateMethodChange()">
-      <option value="wallet">💰 वालेट / रु बाट (Entry Fee: रु)</option>
+      <option value="wallet">💰 Wallet / Rupees (Entry Fee: Rs.)</option>
     </select>
-    <small id="pHostMethodHint" style="color:#94a3b8;display:block;margin-bottom:6px">सामान्य Entry Fee तोकेर रुम बनाउनुहोस्।</small>
-    <label style="font-size:12px;color:#cbd5e1">💰 Entry Fee प्रति खेलाडी (रु) [Free को लागि 0]:</label>
+    <small id="pHostMethodHint" style="color:#94a3b8;display:block;margin-bottom:6px">Set a standard entry fee to create your room.</small>
+    <label style="font-size:12px;color:#cbd5e1">💰 Entry Fee per Player (Rs.) [Enter 0 for Free]:</label>
     <input id="pHostFee" type="number" min="0" placeholder="Entry Fee (e.g. 0, 5, 10)">
-    <label style="font-size:12px;color:#facc15;font-weight:bold">🏆 Prize Pool (प्राइज कति राख्ने / के राख्ने?):</label>
-    <input id="pHostPrize" type="text" placeholder="प्राइज रकम वा विवरण लेख्नुहोस् (e.g. 10, 20, 50)">
+    <label style="font-size:12px;color:#facc15;font-weight:bold">🏆 Prize Pool:</label>
+    <input id="pHostPrize" type="text" placeholder="Enter prize amount or details (e.g. 10, 20, 50)">
+    <label style="font-size:12px;color:#facc15;font-weight:bold;margin-top:10px;display:block">📅 Custom Room Expiry (१ देखि १० दिन):</label>
+    <select id="pHostExpiryDays">
+      <option value="1">१ दिन</option><option value="2">२ दिन</option><option value="3">३ दिन</option>
+      <option value="4">४ दिन</option><option value="5">५ दिन</option><option value="6">६ दिन</option>
+      <option value="7">७ दिन</option><option value="8">८ दिन</option><option value="9">९ दिन</option><option value="10">१० दिन</option>
+    </select>
     <div class="rule-notice" style="margin-top:8px;margin-bottom:8px;background:rgba(56,189,248,0.1);border-color:#38bdf8;color:#bae6fd">
       ℹ️ <b>Room ID र Password सूचना:</b> सुरुमा Room ID र Password हाल्नु पर्दैन। स्लट भरिएपछि / जोइन रिक्वेस्ट आएपछि मात्र Room ID र Password सेट गर्न मिल्ने बनाइनेछ।
     </div>
@@ -832,7 +963,7 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
       <option value="Only Headshot (One Tap)">🎯 Only Headshot</option>
       <option value="Body Shot Allowed">💥 Body Shot Allowed</option>
     </select>
-    <label style="font-size:12px;color:#4ade80;font-weight:bold;margin-top:10px;display:block">🔫 गनहरू छान्नुहोस्:</label>
+    <label style="font-size:12px;color:#4ade80;font-weight:bold;margin-top:10px;display:block">🔫 गनहरू Select:</label>
     <div id="playerGunPills" class="gun-pill-container"></div>
     <div class="modal-actions">
       <button class="btn-green" onclick="submitPlayerCustomRoom()">🚀 PUBLISH MY ROOM</button>
@@ -849,6 +980,12 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
     <input id="editHostFee" type="number" min="0" placeholder="Entry Fee">
     <label style="font-size:12px;color:#facc15;font-weight:bold">🏆 Prize Pool (प्राइज):</label>
     <input id="editHostPrize" type="text" placeholder="प्राइज रकम वा विवरण">
+    <label style="font-size:12px;color:#facc15;font-weight:bold;margin-top:10px;display:block">📅 Expiry अवधि (१ देखि १० दिन):</label>
+    <select id="editHostExpiryDays">
+      <option value="1">१ दिन</option><option value="2">२ दिन</option><option value="3">३ दिन</option>
+      <option value="4">४ दिन</option><option value="5">५ दिन</option><option value="6">६ दिन</option>
+      <option value="7">७ दिन</option><option value="8">८ दिन</option><option value="9">९ दिन</option><option value="10">१० दिन</option>
+    </select>
     <label style="font-size:12px;color:#cbd5e1">👥 Total Slots (CS Max 12 / BR Max 48):</label>
     <input id="editHostSlots" type="number" min="2" max="48" placeholder="Slots">
     <label style="font-size:12px;color:#cbd5e1">🛡️ Gloo Wall / Environment:</label>
@@ -950,7 +1087,7 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
     </div>
 
     <div id="playerChatMessages" class="chat-messages-box">
-      <div class="empty">कुराकानी सुरु गर्नुहोस्...</div>
+      <div class="empty">कुराकानी सुRs. गर्नुहोस्...</div>
     </div>
 
     <form onsubmit="event.preventDefault(); sendPlayerChatMessage();" style="display:flex;gap:8px;align-items:center;margin-top:6px;">
@@ -992,7 +1129,7 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
 
     <div class="add-box" style="border:1px solid #9333ea; margin-bottom:16px;">
       <h3 style="color:#c084fc">📢 Send Broadcast & Live Sound Alert to All Players</h3>
-      <textarea id="adminBroadcastInput" rows="3" placeholder="सबै प्लेयरहरूको फोनमा टक्क आवाज र नोटिफिकेसनसहित पठाउने अपडेट/मेसेज यहाँ लेख्नुहोस्..." style="margin-top:8px;"></textarea>
+      <textarea id="adminBroadcastInput" rows="3" placeholder="सबै प्लेयरहरूको फोNo messagesा टक्क आवाज र नोटिफिकेसनसहित पठाउने अपडेट/मेसेज यहाँ लेख्नुहोस्..." style="margin-top:8px;"></textarea>
       <div style="display:flex; gap:10px; margin-top:8px; flex-wrap:wrap;">
         <button class="btn" style="background:#9333ea; flex:1;" onclick="sendBroadcastMessage()">🔔 SEND SOUND ALERT + NOTICE</button>
         <button class="btn" style="background:#0284c7; flex:1;" onclick="sendQuickPingAlert()">⚡ TEST PING ALL PHONES</button>
@@ -1081,8 +1218,8 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
     </div>
 
     <div class="add-box" style="border:1px solid #eab308;margin-top:20px">
-      <h3 style="color:#eab308">🔐 Change कम्प्युटर Password</h3>
-      <input id="newAdminPasswordInput" type="password" placeholder="नयाँ कम्प्युटर Password">
+      <h3 style="color:#eab308">🔐 Change Admin Password</h3>
+      <input id="newAdminPasswordInput" type="password" placeholder="नयाँ Admin Password">
       <button class="btn" style="background:#eab308;color:#111" onclick="changeAdminPassword()">💾 UPDATE कम्प्युटर PASSWORD</button>
     </div>
 
@@ -1174,7 +1311,46 @@ input:focus,select:focus,textarea:focus{border-color:#9333ea}
       <button class="btn" style="background:#16a34a" onclick="addTournament()">➕ PUBLISH TOURNAMENT</button>
     </div>
   </div>
+
+  <!-- GameZone settings and notification center -->
+  <div id="gameZoneSettings" class="gz-overlay" style="display:none" onclick="if(event.target===this)closeGZOverlay('gameZoneSettings')">
+    <section class="gz-panel">
+      <button class="gz-close" onclick="closeGZOverlay('gameZoneSettings')">✕</button>
+      <div class="gz-panel-head"><span>⚙️</span><div><h2>Account Settings</h2><p>Security & account controls</p></div></div>
+      <div class="gz-account"><b id="gzCurrentEmail">Signed-in account</b><small>Currently logged in</small></div>
+      <button class="gz-action" onclick="sendUserResetLink()"><span>🔐</span><div><b>Reset Password</b><small>Send a password reset link to your Gmail</small></div><strong>›</strong></button>
+      <button class="gz-action" onclick="switchGZAccount()"><span>🔄</span><div><b>Switch Gmail Account</b><small>Sign out and log in with another account</small></div><strong>›</strong></button>
+      <button class="gz-action" onclick="createGZNewAccount()"><span>➕</span><div><b>Create New Account</b><small>Open registration to create another Gmail account</small></div><strong>›</strong></button>
+      <button class="gz-action" onclick="lockGZApp()"><span>🔒</span><div><b>Lock App / Logout</b><small>Securely end this session</small></div><strong>›</strong></button>
+      <button class="gz-action" onclick="enableSoundAndAlerts()"><span>🔔</span><div><b>Notification Sound</b><small>Enable app notification sound</small></div><strong>›</strong></button>
+    </section>
+  </div>
+  <div id="gameZoneNotifications" class="gz-overlay" style="display:none" onclick="if(event.target===this)closeGZOverlay('gameZoneNotifications')">
+    <section class="gz-panel">
+      <button class="gz-close" onclick="closeGZOverlay('gameZoneNotifications')">✕</button>
+      <div class="gz-panel-head"><span>🔔</span><div><h2>Notifications</h2><p>Latest updates from GameZone</p></div></div>
+      <div id="gzNoticeList" class="gz-notice-list"><div class="gz-notice"><b>📢 Admin News</b><p id="gzNoticeText">You are all caught up. Admin announcements will appear here.</p></div></div>
+      <button class="gz-action" onclick="showPage('tournaments');closeGZOverlay('gameZoneNotifications')"><span>🏆</span><div><b>View Tournaments</b><small>Check available matches and events</small></div><strong>›</strong></button>
+    </section>
+  </div>
 </div>
+
+<style>
+.gz-overlay{position:fixed;inset:0;z-index:99999;background:rgba(2,4,18,.82);backdrop-filter:blur(9px);display:flex;align-items:center;justify-content:center;padding:18px}
+.gz-panel{position:relative;width:min(100%,430px);background:linear-gradient(155deg,#111438,#080b1d 70%);border:1px solid #8b5cf6;border-radius:22px;padding:22px;box-shadow:0 0 35px #7c3aed55, inset 0 0 24px #1d2c6655;color:#fff}
+.gz-close{position:absolute;right:14px;top:13px;border:1px solid #5b4b9c;background:#17153b;color:#fff;border-radius:10px;padding:7px 11px;font-size:17px}
+.gz-panel-head{display:flex;align-items:center;gap:13px;margin:8px 0 20px}.gz-panel-head>span{font-size:32px}.gz-panel-head h2{margin:0;font-size:20px}.gz-panel-head p{margin:4px 0 0;color:#a5b4fc;font-size:12px}
+.gz-account{padding:13px;border:1px solid #39417d;background:#111a3b;border-radius:13px;margin-bottom:12px;overflow-wrap:anywhere}.gz-account b,.gz-account small{display:block}.gz-account small{color:#94a3b8;margin-top:4px;font-size:11px}
+.gz-action{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:9px;padding:13px;border-radius:13px;border:1px solid #45358a;background:linear-gradient(100deg,#171b49,#10152f);color:#fff}.gz-action>span{font-size:23px}.gz-action div{flex:1}.gz-action b,.gz-action small{display:block}.gz-action small{color:#a5b4fc;font-size:10px;margin-top:4px}.gz-action strong{font-size:23px;color:#d8b4fe}.gz-notice{padding:15px;border:1px solid #6d28d9;border-radius:13px;background:#17133c;margin-bottom:12px}.gz-notice p{font-size:12px;color:#ddd6fe;margin:7px 0 0;line-height:1.5}
+</style>
+<script>
+function openSettings(){const e=document.getElementById('gzCurrentEmail');if(e)e.textContent=currentEmail||auth.currentUser?.email||'No account';document.getElementById('gameZoneSettings').style.display='flex';closeMenu();}
+function openNotificationCenter(){const b=document.getElementById('userBroadcastText');const n=document.getElementById('gzNoticeText');if(n)n.textContent=b&&b.textContent.trim()?b.textContent.trim():'You are all caught up. New tournament announcements will appear here.';document.getElementById('gameZoneNotifications').style.display='flex';const dot=document.getElementById('notificationDot');if(dot)dot.style.display='none';closeMenu();}
+function closeGZOverlay(id){const el=document.getElementById(id);if(el)el.style.display='none';}
+function sendUserResetLink(){const email=currentEmail||(auth.currentUser&&auth.currentUser.email);if(!email){alert('Please log in first.');return;}if(!confirm('Send a password reset link to '+email+'?'))return;auth.sendPasswordResetEmail(email).then(()=>alert('Password reset link sent to '+email+'. Check your inbox.')).catch(err=>alert('Could not send reset link: '+err.message));}
+function switchGZAccount(){const oldEmail=currentEmail||'';closeGZOverlay('gameZoneSettings');if(!confirm('Switch account? You will be signed out first.'))return;logout();setTimeout(()=>{const f=document.getElementById('userEmail');if(f)f.value=oldEmail;},350);}
+function lockGZApp(){closeGZOverlay('gameZoneSettings');if(confirm('Lock the app and sign out?'))logout();}
+</script>
 
 <script>
 "use strict";
@@ -1205,8 +1381,8 @@ const GAME_GUN_COLLECTION = {
 
 const DAILY_STREAK_REWARDS = [20, 40, 60, 80, 100, 120, 140];
 const SPIN_PRIZE_POOL = [
-  { kind: "rupees", amount: 5, label: "💵 +रु ५ ब्यालेन्स" },
-  { kind: "rupees", amount: 10, label: "💵 +रु १० ब्यालेन्स" },
+  { kind: "rupees", amount: 5, label: "💵 +Rs. ५ ब्यालेन्स" },
+  { kind: "rupees", amount: 10, label: "💵 +Rs. १० ब्यालेन्स" },
   { kind: "coins", amount: 5, label: "🪙 +5 Coins" },
   { kind: "coins", amount: 10, label: "🪙 +10 Coins" },
   { kind: "coins", amount: 20, label: "🪙 +20 Coins" },
@@ -1360,7 +1536,7 @@ function triggerNotification(title, msg){
 function enableSoundAndAlerts(){
   unlockAudioContext(); playBeepSound();
   if("Notification" in window && Notification.permission !== "granted") Notification.requestPermission();
-  triggerNotification("🔊 Sound Test OK!", "नोटिफिकेसन आवाज र भाइब्रेसन सुचारु छ!");
+  triggerNotification("🔊 Sound Test OK!", "नोटिफिकेसन आवाज र भाइब्रेसन सुचाRs. छ!");
 }
 function hideNotification(){ document.getElementById("notifyBanner").style.display = "none"; }
 if("Notification" in window && Notification.permission !== "granted") Notification.requestPermission();
@@ -1373,7 +1549,7 @@ function toggleAuthMode(mode){
     document.getElementById("tabLoginBtn").classList.remove("active-tab");
     document.getElementById("regExtra").style.display = "block";
     document.getElementById("forgotBox").style.display = "none";
-    document.getElementById("authActionBtn").innerText = "📝 REGISTER & CLAIM रु ५ BONUS";
+    document.getElementById("authActionBtn").innerText = "📝 REGISTER & CLAIM Rs. ५ BONUS";
     if(passEl) passEl.setAttribute("autocomplete", "new-password");
   } else {
     document.getElementById("tabLoginBtn").classList.add("active-tab");
@@ -1390,7 +1566,7 @@ function handleAuth(){
   const pass = document.getElementById("userPassword").value.trim();
   const ign = document.getElementById("userIGN").value.trim();
   const gameUid = document.getElementById("userGameUid").value.trim();
-  if(!email || !email.includes("@")){ alert("❌ कृपया आफ्नो सक्कली Gmail लेख्नुहोस्!"); return; }
+  if(!email || !email.includes("@")){ alert("❌ कृपया आफ्नो सक्कली Gmail Please enter a value!"); return; }
   if(pass.length < 6){ alert("❌ पासवर्ड कम्तिमा ६ अक्षरको हुनुपर्छ!"); return; }
 
   const btn = document.getElementById("authActionBtn");
@@ -1398,8 +1574,8 @@ function handleAuth(){
 
   if(authMode === "register"){
     if(!ign || !gameUid){
-      alert("कृपया Nickname (IGN) र Game UID दुवै लेख्नुहोस्!");
-      btn.disabled = false; btn.innerText = "📝 REGISTER & CLAIM रु ५ BONUS"; return;
+      alert("कृपया Nickname (IGN) र Game UID दुवै Please enter a value!");
+      btn.disabled = false; btn.innerText = "📝 REGISTER & CLAIM Rs. ५ BONUS"; return;
     }
     auth.createUserWithEmailAndPassword(email, pass).then(cred => {
       db.ref("history/" + cred.user.uid).set([{ amount: 5, reason: "🎉 Welcome Registration Bonus", date: new Date().toLocaleString() }]);
@@ -1410,9 +1586,9 @@ function handleAuth(){
       });
     }).then(() => {
       btn.disabled = false; btn.innerText = "🔐 LOGIN";
-      alert("🎉 दर्ता सफल भयो! रु ५ बोनस थपियो!"); openApp();
+      alert("🎉 दर्ता सफल Done! Rs. ५ बोनस थपियो!"); openApp();
     }).catch(err => {
-      btn.disabled = false; btn.innerText = "📝 REGISTER & CLAIM रु ५ BONUS";
+      btn.disabled = false; btn.innerText = "📝 REGISTER & CLAIM Rs. ५ BONUS";
       alert("❌ दर्ता असफल: " + err.message);
     });
   } else {
@@ -1420,7 +1596,7 @@ function handleAuth(){
       btn.disabled = false; btn.innerText = "🔐 LOGIN";
       db.ref("users/" + cred.user.uid).once("value", snap => {
         const u = snap.val();
-        if(u && u.status === "banned"){ auth.signOut(); alert("🚫 तपाईंको अकाउन्ट ब्यान गरिएको छ!"); }
+        if(u && u.status === "banned"){ auth.signOut(); alert("🚫 Your अकाउन्ट ब्यान गरिएको छ!"); }
         else { db.ref("users/" + cred.user.uid).update({ status: "active", lastActive: new Date().toLocaleString() }); openApp(); }
       });
     }).catch(err => {
@@ -1433,7 +1609,7 @@ function handleAuth(){
 function handleForgotPassword(){
   const email = prompt("आफ्नो दर्ता गरिएको Gmail ठेगाना लेख्नुहोस्:");
   if(!email || !email.trim()) return;
-  auth.sendPasswordResetEmail(email.trim()).then(()=>alert("📧 पासवर्ड रिसेट लिङ्क पठाइयो!")).catch(err=>alert("❌ " + err.message));
+  auth.sendPasswordResetEmail(email.trim()).then(()=>alert("📧 पासवर्ड रिसेट लिङ्क Sent!")).catch(err=>alert("❌ " + err.message));
 }
 
 auth.onAuthStateChanged(user => {
@@ -1442,7 +1618,7 @@ auth.onAuthStateChanged(user => {
     currentEmail = user.email;
     db.ref("users/" + user.uid).once("value", snap => {
       const u = snap.val();
-      if(u && u.status === "banned"){ auth.signOut(); alert("🚫 तपाईंको अकाउन्ट ब्यान गरिएको छ!"); return; }
+      if(u && u.status === "banned"){ auth.signOut(); alert("🚫 Your अकाउन्ट ब्यान गरिएको छ!"); return; }
       if(!isAdminSession){
         setupUserPresence(currentUid);
         listenToUserData(currentUid);
@@ -1517,7 +1693,7 @@ window.addEventListener("beforeunload", () => { if(currentUid) setUserOnlineStat
 
 function listenToUserData(uid){
   attachSafeListener("users/" + uid + "/status", snap => {
-    if(snap.val() === "banned"){ alert("🚫 तपाईंको अकाउन्ट ब्यान गरियो!"); logout(); }
+    if(snap.val() === "banned"){ alert("🚫 Your अकाउन्ट ब्यान गरियो!"); logout(); }
   }, "userStatus");
 
   attachSafeListener("users/" + uid, snap => {
@@ -1526,7 +1702,7 @@ function listenToUserData(uid){
     const pts = Number(data.points || 0);
     if(lastKnownPoints !== null && lastKnownPoints !== pts){
       const diff = pts - lastKnownPoints;
-      triggerNotification(diff > 0 ? "💰 Balance Added!" : "📉 Balance Deducted!", diff > 0 ? `रु ${diff} थपियो।` : `रु ${Math.abs(diff)} काटियो।`);
+      triggerNotification(diff > 0 ? "💰 Balance Added!" : "📉 Balance Deducted!", diff > 0 ? `Rs. ${diff} थपियो।` : `Rs. ${Math.abs(diff)} काटियो।`);
     }
     lastKnownPoints = pts;
     document.getElementById("myPoints").innerText = pts;
@@ -1564,8 +1740,8 @@ function listenToUserData(uid){
     if(req && req.status === "Sent" && req.qrImage){
       qrContainer.style.display = "block";
       document.getElementById("adminQrImageDisplay").src = req.qrImage;
-      document.getElementById("displayQrAmount").innerText = `रु ${req.amount}`;
-      triggerNotification("💳 कम्प्युटर QR Code Received!", `रु ${req.amount} को QR आयो।`);
+      document.getElementById("displayQrAmount").innerText = `Rs. ${req.amount}`;
+      triggerNotification("💳 कम्प्युटर QR Code Received!", `Rs. ${req.amount} को QR आयो।`);
     } else qrContainer.style.display = "none";
   }, "userQrRequest");
 
@@ -1806,7 +1982,7 @@ function renderWeeklyBooyahLeaderboard(){
       return `
         <div class="podium-card rank-${rank}">
           <span class="podium-badge">${medals[idx]} Top ${rank}</span>
-          <b>${p ? escapeHTML(p.ign) : "खाली स्लट"}</b>
+          <b>${p ? escapeHTML(p.ign) : "Empty स्लट"}</b>
           <div style="font-size:12px;color:#4ade80;margin-top:3px">${p ? `${p.wins} Booyah` : "0 Booyah"}</div>
           <span class="podium-reward">🎟️ ${rewards[idx]} Coins Voucher</span>
         </div>
@@ -1900,7 +2076,7 @@ function redeemWeeklyVoucherCoins(voucherKey, coinsAmount, code){
   db.ref(`vouchers/${currentUid}/${voucherKey}/used`).set(true);
   db.ref(`users/${currentUid}/coins`).transaction(cur => Number(cur || 0) + amt);
   addHistory(currentUid, 0, `Redeemed Weekly Voucher [${code}] (+${amt} Coins)`);
-  alert(`🪙 ${amt} Coins तपाईंको खातामा थपियो!`);
+  alert(`🪙 ${amt} Coins Your खातामा थपियो!`);
 }
 
 function displayAdminWeeklyBooyah(){
@@ -1972,17 +2148,17 @@ function issueWeeklyBooyahVouchersNow(){
     });
   });
   db.ref().update(updates).then(() => {
-    pushGlobalAlert("🏆 Weekly Booyah Vouchers Issued!", "Top 1 (500), Top 2 (300), Top 3 (200) Coins Voucher जारी भयो!");
+    pushGlobalAlert("🏆 Weekly Booyah Vouchers Issued!", "Top 1 (500), Top 2 (300), Top 3 (200) Coins Voucher जारी Done!");
     alert("✅ Top 3 विजेताहरूलाई Coins Voucher जारी गरियो!");
   });
 }
 
 function resetWeeklyBooyahCycle(){
-  if(!confirm("के तपाईं नयाँ साप्ताहिक Booyah चक्र सुरु गर्न चाहनुहुन्छ?")) return;
+  if(!confirm("के तपाईं नयाँ साप्ताहिक Booyah चक्र सुRs. गर्न चाहनुहुन्छ?")) return;
   const wk = getCurrentWeekKey().key;
   db.ref(`weeklyBooyah/${wk}`).remove();
   db.ref(`weeklyVoucherClaims/${wk}`).remove();
-  alert("🔄 नयाँ हप्ताको Booyah चक्र सुरु भयो!");
+  alert("🔄 नयाँ हप्ताको Booyah चक्र सुRs. Done!");
 }
 
 /* REWARDS, WHEEL & VOUCHERS */
@@ -1997,7 +2173,7 @@ function renderWheelSlices(){
     const tag = document.createElement("div");
     tag.className = "wheel-slice-label";
     tag.style.transform = `translate(${(Math.cos(rad)*radius).toFixed(1)}px, ${(Math.sin(rad)*radius).toFixed(1)}px) rotate(${(idx*degPerSlice + degPerSlice/2).toFixed(1)}deg) translate(-50%, -50%)`;
-    tag.innerText = item.kind === "coins" ? "🪙 " + item.amount : "रु " + item.amount;
+    tag.innerText = item.kind === "coins" ? "🪙 " + item.amount : "Rs. " + item.amount;
     container.appendChild(tag);
   });
 }
@@ -2050,8 +2226,8 @@ function renderRewardsUI(){
   if(vBox){
     const entries = window._latestUserVouchers || [];
     const badges = `<div style="margin-bottom:6px">
-      <span style="display:inline-block;background:#091e3a;border:1px solid #38bdf8;color:#7dd3fc;padding:3px 8px;border-radius:6px;margin:2px;font-weight:bold">🎟️ रु २० म्याच भाउचर: ${v20.length}</span>
-      <span style="display:inline-block;background:#1e1b4b;border:1px solid #c084fc;color:#e9d5ff;padding:3px 8px;border-radius:6px;margin:2px;font-weight:bold">🎟️ रु ४० म्याच भाउचर: ${v40.length}</span>
+      <span style="display:inline-block;background:#091e3a;border:1px solid #38bdf8;color:#7dd3fc;padding:3px 8px;border-radius:6px;margin:2px;font-weight:bold">🎟️ Rs. २० म्याच भाउचर: ${v20.length}</span>
+      <span style="display:inline-block;background:#1e1b4b;border:1px solid #c084fc;color:#e9d5ff;padding:3px 8px;border-radius:6px;margin:2px;font-weight:bold">🎟️ Rs. ४० म्याच भाउचर: ${v40.length}</span>
     </div>`;
     if(!entries.length){
       vBox.innerHTML = badges + `<span style="color:#94a3b8">अहिलेसम्म कुनै भाउचर छैन।</span>`;
@@ -2067,7 +2243,7 @@ function renderRewardsUI(){
             </div>
           </div>`;
         }
-        const tag = v.matchFee ? `रु ${Number(v.matchFee)} म्याच` : v.type;
+        const tag = v.matchFee ? `Rs. ${Number(v.matchFee)} म्याच` : v.type;
         return `<span style="display:inline-block;background:#1e293b;border:1px solid #334155;padding:3px 8px;border-radius:6px;margin:2px">${escapeHTML(tag)} - ${escapeHTML(v.code)}${v.used ? " (Used)" : ""}</span>`;
       }).join("");
     }
@@ -2105,14 +2281,14 @@ function spinDailyCoinWheel(){
     if(won.kind === "coins"){
       db.ref("users/" + currentUid).update({ coins: Number(currentUserCoins || 0) + won.amount, lastSpinDate: todayKey }).then(() => {
         addHistory(currentUid, 0, `Daily Spin Gift (+${won.amount} Coins)`);
-        if(resEl) resEl.innerText = `🎉 +${won.amount} Coins जित्नुभयो!`;
+        if(resEl) resEl.innerText = `🎉 +${won.amount} Coins जित्नुDone!`;
         isSpinningWheel = false; renderRewardsUI();
       });
     } else if(won.kind === "rupees"){
       db.ref("users/" + currentUid).update({ lastSpinDate: todayKey });
       db.ref("users/" + currentUid + "/points").transaction(cur => Number(cur || 0) + won.amount).then(() => {
-        addHistory(currentUid, won.amount, `Spin Gift Bonus (+रु ${won.amount})`);
-        if(resEl) resEl.innerText = `🎉 +रु ${won.amount} ब्यालेन्स थपियो!`;
+        addHistory(currentUid, won.amount, `Spin Gift Bonus (+Rs. ${won.amount})`);
+        if(resEl) resEl.innerText = `🎉 +Rs. ${won.amount} ब्यालेन्स थपियो!`;
         isSpinningWheel = false; renderRewardsUI();
       });
 
@@ -2125,11 +2301,11 @@ function convertCoinsToRupees(){
   const avail = Number(currentUserCoins || 0);
   if(avail < COIN_TO_RUPEE_RATE){ alert(`कम्तिमा ${COIN_TO_RUPEE_RATE} Coins चाहिन्छ!`); return; }
   const rs = Math.floor(avail / COIN_TO_RUPEE_RATE), used = rs * COIN_TO_RUPEE_RATE;
-  if(!confirm(`${used} Coins लाई रु ${rs} मा बदल्ने हो?`)) return;
+  if(!confirm(`${used} Coins लाई Rs. ${rs} मा बदल्ने हो?`)) return;
   db.ref("users/" + currentUid + "/coins").set(avail - used);
   db.ref("users/" + currentUid + "/points").transaction(cur => Number(cur || 0) + rs);
-  addHistory(currentUid, rs, `Converted ${used} Coins to रु ${rs}`);
-  alert(`✅ रु ${rs} थपियो!`);
+  addHistory(currentUid, rs, `Converted ${used} Coins to Rs. ${rs}`);
+  alert(`✅ Rs. ${rs} थपियो!`);
 }
 
 
@@ -2157,13 +2333,13 @@ function showPage(page){
 function uploadProfileAvatar(e){
   const file = e.target.files[0]; if(!file || !currentUid) return;
   const r = new FileReader();
-  r.onload = ev => db.ref("users/" + currentUid + "/avatar").set(ev.target.result).then(()=>alert("✅ अपडेट भयो!"));
+  r.onload = ev => db.ref("users/" + currentUid + "/avatar").set(ev.target.result).then(()=>alert("✅ Updated!"));
   r.readAsDataURL(file);
 }
 function saveUserProfileChanges(){
   const ign = document.getElementById("editUserIgn").value.trim(), gameUid = document.getElementById("editUserUid").value.trim();
-  if(!ign || !gameUid){ alert("IGN र UID लेख्नुहोस्!"); return; }
-  db.ref("users/" + currentUid).update({ ign, gameUid }).then(()=>alert("💾 सेभ भयो!"));
+  if(!ign || !gameUid){ alert("IGN र UID Please enter a value!"); return; }
+  db.ref("users/" + currentUid).update({ ign, gameUid }).then(()=>alert("💾 Saved!"));
 }
 function switchWalletSubTab(tab){
   document.getElementById("secDeposit").style.display = tab==="deposit" ? "block" : "none";
@@ -2239,7 +2415,7 @@ function clampAdminSlots(){
 function toggleTournamentsHubBox(){
   tournamentsHubOpen = !tournamentsHubOpen;
   document.getElementById("homeTournamentsHubBody").classList.toggle("open-hub", tournamentsHubOpen);
-  document.getElementById("toggleTournamentsHubBtn").innerText = tournamentsHubOpen ? "🔼 लिस्ट लुकाउनुहोस्" : "📂 टुर्नामेन्ट लिस्ट खोल्नुहोस्";
+  document.getElementById("toggleTournamentsHubBtn").innerText = tournamentsHubOpen ? "🔼 Hide List" : "📂 टुर्नामेन्ट लिस्ट खोल्नुहोस्";
 }
 function switchHubModeTab(mode){
   activeHubModeTab = mode;
@@ -2317,10 +2493,10 @@ function createTournamentCard(t){
   const isHost = currentUid && t.hostUid === currentUid;
   const actualJoinedCount = Math.max(Number(t.joinedCount || 0), t.participants && typeof t.participants === "object" ? Object.keys(t.participants).length : 0);
   const isFull = actualJoinedCount >= Number(t.slots || 12);
-  const joinButton = isHost ? `<button class="btn" style="background:#0f766e" disabled>👑 तपाईंको आफ्नै रुम</button>`
+  const joinButton = isHost ? `<button class="btn" style="background:#0f766e" disabled>👑 Your आफ्नै रुम</button>`
     : userJoined ? `<button class="btn" style="background:#16a34a" disabled>✅ JOINED</button>`
     : isFull ? `<button class="btn" style="background:#7f1d1d" disabled>🚫 SLOT FULL</button>`
-    : `<button class="btn" style="background:${Number(t.fee||0)===0?'#059669':'#2563eb'}" onclick="joinTournament('${t.id}')">${Number(t.fee||0)===0?'🎁 FREE JOIN':'JOIN — रु '+Number(t.fee)}</button>`;
+    : `<button class="btn" style="background:${Number(t.fee||0)===0?'#059669':'#2563eb'}" onclick="joinTournament('${t.id}')">${Number(t.fee||0)===0?'🎁 FREE JOIN':'JOIN — Rs. '+Number(t.fee)}</button>`;
   const roomBox = (userJoined || isHost) ? `<div class="room-details-box"><h4>🔑 Room Credentials</h4><p><b>ID:</b> ${escapeHTML(t.roomId||"पर्खनुहोस्...")}</p><p><b>Pass:</b> ${escapeHTML(t.roomPass||"पर्खनुहोस्...")}</p></div>` : "";
   const joinedPlayers = t.participants && typeof t.participants === "object" ? Object.values(t.participants) : [];
   const participantsBox = (t.hostedByPlayer || joinedPlayers.length) ? `<div class="room-details-box" style="margin-top:9px"><h4>👥 ${t.gameMode === "BR" ? "🗺️ BR SHARE • Joined Players" : "Joined Players"} (${joinedPlayers.length})</h4>${joinedPlayers.length ? joinedPlayers.map(p => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #334155"><div><b style="color:#fff">${escapeHTML(p.playerName||p.ign||"Player")}</b><div style="font-size:11px;color:#94a3b8">Game UID: ${escapeHTML(p.gameId||"N/A")}</div></div>${p.uid && p.uid!==currentUid ? `<button class="btn" style="width:auto;margin:0;padding:6px 9px;background:#7c3aed" onclick="openPlayerChat('${escapeHTML(p.uid)}')">💬 Message</button>` : `<small style="color:#4ade80">${p.uid===currentUid?"You":""}</small>`}</div>`).join("") : `<small style="color:#94a3b8">अहिलेसम्म कोही Join भएको छैन।</small>`}</div>` : "";
@@ -2329,7 +2505,7 @@ function createTournamentCard(t){
     <div style="display:flex;justify-content:space-between;align-items:center"><div class="game-card-emoji">${GAME_EMOJIS[t.gameCategory]||"🎮"}</div><span class="badge-host">${t.hostedByPlayer?'👤 Host':'👑 Official'}</span></div>
     <span class="status open">● OPEN</span><span class="badge-mode ${t.gameMode==='CS'?'badge-cs':'badge-br'}">${t.gameMode==='CS'?'💥 CS':'🗺️ BR'}</span><span class="badge-mode badge-vs">⚔️ ${escapeHTML(t.vsFormat||'Custom')}</span><span class="expiry-pill">⏳ ${escapeHTML(getRemainingHoursLabel(t))}</span>
     <h3 style="margin-top:6px">${escapeHTML(t.game)}</h3>
-    <div class="info">📅 ${escapeHTML(t.date)} | ⏰ ${escapeHTML(t.time)}<br>🕒 ${escapeHTML(getPublishedAgo(t.createdAt))}<br>💰 Entry: <b>${Number(t.fee||0)===0?'FREE':'रु '+Number(t.fee)}</b> | 🏆 Prize: <b style="color:#eab308">रु ${escapeHTML(t.prize)}</b> | 👥 Slots: ${Math.max(Number(t.joinedCount || 0), t.participants && typeof t.participants === "object" ? Object.keys(t.participants).length : 0)}/${Number(t.slots)}</div>
+    <div class="info">📅 ${escapeHTML(t.date)} | ⏰ ${escapeHTML(t.time)}<br>🕒 ${escapeHTML(getPublishedAgo(t.createdAt))}<br>💰 Entry: <b>${Number(t.fee||0)===0?'FREE':'Rs. '+Number(t.fee)}</b> | 🏆 Prize: <b style="color:#eab308">Rs. ${escapeHTML(t.prize)}</b> | 👥 Slots: ${Math.max(Number(t.joinedCount || 0), t.participants && typeof t.participants === "object" ? Object.keys(t.participants).length : 0)}/${Number(t.slots)}</div>
     <div class="match-rules-box"><span class="rule-tag">🛡️ ${escapeHTML(t.ruleWall||'Unlimited Wall')}</span><span class="rule-tag">🔫 ${escapeHTML(t.ruleGunLimit||'Unlimited Guns')}</span><span class="rule-tag">🔫 ${escapeHTML(t.ruleAmmo||'Unlimited Ammo')}</span><span class="rule-tag">🎯 ${escapeHTML(t.ruleHeadshot||'Normal')}</span><div style="margin-top:4px">${gunsBadges}</div></div>
     ${joinButton}${roomBox}${participantsBox}
     ${isHost ? `<div style="display:flex;gap:8px;margin-top:8px"><button class="btn" style="flex:1;margin:0;background:#0284c7" onclick="openEditHostRoomModal('${escapeHTML(t.id)}')">✏️ EDIT</button><button class="btn" style="flex:1;margin:0;background:#b91c1c" onclick="deletePlayerCustomRoom('${escapeHTML(t.id)}')">🗑️ DELETE</button></div>` : ''}
@@ -2340,14 +2516,14 @@ function joinTournament(id){
   selectedTournament = onlineTournaments.find(t=>String(t.id)===String(id));
   if(!selectedTournament) return;
   document.getElementById("selectedGame").innerText = selectedTournament.game;
-  document.getElementById("joinInfo").innerHTML = `Entry: <b>रु ${Number(selectedTournament.fee||0)}</b> | Prize: <b>रु ${escapeHTML(selectedTournament.prize)}</b>`;
+  document.getElementById("joinInfo").innerHTML = `Entry: <b>Rs. ${Number(selectedTournament.fee||0)}</b> | Prize: <b>Rs. ${escapeHTML(selectedTournament.prize)}</b>`;
   if(onlineUsers[currentUid]){ document.getElementById("playerName").value = onlineUsers[currentUid].ign || ""; document.getElementById("gameId").value = onlineUsers[currentUid].gameUid || ""; }
   showPage("join");
 }
 async function confirmJoin(){
   if(!selectedTournament || !currentUid) return;
   const name = document.getElementById("playerName").value.trim(), gameId = document.getElementById("gameId").value.trim();
-  if(!name || !gameId){ alert("IGN र UID लेख्नुहोस्!"); return; }
+  if(!name || !gameId){ alert("IGN र UID Please enter a value!"); return; }
   if(isTournamentExpired(selectedTournament)){ alert("⏰ यो म्याचको समय समाप्त भइसकेको छ!"); showPage("tournaments"); return; }
   const regs = onlineRegistrations[currentUid] || [];
   if(regs.some(r => String(r.tournamentId) === String(selectedTournament.id))){ alert("✅ पहिले नै जोइन छ!"); showPage("registrations"); return; }
@@ -2389,7 +2565,7 @@ async function confirmJoin(){
           current.joinedCount = Math.max(0, Number(current.joinedCount || 1) - 1);
           return current;
         });
-        alert("❌ ब्यालेन्स पुगेन! तपाईंको स्लट सुरक्षित राखिएन।"); showPage("walletPage"); return;
+        alert("❌ ब्यालेन्स पुगेन! Your स्लट सुरक्षित राखिएन।"); showPage("walletPage"); return;
       }
       addHistory(currentUid, -fee, "Joined " + selectedTournament.game);
     }
@@ -2399,7 +2575,7 @@ async function confirmJoin(){
     await db.ref("registrations/" + currentUid).set(updatedRegs);
     if(!onlineRegistrations[currentUid]) onlineRegistrations[currentUid] = [];
     onlineRegistrations[currentUid] = updatedRegs;
-    alert("🎉 Join सफल भयो! तपाईंको Game Name र UID सूचीमा देखिन्छ।");
+    alert("🎉 Join सफल Done! Your Game Name र UID सूचीमा देखिन्छ।");
     showPage("registrations");
   }catch(err){
     console.error(err);
@@ -2461,11 +2637,12 @@ function submitPlayerCustomRoom(){
   const createMethod = document.getElementById("pHostCreateMethod").value;
   const fee = Math.max(0, Number(document.getElementById("pHostFee").value || 0));
   const prize = document.getElementById("pHostPrize").value.trim() || (fee*2);
+  const expiryDays = Math.min(10, Math.max(1, Number(document.getElementById("pHostExpiryDays").value || 1)));
   const wall = document.getElementById("pHostWall").value, gunLimit = document.getElementById("pHostGunLimit").value, headshot = document.getElementById("pHostHeadshot").value;
   const methodBadge = "वालेट (रु)";
   const now = Date.now(), tId = String(now), ign = (onlineUsers[currentUid] && onlineUsers[currentUid].ign) || "Host";
   const roomData = {
-    id: tId, createdAt: now, validUntilTs: now + MATCH_EXPIRY_MS,
+    id: tId, createdAt: now, expiryDays, validUntilTs: now + expiryDays * 24 * 60 * 60 * 1000,
     game: `${game} ${vs} Challenge`, gameCategory: game, gameMode: mode, vsFormat: vs,
     createMethod, createMethodLabel: methodBadge,
     ruleWall: wall, ruleGunLimit: gunLimit, ruleHeadshot: headshot, ruleSkill: "Skill YES", allowedGuns: playerSelectedGuns.join(", "),
@@ -2474,10 +2651,10 @@ function submitPlayerCustomRoom(){
     ruleAmmo: "Unlimited Ammo", hostedByPlayer: true, hostUid: currentUid, hostIgn: ign, joinedCount: 0
   };
   // Keep every custom room published by this player. Each room expires on its own
-  // 24-hour timer; creating a new room must not delete the previous one.
+  // selected 1–10 day timer; creating a new room must not delete the previous one.
   db.ref("tournaments/" + tId).set(roomData)
-    .then(() => { closeCreateCustomModal(); renderHomeActivityLists(); alert(`🎉 Custom Room प्रकाशित भयो! यो २४ घण्टापछि मात्र Expire हुनेछ। (${methodBadge})`); })
-    .catch(err => { console.error(err); alert("❌ रुम प्रकाशित हुन सकेन। इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।"); })
+    .then(() => { closeCreateCustomModal(); renderHomeActivityLists(); alert(`🎉 Custom Room प्रकाशित Done! यो ${expiryDays} दिनपछि Expire हुनेछ। (${methodBadge})`); })
+    .catch(err => { console.error(err); alert("❌ रुम प्रकाशित हुन सकेन। Check your internet connection and try again."); })
     .finally(() => { customRoomSubmitting = false; if(submitBtn) submitBtn.disabled = false; });
 }
 function openEditHostRoomModal(tId){
@@ -2485,11 +2662,13 @@ function openEditHostRoomModal(tId){
   document.getElementById("editHostRoomId").value = room.id;
   document.getElementById("editHostFee").value = Number(room.fee||0);
   document.getElementById("editHostPrize").value = room.prize||"";
+  const remainingDays = Math.min(10, Math.max(1, Math.ceil((Number(room.validUntilTs || (Number(room.createdAt || Date.now()) + MATCH_EXPIRY_MS)) - Date.now()) / 86400000)));
+  document.getElementById("editHostExpiryDays").value = String(remainingDays);
   document.getElementById("editHostSlots").value = Number(room.slots||2);
   document.getElementById("editHostWall").value = room.ruleWall || "Unlimited Wall";
   document.getElementById("editHostGunLimit").value = room.ruleGunLimit || "Unlimited Guns";
   document.getElementById("editHostHeadshot").value = room.ruleHeadshot || "Normal (Head + Body)";
-  document.getElementById("editHostCredsNotice").innerText = "ℹ️ स्लट भरिएपछि वा खेलाडी जोइन भएपछि Room ID र Password सुरक्षित साथ सेभ गर्नुहोस्।";
+  document.getElementById("editHostCredsNotice").innerText = "ℹ️ Save the Room ID and Password securely after slots are filled or players join.";
   document.getElementById("editHostGameRoomId").value = room.roomId||"";
   document.getElementById("editHostGameRoomPass").value = room.roomPass||"";
   document.getElementById("editHostRoomModalOverlay").style.display = "flex";
@@ -2497,7 +2676,10 @@ function openEditHostRoomModal(tId){
 function closeEditHostRoomModal(){ document.getElementById("editHostRoomModalOverlay").style.display = "none"; }
 function saveHostRoomEdits(){
   const tId = document.getElementById("editHostRoomId").value;
+  const expiryDays = Math.min(10, Math.max(1, Number(document.getElementById("editHostExpiryDays").value || 1)));
   db.ref("tournaments/" + tId).update({
+    expiryDays,
+    validUntilTs: Date.now() + expiryDays * 24 * 60 * 60 * 1000,
     fee: Number(document.getElementById("editHostFee").value||0),
     prize: document.getElementById("editHostPrize").value.trim(),
     slots: Number(document.getElementById("editHostSlots").value||2),
@@ -2507,13 +2689,13 @@ function saveHostRoomEdits(){
     ruleHeadshot: document.getElementById("editHostHeadshot").value,
     roomId: document.getElementById("editHostGameRoomId").value.trim(),
     roomPass: document.getElementById("editHostGameRoomPass").value.trim()
-  }).then(()=>{ closeEditHostRoomModal(); alert("✅ अपडेट भयो!"); });
+  }).then(()=>{ closeEditHostRoomModal(); alert("✅ Updated!"); });
 }
 function deletePlayerCustomRoom(tId){
   const room = onlineTournaments.find(t => String(t.id) === String(tId));
-  if(!room || String(room.hostUid) !== String(currentUid)){ alert("यो Custom Room हटाउने अनुमति तपाईंलाई छैन।"); return; }
-  if(confirm("यो Custom Room र यसको Joined Players सूची पनि हटाउने?")) {
-    db.ref("tournaments/" + tId).remove().then(()=>{ renderHomeActivityLists(); alert("✅ Custom Room हटाइयो।"); })
+  if(!room || String(room.hostUid) !== String(currentUid)){ alert("यो Custom Room हटाउने You are not allowed to do this."); return; }
+  if(confirm("Delete this Custom Room and its joined players list?")) {
+    db.ref("tournaments/" + tId).remove().then(()=>{ renderHomeActivityLists(); alert("✅ Custom Room Deleted."); })
       .catch(err=>{ console.error(err); alert("❌ हटाउन सकिएन।"); });
   }
 }
@@ -2521,10 +2703,10 @@ function deletePlayerCustomRoom(tId){
 /* WALLET & REGISTRATIONS */
 function requestAdminQR(){
   const amt = Number(document.getElementById("depAmount").value);
-  if(!amt || amt <= 0){ alert("रकम लेख्नुहोस्!"); return; }
-  db.ref("qrRequests/" + currentUid).set({ uid: currentUid, userEmail: currentEmail, amount: amt, status: "Pending", requestedAt: new Date().toLocaleString() }).then(()=>alert("✅ QR अनुरोध पठाइयो!"));
+  if(!amt || amt <= 0){ alert("रकम Please enter a value!"); return; }
+  db.ref("qrRequests/" + currentUid).set({ uid: currentUid, userEmail: currentEmail, amount: amt, status: "Pending", requestedAt: new Date().toLocaleString() }).then(()=>alert("✅ QR request sent!"));
 }
-function userDeleteQrRequest(){ if(confirm("QR हटाउने?")) db.ref("qrRequests/" + currentUid).remove(); }
+function userDeleteQrRequest(){ if(confirm("Remove QR request?")) db.ref("qrRequests/" + currentUid).remove(); }
 function downloadAdminQR(){
   const img = document.getElementById("adminQrImageDisplay"); if(!img.src) return;
   const a = document.createElement("a"); a.href = img.src; a.download = "Computer_Payment_QR.png"; a.click();
@@ -2535,10 +2717,10 @@ function previewDepositImage(e){
 }
 function submitDeposit(){
   const amt = Number(document.getElementById("depAmount").value), txn = document.getElementById("depTxn").value.trim();
-  if(!amt || !currentDepositImageBase64){ alert("रकम र फोटो चाहिन्छ!"); return; }
+  if(!amt || !currentDepositImageBase64){ alert("Amount and photo are required!"); return; }
   const id = Date.now().toString();
   db.ref("deposits/" + id).set({ id, uid: currentUid, userEmail: currentEmail, amount: amt, txn: txn || "N/A", image: currentDepositImageBase64, status: "Pending", date: new Date().toLocaleString() });
-  alert("✅ पेमेन्ट पठाइयो!"); currentDepositImageBase64 = ""; document.getElementById("imagePreview").style.display = "none";
+  alert("✅ पेमेन्ट Sent!"); currentDepositImageBase64 = ""; document.getElementById("imagePreview").style.display = "none";
 }
 function onWithdrawMethodChanged(){
   const m = document.getElementById("withMethod").value;
@@ -2566,30 +2748,30 @@ function updateWithdrawLockUI(){
 
 function submitWithdraw(){
   if(!hasApprovedDeposit(currentUid)){
-    alert("🔒 विथड्रल लक छ! विथड्रल अनलक गर्न कम्तिमा १ पटक डिपोजिट (Approved) गरेको हुनैपर्छ।");
+    alert("🔒 Withdrawals are locked. Make at least one approved deposit to unlock withdrawals.");
     switchWalletSubTab('deposit');
     return;
   }
   const m = document.getElementById("withMethod").value;
-  if(m==="Diamond Top-Up"){ alert("💎 डाइमण्ड टपअप पछि सक्रिय हुनेछ।"); return; }
+  if(m==="Diamond Top-Up"){ alert("💎 Diamond Top-Up पछि सक्रिय हुनेछ।"); return; }
   const acc = document.getElementById("withAccount").value.trim(), amt = Number(document.getElementById("withAmount").value);
   const pts = Number((onlineUsers[currentUid] && onlineUsers[currentUid].points) || 0);
-  if(!acc || amt < 10 || pts < amt){ alert("❌ विवरण वा ब्यालेन्स जाँच्नुहोस्!"); return; }
+  if(!acc || amt < 10 || pts < amt){ alert("❌ Please check your details and balance!"); return; }
   db.ref("users/" + currentUid + "/points").transaction(c => Number(c||0) - amt);
   const id = Date.now().toString();
   const opEl = document.getElementById("withOperator");
   const operator = (m === "Phone Recharge" && opEl) ? opEl.value : "";
   db.ref("withdrawals/" + id).set({ id, uid: currentUid, userEmail: currentEmail, method: m, operator, account: acc, amount: amt, status: "Pending", date: new Date().toLocaleString() });
-  addHistory(currentUid, -amt, `Withdraw: ${m} (${acc})`); alert("✅ अनुरोध पठाइयो!");
+  addHistory(currentUid, -amt, `Withdraw: ${m} (${acc})`); alert("✅ अनुरोध Sent!");
 }
 function addHistory(uid, amount, reason){
   db.ref("history/" + uid).transaction(cur => { const list = Array.isArray(cur) ? cur : (cur ? Object.values(cur) : []); list.push({ amount: Number(amount), reason, date: new Date().toLocaleString() }); return list; });
 }
 function updateHistory(){
   const list = document.getElementById("historyList"); if(!list) return;
-  list.innerHTML = onlineHistory.length ? onlineHistory.slice().reverse().map(h => `<div class="history-item"><b style="color:${h.amount>=0?'#4ade80':'#f87171'}">${h.amount>=0?'+':''}रु ${Number(h.amount)}</b><p style="font-size:13px">${escapeHTML(h.reason)}</p><small style="color:#64748b">${escapeHTML(h.date)}</small></div>`).join("") : `<div class="empty">कुनै कारोबार छैन</div>`;
+  list.innerHTML = onlineHistory.length ? onlineHistory.slice().reverse().map(h => `<div class="history-item"><b style="color:${h.amount>=0?'#4ade80':'#f87171'}">${h.amount>=0?'+':''}Rs. ${Number(h.amount)}</b><p style="font-size:13px">${escapeHTML(h.reason)}</p><small style="color:#64748b">${escapeHTML(h.date)}</small></div>`).join("") : `<div class="empty">कुनै कारोबार छैन</div>`;
 }
-function clearWalletHistory(){ if(confirm("हिस्ट्री डिलिट गर्ने?")) db.ref("history/" + currentUid).remove(); }
+function clearWalletHistory(){ if(confirm("हिस्ट्री Delete this?")) db.ref("history/" + currentUid).remove(); }
 
 function updateRegistrationList(){
   const list = document.getElementById("registrationList"); if(!list) return;
@@ -2597,25 +2779,25 @@ function updateRegistrationList(){
   list.innerHTML = data.length ? data.slice().reverse().map(r => {
     const t = onlineTournaments.find(x => Number(x.id) === Number(r.tournamentId));
     return `<div class="registration-card"><h3>🎮 ${escapeHTML(r.tournament)}</h3><div class="room-details-box"><p><b>ID:</b> ${escapeHTML(t&&t.roomId||"पर्खनुहोस्...")}</p><p><b>Pass:</b> ${escapeHTML(t&&t.roomPass||"पर्खनुहोस्...")}</p></div><div style="display:flex;gap:8px;margin-top:10px"><button class="add-btn" style="flex:1" onclick="openVictoryModal('${escapeHTML(r.tournamentId)}','${escapeHTML(r.tournament)}')">🏆 CLAIM VICTORY</button><button class="ban-btn" style="flex:1" onclick="openReportModal('${escapeHTML(r.tournamentId)}','${escapeHTML(r.tournament)}')">⚠️ REPORT</button></div></div>`;
-  }).join("") : `<div class="empty">कुनै म्याच जोइन छैन</div>`;
+  }).join("") : `<div class="empty">No matches joined</div>`;
 }
-function clearAllPlayedMatches(){ if(confirm("सबै म्याच हटाउने?")) db.ref("registrations/" + currentUid).remove(); }
+function clearAllPlayedMatches(){ if(confirm("Remove all matches?")) db.ref("registrations/" + currentUid).remove(); }
 
 function openVictoryModal(tid, tname){ activeModalTournamentId = tid; activeModalTournamentName = tname; modalVicImg1 = ""; modalVicImg2 = ""; document.getElementById("victoryModalOverlay").style.display = "flex"; }
 function closeVictoryModal(){ document.getElementById("victoryModalOverlay").style.display = "none"; }
 function previewVicImg(i, e){ const f = e.target.files[0]; if(!f) return; const r = new FileReader(); r.onload = ev => { if(i===1){ modalVicImg1=ev.target.result; document.getElementById("vicImg1Preview").src=modalVicImg1; document.getElementById("vicImg1Preview").style.display="block"; } else { modalVicImg2=ev.target.result; document.getElementById("vicImg2Preview").src=modalVicImg2; document.getElementById("vicImg2Preview").style.display="block"; } }; r.readAsDataURL(f); }
 function submitVictoryModal(){
-  if(!modalVicImg1 || !modalVicImg2){ alert("❌ दुवै स्क्रिनसट चाहिन्छ!"); return; }
+  if(!modalVicImg1 || !modalVicImg2){ alert("❌ Both screenshots are required!"); return; }
   const id = Date.now().toString();
-  db.ref("victories/" + id).set({ id, uid: currentUid, userEmail: currentEmail, tournamentId: activeModalTournamentId, tournamentName: activeModalTournamentName, rank: document.getElementById("vicRank").value, kills: document.getElementById("vicKills").value || "0", proofImage1: modalVicImg1, proofImage2: modalVicImg2, status: "Pending", date: new Date().toLocaleString() }).then(()=>{ closeVictoryModal(); alert("✅ प्रमाण पठाइयो!"); });
+  db.ref("victories/" + id).set({ id, uid: currentUid, userEmail: currentEmail, tournamentId: activeModalTournamentId, tournamentName: activeModalTournamentName, rank: document.getElementById("vicRank").value, kills: document.getElementById("vicKills").value || "0", proofImage1: modalVicImg1, proofImage2: modalVicImg2, status: "Pending", date: new Date().toLocaleString() }).then(()=>{ closeVictoryModal(); alert("✅ प्रमाण Sent!"); });
 }
 function openReportModal(tid, tname){ activeModalTournamentId = tid; activeModalTournamentName = tname; modalReportImg = ""; document.getElementById("reportModalOverlay").style.display = "flex"; }
 function closeReportModal(){ document.getElementById("reportModalOverlay").style.display = "none"; }
 function previewReportModalImage(e){ const f = e.target.files[0]; if(!f) return; const r = new FileReader(); r.onload = ev => { modalReportImg = ev.target.result; document.getElementById("repImagePreview").src = modalReportImg; document.getElementById("repImagePreview").style.display = "block"; }; r.readAsDataURL(f); }
 function submitReportModal(){
-  const ign = document.getElementById("repIGN").value.trim(); if(!ign || !modalReportImg){ alert("विवरण र फोटो चाहिन्छ!"); return; }
+  const ign = document.getElementById("repIGN").value.trim(); if(!ign || !modalReportImg){ alert("Details and photo are required!"); return; }
   const id = Date.now().toString();
-  db.ref("reports/" + id).set({ id, reporterUid: currentUid, reporterEmail: currentEmail, tournamentId: activeModalTournamentId, tournamentName: activeModalTournamentName, cheaterIGN: ign, reason: document.getElementById("repReason").value, proofImage: modalReportImg, status: "Pending", date: new Date().toLocaleString() }).then(()=>{ closeReportModal(); alert("🚨 रिपोर्ट पठाइयो!"); });
+  db.ref("reports/" + id).set({ id, reporterUid: currentUid, reporterEmail: currentEmail, tournamentId: activeModalTournamentId, tournamentName: activeModalTournamentName, cheaterIGN: ign, reason: document.getElementById("repReason").value, proofImage: modalReportImg, status: "Pending", date: new Date().toLocaleString() }).then(()=>{ closeReportModal(); alert("🚨 रिपोर्ट Sent!"); });
 }
 
 /* LEADERBOARD & CHAT */
@@ -2635,7 +2817,7 @@ function renderLeaderboard(){
     const pInfo = getPresenceDetail(u);
     const isMe = u.uid === currentUid;
     return `<div class="player"><img src="${escapeHTML(u.avatar||'https://cdn-icons-png.flaticon.com/512/149/149071.png')}" style="width:36px;height:36px;border-radius:50%;object-fit:cover"><div class="player-info"><b>${escapeHTML(u.ign||'FF Player')}</b> <span class="${pInfo.online?'status-pill-online':'status-pill-offline'}">${escapeHTML(pInfo.label)}</span><small style="display:block;color:#64748b">UID: ${escapeHTML(u.gameUid||'N/A')}</small></div>${isMe?'<span style="color:#c084fc;font-size:11px;font-weight:bold">(तपाईं)</span>':`<button class="chat-player-btn" onclick="openPlayerChat('${escapeHTML(u.uid)}')">💬 Chat</button>`}</div>`;
-  }).join("") : `<div class="empty">कुनै खेलाडी छैनन्</div>`;
+  }).join("") : `<div class="empty">No players found</div>`;
 }
 
 function logout(){
@@ -2647,8 +2829,8 @@ function showAdminResetModal(e){ e.preventDefault(); document.getElementById("ad
 function hideAdminResetModal(){ document.getElementById("adminResetSection").style.display="none"; document.getElementById("adminLoginSection").style.display="block"; }
 function handleAdminPasswordReset(){
   const email = document.getElementById("adminResetEmailInput").value.trim();
-  if(email === currentAdminEmail) auth.sendPasswordResetEmail(email).then(()=>{ alert("📧 रिसेट लिङ्क पठाइयो!"); hideAdminResetModal(); });
-  else alert("❌ गलत जिमेल!");
+  if(email === currentAdminEmail) auth.sendPasswordResetEmail(email).then(()=>{ alert("📧 रिसेट लिङ्क Sent!"); hideAdminResetModal(); });
+  else alert("❌ Incorrect Gmail!");
 }
 function backToLogin(){ document.getElementById("adminLogin").style.display="none"; document.getElementById("login").style.display="flex"; }
 
@@ -2656,7 +2838,7 @@ function backToLogin(){ document.getElementById("adminLogin").style.display="non
 function adminLogin(){
   const emailInput = document.getElementById("adminEmailInput").value.trim();
   const passwordInput = document.getElementById("adminPassword").value.trim();
-  if(!emailInput || !passwordInput){ alert("❌ जिमेल र पासवर्ड लेख्नुहोस्!"); return; }
+  if(!emailInput || !passwordInput){ alert("❌ जिमेल र पासवर्ड Please enter a value!"); return; }
 
   const enterAdminPanel = () => {
     isAdminSession = true;
@@ -2681,7 +2863,7 @@ function adminLogin(){
       enterAdminPanel();
       setAdminErrorBanner("⚠️ Firebase Auth मा साइन-इन नभएकोले Rules ले रोक्न सक्छ। Admin Gmail/Password Firebase Auth मा पनि राख्नुहोस्।");
     } else {
-      alert("❌ गलत कम्प्युटर जिमेल वा पासवर्ड!");
+      alert("❌ Incorrect admin Gmail or password!");
     }
   });
 }
@@ -2704,8 +2886,8 @@ function initAdminAutoDateTime(){
 }
 function changeAdminPassword(){
   const p = document.getElementById("newAdminPasswordInput").value.trim();
-  if(p.length < 4){ alert("कम्तिमा ४ अक्षर!"); return; }
-  db.ref("adminSettings/password").set(p).then(()=>{ currentAdminPass = p; alert("✅ अपडेट भयो!"); });
+  if(p.length < 4){ alert("At least 4 characters!"); return; }
+  db.ref("adminSettings/password").set(p).then(()=>{ currentAdminPass = p; alert("✅ Updated!"); });
 }
 
 /* ADMIN TOURNAMENT & PANEL */
@@ -2773,19 +2955,19 @@ function displayAdminQrRequests(){
   const list = document.getElementById("adminQrRequestsList"); if(!list) return;
   const pending = onlineQrRequests.filter(r => r.status === "Pending");
   document.getElementById("qrReqBadge").innerText = pending.length;
-  list.innerHTML = pending.length ? pending.map(r => `<div class="admin-player"><h3>🔔 ${escapeHTML(r.userEmail)} — रु ${Number(r.amount)}</h3><input type="file" accept="image/*" id="adminFile_${r.uid}"><button class="add-btn" onclick="sendIndividualQrToUser('${r.uid}',${r.amount})">📤 SEND QR</button><button class="del-btn" onclick="adminDeleteQrRequest('${r.uid}')">🗑️ DELETE</button></div>`).join("") : `<div class="empty">कुनै QR अनुरोध छैन</div>`;
+  list.innerHTML = pending.length ? pending.map(r => `<div class="admin-player"><h3>🔔 ${escapeHTML(r.userEmail)} — Rs. ${Number(r.amount)}</h3><input type="file" accept="image/*" id="adminFile_${r.uid}"><button class="add-btn" onclick="sendIndividualQrToUser('${r.uid}',${r.amount})">📤 SEND QR</button><button class="del-btn" onclick="adminDeleteQrRequest('${r.uid}')">🗑️ DELETE</button></div>`).join("") : `<div class="empty">कुनै QR अनुरोध छैन</div>`;
 }
 function adminDeleteQrRequest(uid){ db.ref("qrRequests/" + uid).remove(); }
 function sendIndividualQrToUser(uid, amount){
   const f = document.getElementById("adminFile_" + uid).files[0]; if(!f){ alert("QR फोटो छान्नुहोस्!"); return; }
-  const r = new FileReader(); r.onload = ev => db.ref("qrRequests/" + uid).update({ status: "Sent", qrImage: ev.target.result, sentAt: new Date().toLocaleString() }).then(()=>alert("✅ QR पठाइयो!")); r.readAsDataURL(f);
+  const r = new FileReader(); r.onload = ev => db.ref("qrRequests/" + uid).update({ status: "Sent", qrImage: ev.target.result, sentAt: new Date().toLocaleString() }).then(()=>alert("✅ QR Sent!")); r.readAsDataURL(f);
 }
 
 function pushGlobalAlert(title, message){ db.ref("globalAlerts").set({ id: Date.now().toString(), title, message, time: new Date().toLocaleString() }); }
-function sendQuickPingAlert(){ pushGlobalAlert("⚡ Admin Live Alert!", "नयाँ अपडेट चेक गर्नुहोस्!"); alert("🔔 पठाइयो!"); }
+function sendQuickPingAlert(){ pushGlobalAlert("⚡ Admin Live Alert!", "नयाँ अपडेट चेक गर्नुहोस्!"); alert("🔔 Sent!"); }
 function sendBroadcastMessage(){
   const txt = document.getElementById("adminBroadcastInput").value.trim(); if(!txt) return;
-  db.ref("broadcastNotice").set({ text: txt, time: new Date().toLocaleString() }).then(()=>{ pushGlobalAlert("📢 Admin Update!", txt); document.getElementById("adminBroadcastInput").value = ""; alert("🔔 पठाइयो!"); });
+  db.ref("broadcastNotice").set({ text: txt, time: new Date().toLocaleString() }).then(()=>{ pushGlobalAlert("📢 Admin Update!", txt); document.getElementById("adminBroadcastInput").value = ""; alert("🔔 Sent!"); });
 }
 function clearBroadcastMessage(){ db.ref("broadcastNotice").remove(); }
 
@@ -2802,10 +2984,10 @@ function displayAdminVictories(){
       ${v.status==="Pending"?`<button class="add-btn" onclick="rewardWinner('${v.id}','${v.uid}')">🎁 APPROVE & +1 BOOYAH</button><button class="deduct-btn" onclick="rejectVictory('${v.id}')">❌ REJECT</button>`:""}
       <button class="del-btn" onclick="deleteVictoryProof('${v.id}')">🗑️ DELETE</button>
     </div>
-  `).join("") : `<div class="empty">कुनै जीत दाबी छैन</div>`;
+  `).join("") : `<div class="empty">No victory claims found</div>`;
 }
 function rewardWinner(id, uid){
-  const prizeAmt = Number(prompt("विजेतालाई कति पुरस्कार (रु) दिने?"));
+  const prizeAmt = Number(prompt("विजेतालाई How much prize money (Rs.) should be awarded?"));
   if(!prizeAmt || prizeAmt <= 0) return;
   const wk = getCurrentWeekKey().key;
   const u = onlineUsers[uid] || {};
@@ -2816,10 +2998,10 @@ function rewardWinner(id, uid){
     prev.lastWinTs = Date.now();
     return prev;
   });
-  db.ref("victories/" + id).update({ status: "Rewarded (रु " + prizeAmt + ")", weekKey: wk, rewardedAt: Date.now() });
+  db.ref("victories/" + id).update({ status: "Rewarded (Rs. " + prizeAmt + ")", weekKey: wk, rewardedAt: Date.now() });
   addHistory(uid, prizeAmt, "Tournament Prize Won 🏆 (+1 Weekly Booyah)");
   setTimeout(() => autoIssueTop3VouchersSilent(), 600);
-  alert(`🎉 रु ${prizeAmt} थपियो, Weekly Booyah +1 भयो र Top 3 Voucher Auto-Update हुँदैछ!`);
+  alert(`🎉 Rs. ${prizeAmt} थपियो, Weekly Booyah +1 भयो र Top 3 Voucher Auto-Update हुँदैछ!`);
 }
 function rejectVictory(id){ db.ref("victories/" + id + "/status").set("Rejected"); }
 function deleteVictoryProof(id){ db.ref("victories/" + id).remove(); }
@@ -2836,19 +3018,19 @@ function displayAdminOnlinePlayers(){
   const active = all.filter(u => u.status !== "banned" && u.status !== "archived" && isPlayerActuallyOnline(u));
   document.getElementById("adminTotalRegisteredPlayers").innerText = all.length;
   document.getElementById("onlinePlayerBadge").innerText = active.length;
-  list.innerHTML = active.length ? active.map((u,i) => `<div class="admin-player"><h3>${i+1}. 🟢 ${escapeHTML(u.email||u.uid)}</h3><div class="info">IGN: <b>${escapeHTML(u.ign||'N/A')}</b> | ब्यालेन्स: रु ${Number(u.points||0)}</div><button class="add-btn" onclick="directBalance('${u.uid}',1)">+रु</button><button class="deduct-btn" onclick="directBalance('${u.uid}',-1)">-रु</button><button class="ban-btn" onclick="banPlayer('${u.uid}')">BAN</button><button class="del-btn" onclick="deletePlayerPermanently('${u.uid}')">DELETE</button></div>`).join("") : `<div class="empty">कुनै अनलाइन खेलाडी छैनन्</div>`;
+  list.innerHTML = active.length ? active.map((u,i) => `<div class="admin-player"><h3>${i+1}. 🟢 ${escapeHTML(u.email||u.uid)}</h3><div class="info">IGN: <b>${escapeHTML(u.ign||'N/A')}</b> | Balance: Rs. ${Number(u.points||0)}</div><button class="add-btn" onclick="directBalance('${u.uid}',1)">+रु</button><button class="deduct-btn" onclick="directBalance('${u.uid}',-1)">-रु</button><button class="ban-btn" onclick="banPlayer('${u.uid}')">BAN</button><button class="del-btn" onclick="deletePlayerPermanently('${u.uid}')">DELETE</button></div>`).join("") : `<div class="empty">कुनै अनलाइन No players found</div>`;
 }
 function displayAdminOfflinePlayers(){
   const list = document.getElementById("adminOfflinePlayerList"); if(!list) return;
   const off = Object.values(onlineUsers).filter(u => u.status !== "banned" && u.status !== "archived" && !isPlayerActuallyOnline(u));
   document.getElementById("offlinePlayerBadge").innerText = off.length;
-  list.innerHTML = off.length ? off.map((u,i) => `<div class="admin-player"><h3>${i+1}. ⚪ ${escapeHTML(u.email||u.uid)}</h3><div class="info">IGN: <b>${escapeHTML(u.ign||'N/A')}</b> | ब्यालेन्स: रु ${Number(u.points||0)}</div><button class="add-btn" onclick="directBalance('${u.uid}',1)">+रु</button><button class="deduct-btn" onclick="directBalance('${u.uid}',-1)">-रु</button><button class="ban-btn" onclick="banPlayer('${u.uid}')">BAN</button><button class="del-btn" onclick="deletePlayerPermanently('${u.uid}')">DELETE</button></div>`).join("") : `<div class="empty">कुनै अफलाइन खेलाडी छैनन्</div>`;
+  list.innerHTML = off.length ? off.map((u,i) => `<div class="admin-player"><h3>${i+1}. ⚪ ${escapeHTML(u.email||u.uid)}</h3><div class="info">IGN: <b>${escapeHTML(u.ign||'N/A')}</b> | Balance: Rs. ${Number(u.points||0)}</div><button class="add-btn" onclick="directBalance('${u.uid}',1)">+रु</button><button class="deduct-btn" onclick="directBalance('${u.uid}',-1)">-रु</button><button class="ban-btn" onclick="banPlayer('${u.uid}')">BAN</button><button class="del-btn" onclick="deletePlayerPermanently('${u.uid}')">DELETE</button></div>`).join("") : `<div class="empty">कुनै अफलाइन No players found</div>`;
 }
 function displayAdminArchivedPlayers(){
   const list = document.getElementById("adminArchivedPlayerList"); if(!list) return;
   const arch = Object.values(onlineUsers).filter(u => u.status === "archived");
   document.getElementById("archivedPlayerBadge").innerText = arch.length;
-  list.innerHTML = arch.length ? arch.map(u => `<div class="admin-player"><b>${escapeHTML(u.email||u.uid)}</b> <button class="add-btn" onclick="recoverPlayer('${u.uid}')">RECOVER</button></div>`).join("") : `<div class="empty">खाली</div>`;
+  list.innerHTML = arch.length ? arch.map(u => `<div class="admin-player"><b>${escapeHTML(u.email||u.uid)}</b> <button class="add-btn" onclick="recoverPlayer('${u.uid}')">RECOVER</button></div>`).join("") : `<div class="empty">Empty</div>`;
 }
 function recoverPlayer(uid){ db.ref("users/" + uid + "/status").set("active"); }
 function recoverAllPlayers(){ const up = {}; Object.values(onlineUsers).forEach(u=>{ if(u.status==="archived") up[`users/${u.uid}/status`]="active"; }); db.ref().update(up); }
@@ -2857,24 +3039,24 @@ function unbanPlayer(uid){ db.ref("users/" + uid + "/status").set("active"); }
 function displayAdminBannedPlayers(){
   const list = document.getElementById("adminBannedList"); if(!list) return;
   const ban = Object.values(onlineUsers).filter(u => u.status === "banned");
-  list.innerHTML = ban.length ? ban.map(u => `<div class="admin-player"><b>${escapeHTML(u.email||u.uid)}</b> <button class="add-btn" onclick="unbanPlayer('${u.uid}')">UNBAN</button></div>`).join("") : `<div class="empty">खाली</div>`;
+  list.innerHTML = ban.length ? ban.map(u => `<div class="admin-player"><b>${escapeHTML(u.email||u.uid)}</b> <button class="add-btn" onclick="unbanPlayer('${u.uid}')">UNBAN</button></div>`).join("") : `<div class="empty">Empty</div>`;
 }
 function displayAdminWithdrawals(){
   const list = document.getElementById("adminWithdrawList"); if(!list) return;
-  list.innerHTML = onlineWithdrawals.length ? onlineWithdrawals.slice().reverse().map(w => `<div class="admin-player"><b>${escapeHTML(w.userEmail)}</b> — रु ${Number(w.amount)} (${escapeHTML(w.status)})<div class="info">माध्यम: <b>${escapeHTML(w.method||'N/A')}</b>${w.operator ? ` | अपरेटर: <b style="color:#38bdf8">${escapeHTML(w.operator)}</b>` : ''} | नम्बर/आईडी: <b>${escapeHTML(w.account||'N/A')}</b></div>${w.status==="Pending"?`<button class="add-btn" onclick="approveWithdraw('${w.id}')">PAID</button><button class="deduct-btn" onclick="rejectWithdraw('${w.id}')">REJECT</button>`:""}</div>`).join("") : `<div class="empty">खाली</div>`;
+  list.innerHTML = onlineWithdrawals.length ? onlineWithdrawals.slice().reverse().map(w => `<div class="admin-player"><b>${escapeHTML(w.userEmail)}</b> — Rs. ${Number(w.amount)} (${escapeHTML(w.status)})<div class="info">Method: <b>${escapeHTML(w.method||'N/A')}</b>${w.operator ? ` | Operator: <b style="color:#38bdf8">${escapeHTML(w.operator)}</b>` : ''} | No messages्बर/आईडी: <b>${escapeHTML(w.account||'N/A')}</b></div>${w.status==="Pending"?`<button class="add-btn" onclick="approveWithdraw('${w.id}')">PAID</button><button class="deduct-btn" onclick="rejectWithdraw('${w.id}')">REJECT</button>`:""}</div>`).join("") : `<div class="empty">Empty</div>`;
 }
 function approveWithdraw(id){ db.ref("withdrawals/" + id + "/status").set("Approved"); }
 function rejectWithdraw(id){ const w = onlineWithdrawals.find(x=>String(x.id)===String(id)); if(!w) return; db.ref("withdrawals/" + id + "/status").set("Rejected"); db.ref("users/" + w.uid + "/points").transaction(c=>Number(c||0)+Number(w.amount)); }
 function displayAdminDeposits(){
   const list = document.getElementById("adminDepositList"); if(!list) return;
-  list.innerHTML = onlineDeposits.length ? onlineDeposits.slice().reverse().map(d => `<div class="admin-player"><b>${escapeHTML(d.userEmail)}</b> — रु ${Number(d.amount)} (${escapeHTML(d.status)})${d.image?`<br><img src="${d.image}" class="payment-preview">`:""}${d.status==="Pending"?`<br><button class="add-btn" onclick="approveDepositManually('${d.id}','${d.uid}',${d.amount})">APPROVE</button><button class="deduct-btn" onclick="rejectDeposit('${d.id}')">REJECT</button>`:""}</div>`).join("") : `<div class="empty">खाली</div>`;
+  list.innerHTML = onlineDeposits.length ? onlineDeposits.slice().reverse().map(d => `<div class="admin-player"><b>${escapeHTML(d.userEmail)}</b> — Rs. ${Number(d.amount)} (${escapeHTML(d.status)})${d.image?`<br><img src="${d.image}" class="payment-preview">`:""}${d.status==="Pending"?`<br><button class="add-btn" onclick="approveDepositManually('${d.id}','${d.uid}',${d.amount})">APPROVE</button><button class="deduct-btn" onclick="rejectDeposit('${d.id}')">REJECT</button>`:""}</div>`).join("") : `<div class="empty">Empty</div>`;
 }
 function approveDepositManually(id, uid, defAmt){
-  const addAmt = Number(prompt("कति रुपैयाँ थप्ने?", defAmt)); if(!addAmt) return;
+  const addAmt = Number(prompt("कति rupees Add?", defAmt)); if(!addAmt) return;
   db.ref("users/" + uid + "/points").transaction(c=>Number(c||0)+addAmt);
   db.ref("users/" + uid).update({ hasDeposited: true });
   db.ref("users/" + uid + "/totalApprovedDeposits").transaction(c=>Number(c||0)+1);
-  db.ref("deposits/" + id + "/status").set("Approved (रु " + addAmt + ")");
+  db.ref("deposits/" + id + "/status").set("Approved (Rs. " + addAmt + ")");
   db.ref("qrRequests/" + uid).remove();
   addHistory(uid, addAmt, "Deposit Approved");
 }
@@ -2884,11 +3066,11 @@ function displayAdminTournaments(){
   const cs = document.getElementById("adminCsTournamentList"), br = document.getElementById("adminBrTournamentList");
   if(!cs || !br) return;
   const renderCard = t => `<div class="admin-player"><b>${escapeHTML(t.game)}</b> (${escapeHTML(t.status)})<input id="adminRoomId_${t.id}" value="${escapeHTML(t.roomId||'')}" placeholder="Room ID"><input id="adminRoomPass_${t.id}" value="${escapeHTML(t.roomPass||'')}" placeholder="Password"><button class="add-btn" onclick="saveRoomDetails('${t.id}')">SAVE</button><button class="del-btn" onclick="deleteTournament('${t.id}')">DELETE</button></div>`;
-  cs.innerHTML = onlineTournaments.filter(t=>t.gameMode==="CS").map(renderCard).join("") || `<div class="empty">खाली</div>`;
-  br.innerHTML = onlineTournaments.filter(t=>t.gameMode==="BR").map(renderCard).join("") || `<div class="empty">खाली</div>`;
+  cs.innerHTML = onlineTournaments.filter(t=>t.gameMode==="CS").map(renderCard).join("") || `<div class="empty">Empty</div>`;
+  br.innerHTML = onlineTournaments.filter(t=>t.gameMode==="BR").map(renderCard).join("") || `<div class="empty">Empty</div>`;
 }
-function saveRoomDetails(id){ db.ref("tournaments/" + id).update({ roomId: document.getElementById("adminRoomId_"+id).value.trim(), roomPass: document.getElementById("adminRoomPass_"+id).value.trim() }).then(()=>alert("✅ सेभ भयो!")); }
-function deleteTournament(id){ if(confirm("डिलिट गर्ने?")) db.ref("tournaments/" + id).remove(); }
+function saveRoomDetails(id){ db.ref("tournaments/" + id).update({ roomId: document.getElementById("adminRoomId_"+id).value.trim(), roomPass: document.getElementById("adminRoomPass_"+id).value.trim() }).then(()=>alert("✅ Saved!")); }
+function deleteTournament(id){ if(confirm("Delete this?")) db.ref("tournaments/" + id).remove(); }
 function addTournament(){
   if(officialTournamentSubmitting) return;
   officialTournamentSubmitting = true;
@@ -2901,7 +3083,7 @@ function addTournament(){
   const fee = Number(document.getElementById("newFee").value || 0), slots = gameMode === "CS" ? getFixedSlotsForFormat(vsFormat, gameMode) : enforceSlotLimit(gameMode, document.getElementById("newSlots").value);
   let prize = Number(document.getElementById("newPrize").value || 0);
   if(gameMode==="CS" && fee>0) prize = fee*2;
-  if(!slots || slots < 2){ alert("कम्तीमा २ वटा स्लट भर्नुहोस्!"); officialTournamentSubmitting = false; if(publishBtn) publishBtn.disabled = false; return; }
+  if(!slots || slots < 2){ alert("Fill at least 2 slots!"); officialTournamentSubmitting = false; if(publishBtn) publishBtn.disabled = false; return; }
   const id = String(now);
   db.ref("tournaments/" + id).set({
     id, createdAt: now, validUntilTs, game: document.getElementById("newGameTitle").value.trim() || `${gameCat} ${vsFormat} (${gameMode})`,
@@ -2910,13 +3092,13 @@ function addTournament(){
     ruleHeadshot: document.getElementById("newRuleHeadshot").value, ruleSkill: document.getElementById("newRuleSkill").value,
     allowedGuns: currentlySelectedGuns.join(", "), date, time, fee, prize, slots, joinedCount: 0, status: "Open", roomId: "", roomPass: "", hostedByPlayer: false
   }).then(()=>{
-    pushGlobalAlert("🏆 New Tournament!", `${gameCat} ${vsFormat} सुरु भयो!`);
-    alert("🎉 टुर्नामेन्ट प्रकाशित भयो! अहिलेबाट २४ घण्टापछि स्वतः हट्नेछ।");
-  }).catch(err=>{ console.error(err); alert("❌ टुर्नामेन्ट प्रकाशित भएन। फेरि प्रयास गर्नुहोस्।"); })
+    pushGlobalAlert("🏆 New Tournament!", `${gameCat} ${vsFormat} सुRs. Done!`);
+    alert("🎉 Tournament published! It will automatically expire after 24 hours.");
+  }).catch(err=>{ console.error(err); alert("❌ Tournament could not be published. Please try again."); })
     .finally(()=>{ officialTournamentSubmitting = false; if(publishBtn) publishBtn.disabled = false; });
 }
-function deletePlayerPermanently(uid){ if(confirm("सधैंको लागि DELETE गर्ने?")) db.ref().update({ [`users/${uid}`]:null, [`registrations/${uid}`]:null, [`history/${uid}`]:null, [`vouchers/${uid}`]:null, [`qrRequests/${uid}`]:null }); }
-function directBalance(uid, mode){ const amt = Number(prompt(mode===1?"कति थप्ने?":"कति घटाउने?")); if(!amt) return; db.ref("users/" + uid + "/points").transaction(c=>Number(c||0)+amt*mode); }
+function deletePlayerPermanently(uid){ if(confirm("Permanently DELETE?")) db.ref().update({ [`users/${uid}`]:null, [`registrations/${uid}`]:null, [`history/${uid}`]:null, [`vouchers/${uid}`]:null, [`qrRequests/${uid}`]:null }); }
+function directBalance(uid, mode){ const amt = Number(prompt(mode===1?"कति Add?":"कति Subtract?")); if(!amt) return; db.ref("users/" + uid + "/points").transaction(c=>Number(c||0)+amt*mode); }
 
 /* PLAYER CHAT */
 let activeChatTargetUid = "", activeChatRoomRef = null, lastNotifiedChatId = "";
@@ -2935,7 +3117,7 @@ function openPlayerChat(targetUid){
   activeChatRoomRef = db.ref("playerChats/" + getChatRoomId(currentUid, targetUid)).limitToLast(50);
   activeChatRoomRef.on("value", snap => {
     const box = document.getElementById("playerChatMessages"), data = snap.val();
-    box.innerHTML = data ? Object.values(data).map(m => `<div class="chat-bubble ${m.senderUid===currentUid?'chat-mine':'chat-theirs'}"><div>${escapeHTML(m.text)}</div><span class="chat-meta">${escapeHTML(m.senderName||'')} • ${escapeHTML(m.time||'')}</span></div>`).join("") : `<div class="empty">नमस्ते भन्नुहोस्!</div>`;
+    box.innerHTML = data ? Object.values(data).map(m => `<div class="chat-bubble ${m.senderUid===currentUid?'chat-mine':'chat-theirs'}"><div>${escapeHTML(m.text)}</div><span class="chat-meta">${escapeHTML(m.senderName||'')} • ${escapeHTML(m.time||'')}</span></div>`).join("") : `<div class="empty">No messagesस्ते भन्नुहोस्!</div>`;
     box.scrollTop = box.scrollHeight;
   });
 }
@@ -2949,5 +3131,50 @@ function sendPlayerChatMessage(){
   inp.value = "";
 }
 </script>
+
+<script>
+// Touch/click ripple feedback for the entire app (no changes to existing actions).
+document.addEventListener('pointerdown', function(event) {
+  const target = event.target.closest('button, .btn, .mode-btn, .vs-btn, .cs-br-tab-btn, .nav-btn, [role="button"]');
+  if (!target || target.disabled) return;
+  const rect = target.getBoundingClientRect();
+  const ripple = document.createElement('span');
+  ripple.className = 'tap-ripple';
+  ripple.style.left = (event.clientX - rect.left) + 'px';
+  ripple.style.top = (event.clientY - rect.top) + 'px';
+  target.appendChild(ripple);
+  ripple.addEventListener('animationend', () => ripple.remove(), {once:true});
+});
+</script>
+
+<script>
+// GameZone notification center: show the latest admin-published announcement when opened.
+function openNotificationCenter(){
+  const list=document.getElementById('gzNoticeList');
+  const dot=document.getElementById('notificationDot');
+  if(list){list.innerHTML='<div class="gz-notice"><b>📢 Admin News</b><p>Loading latest announcements…</p></div>';}
+  document.getElementById('gameZoneNotifications').style.display='flex';
+  if(dot)dot.style.display='none';
+  closeMenu();
+  if(typeof db!=='undefined'){
+    Promise.all([db.ref('broadcastNotice').once('value'),db.ref('globalAlerts').once('value')]).then(([bs,gs])=>{
+      const b=bs.val(),g=gs.val(); const items=[];
+      if(b&&b.text)items.push({title:'📢 Admin Announcement',message:b.text,time:b.time||''});
+      if(g&&g.message&&(!b||g.message!==b.text))items.push({title:g.title||'📣 Admin Update',message:g.message,time:g.time||''});
+      if(list)list.innerHTML=items.length?items.map(x=>'<div class="gz-notice"><b>'+escapeGZText(x.title)+'</b><p>'+escapeGZText(x.message)+'</p>'+(x.time?'<small>'+escapeGZText(x.time)+'</small>':'')+'</div>').join(''):'<div class="gz-notice"><b>🔔 No new announcements</b><p>Admin ले समाचार public गरेपछि यहाँ देखिनेछ।</p></div>';
+    }).catch(()=>{if(list)list.innerHTML='<div class="gz-notice"><b>Could not load updates</b><p>Please check your internet connection and try again.</p></div>';});
+  }
+}
+function escapeGZText(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function createGZNewAccount(){
+  closeGZOverlay('gameZoneSettings');
+  if(!confirm('Create a new account? You will be signed out and taken to registration.'))return;
+  logout();
+  setTimeout(()=>{try{toggleAuthMode('register');}catch(e){}},500);
+}
+</script>
+<style>
+.gz-notice-list{display:grid;gap:10px;max-height:48vh;overflow:auto;padding-right:2px}.gz-notice small{display:block;color:#a5b4fc;font-size:10px;margin-top:8px}
+</style>
 </body>
 </html>
