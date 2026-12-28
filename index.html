@@ -1299,9 +1299,13 @@ button:focus-visible, .btn:focus-visible, .mode-btn:focus-visible, .vs-btn:focus
       <div style="background:#080b16;padding:10px;border-radius:10px;border:1px solid #334155;margin:8px 0">
         <label style="font-size:12px;color:#38bdf8;font-weight:bold;display:block">📅 मिति र समय (Auto-selected Today):</label>
         <input id="newDate" type="date" style="margin-top:4px">
-        <label style="font-size:12px;color:#facc15;font-weight:bold;display:block;margin-top:6px">⏰ कति बजेसम्म चल्ने / उपलब्ध हुने (Valid Until):</label>
-        <input id="newValidUntil" type="datetime-local" style="margin-top:4px">
-        <small style="color:#94a3b8">पब्लिस गरेपछि यो समय सकिएसँगै म्याच स्वतः बन्द/हट्नेछ।</small>
+        <label style="font-size:12px;color:#facc15;font-weight:bold;display:block;margin-top:6px">⏳ Tournament Expiry अवधि (१ देखि १० दिन):</label>
+        <select id="newExpiryDays" style="margin-top:4px">
+          <option value="1">१ दिन</option><option value="2">२ दिन</option><option value="3">३ दिन</option>
+          <option value="4">४ दिन</option><option value="5">५ दिन</option><option value="6">६ दिन</option>
+          <option value="7">७ दिन</option><option value="8">८ दिन</option><option value="9">९ दिन</option><option value="10">१० दिन</option>
+        </select>
+        <small style="color:#94a3b8">पब्लिस गरेको समयदेखि तपाईंले छानेको दिन पूरा भएपछि मात्र म्याच स्वतः बन्द/हट्नेछ।</small>
       </div>
       <label style="font-size:12px;color:#cbd5e1;display:block">इन्ट्री शुल्क [Free को लागि 0 लेख्नुहोस्]:</label>
       <input id="newFee" type="number" min="0" placeholder="Entry Fee (रु) [0 भए Free Entry]" oninput="handleAdminFeeInput()">
@@ -2366,20 +2370,27 @@ function cleanupExpiredTournaments(items){
     db.ref("tournaments/" + key).remove().catch(err => console.warn("Expired tournament cleanup failed", err)).finally(() => expiryRemovalInProgress.delete(key));
   });
 }
+function getTournamentExpiryTimestamp(t){
+  const explicitEnd = Number(t && t.validUntilTs || 0);
+  if(explicitEnd > 0) return explicitEnd;
+  const created = Number(t && (t.createdAt || t.id) || 0);
+  if(!created) return 0;
+  const days = Math.min(10, Math.max(1, Number(t && t.expiryDays || 1)));
+  return created + days * 24 * 60 * 60 * 1000;
+}
 function isTournamentExpired(t){
-  const v = Number(t.validUntilTs || 0);
-  if(v > 0) return Date.now() >= v;
-  const c = Number(t.createdAt || t.id || 0);
-  return c > 0 && (Date.now() - c) >= MATCH_EXPIRY_MS;
+  const end = getTournamentExpiryTimestamp(t);
+  return end > 0 && Date.now() >= end;
 }
 function getRemainingHoursLabel(t){
-  const v = Number(t.validUntilTs || 0);
-  const end = v > 0 ? v : (Number(t.createdAt || t.id || 0) + MATCH_EXPIRY_MS);
-  if(!end) return "24h भित्र";
+  const end = getTournamentExpiryTimestamp(t);
+  if(!end) return "समय उपलब्ध छैन";
   const diff = Math.max(0, end - Date.now());
-  const hrs = Math.floor(diff / 3600000);
-  const mins = Math.floor((diff % 3600000) / 60000);
   if(diff <= 0) return "समाप्त";
+  const days = Math.floor(diff / 86400000);
+  const hrs = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  if(days > 0) return `${days}d ${hrs}h बाँकी`;
   return hrs > 0 ? `${hrs}h ${mins}m बाँकी` : `${mins}m बाँकी`;
 }
 function getFixedSlotsForFormat(vs, mode){
@@ -3078,7 +3089,8 @@ function addTournament(){
   if(publishBtn) publishBtn.disabled = true;
   const gameCat = document.getElementById("newGameSelect").value, gameMode = document.getElementById("newModeSelect").value, vsFormat = adminSelectedVsFormat || "4v4";
   const now = Date.now(), date = getLocalDateKey(0);
-  const validUntilTs = now + MATCH_EXPIRY_MS;
+  const expiryDays = Math.min(10, Math.max(1, Number(document.getElementById("newExpiryDays").value || 1)));
+  const validUntilTs = now + expiryDays * 24 * 60 * 60 * 1000;
   const time = new Date(now).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
   const fee = Number(document.getElementById("newFee").value || 0), slots = gameMode === "CS" ? getFixedSlotsForFormat(vsFormat, gameMode) : enforceSlotLimit(gameMode, document.getElementById("newSlots").value);
   let prize = Number(document.getElementById("newPrize").value || 0);
@@ -3086,14 +3098,14 @@ function addTournament(){
   if(!slots || slots < 2){ alert("Fill at least 2 slots!"); officialTournamentSubmitting = false; if(publishBtn) publishBtn.disabled = false; return; }
   const id = String(now);
   db.ref("tournaments/" + id).set({
-    id, createdAt: now, validUntilTs, game: document.getElementById("newGameTitle").value.trim() || `${gameCat} ${vsFormat} (${gameMode})`,
+    id, createdAt: now, expiryDays, validUntilTs, game: document.getElementById("newGameTitle").value.trim() || `${gameCat} ${vsFormat} (${gameMode})`,
     gameCategory: gameCat, gameMode, vsFormat, ruleWall: "Unlimited Wall",
     ruleGunLimit: "Unlimited Guns", ruleAmmo: document.getElementById("newCsEconomyRule")?.value || "Unlimited Ammo / Full Loadout",
     ruleHeadshot: document.getElementById("newRuleHeadshot").value, ruleSkill: document.getElementById("newRuleSkill").value,
     allowedGuns: currentlySelectedGuns.join(", "), date, time, fee, prize, slots, joinedCount: 0, status: "Open", roomId: "", roomPass: "", hostedByPlayer: false
   }).then(()=>{
     pushGlobalAlert("🏆 New Tournament!", `${gameCat} ${vsFormat} सुRs. Done!`);
-    alert("🎉 Tournament published! It will automatically expire after 24 hours.");
+    alert(`🎉 Tournament published! यो ${expiryDays} दिनपछि स्वतः Expire हुनेछ।`);
   }).catch(err=>{ console.error(err); alert("❌ Tournament could not be published. Please try again."); })
     .finally(()=>{ officialTournamentSubmitting = false; if(publishBtn) publishBtn.disabled = false; });
 }
