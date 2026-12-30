@@ -676,13 +676,12 @@ button:focus-visible, .btn:focus-visible, .mode-btn:focus-visible, .vs-btn:focus
             <div class="wheel-inner-hub">SPIN<br>GIFTS</div>
           </div>
           <div class="wheel-labels-row">
-            <span class="wheel-chip">💵 Rs. ५</span>
-            <span class="wheel-chip">💵 Rs. १०</span>
-            <span class="wheel-chip">🪙 5 Coins</span>
+            <span class="wheel-chip">💵 Rs. 1</span>
+            <span class="wheel-chip">💵 Rs. 2</span>
+            <span class="wheel-chip">💵 Rs. 3</span>
             <span class="wheel-chip">🪙 10 Coins</span>
+            <span class="wheel-chip">🪙 15 Coins</span>
             <span class="wheel-chip">🪙 20 Coins</span>
-            <span class="wheel-chip">🪙 30 Coins</span>
-            <span class="wheel-chip">🪙 50 Coins</span>
           </div>
           <button id="dailySpinBtn" class="btn" style="max-width:260px;background:#0284c7" onclick="spinDailyCoinWheel()">🎡 SPIN NOW (1 Free / Day)</button>
           <small id="spinResultText" style="color:#4ade80;font-weight:bold;min-height:16px"></small>
@@ -793,7 +792,7 @@ button:focus-visible, .btn:focus-visible, .mode-btn:focus-visible, .vs-btn:focus
       <div class="points-wallet">
         <p>Current Balance</p>
         <h1>Rs. <span id="walletPageBalance">0</span></h1>
-        <small style="color:#facc15;font-weight:bold;display:block;margin-top:4px">🪙 Reward Coins: <span id="walletPageCoins">0</span> Coins (10 Coins = Rs. 1)</small>
+        <small style="color:#facc15;font-weight:bold;display:block;margin-top:4px">🪙 Reward Coins: <span id="walletPageCoins">0</span> Coins (20 Coins = Rs. 1)</small>
         <button onclick="convertCoinsToRupees()" style="margin-top:8px;background:#eab308;color:#111;border:none;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:bold">💱 Coins लाई Convert to Rupees</button>
       </div>
 
@@ -1356,20 +1355,19 @@ const GAME_GUN_COLLECTION = {
 
 const DAILY_STREAK_REWARDS = [20, 40, 60, 80, 100, 120, 140];
 const SPIN_PRIZE_POOL = [
-  { kind: "rupees", amount: 5, label: "💵 +Rs. ५ ब्यालेन्स" },
-  { kind: "rupees", amount: 10, label: "💵 +Rs. १० ब्यालेन्स" },
-  { kind: "coins", amount: 5, label: "🪙 +5 Coins" },
+  { kind: "rupees", amount: 1, label: "💵 +Rs. 1 ब्यालेन्स" },
+  { kind: "rupees", amount: 2, label: "💵 +Rs. 2 ब्यालेन्स" },
+  { kind: "rupees", amount: 3, label: "💵 +Rs. 3 ब्यालेन्स" },
   { kind: "coins", amount: 10, label: "🪙 +10 Coins" },
-  { kind: "coins", amount: 20, label: "🪙 +20 Coins" },
-  { kind: "coins", amount: 30, label: "🪙 +30 Coins" },
-  { kind: "coins", amount: 50, label: "🪙 +50 Coins" }
+  { kind: "coins", amount: 15, label: "🪙 +15 Coins" },
+  { kind: "coins", amount: 20, label: "🪙 +20 Coins" }
 ];
 const WEEKLY_BOOYAH_REWARDS = {
   1: { coins: 500, label: "🥇 Top 1 (500 Coins Voucher)", prefix: "WK-TOP1-500" },
   2: { coins: 300, label: "🥈 Top 2 (300 Coins Voucher)", prefix: "WK-TOP2-300" },
   3: { coins: 200, label: "🥉 Top 3 (200 Coins Voucher)", prefix: "WK-TOP3-200" }
 };
-const COIN_TO_RUPEE_RATE = 10;
+const COIN_TO_RUPEE_RATE = 20;
 
 let currentUid = "";
 let currentEmail = "";
