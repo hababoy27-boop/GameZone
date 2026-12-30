@@ -672,28 +672,18 @@ button:focus-visible, .btn:focus-visible, .mode-btn:focus-visible, .vs-btn:focus
           <h3 style="font-size:15px;color:#facc15">🎁 Daily Coins Streak (Day 1: 10 → Day 9: 50 Coins)</h3>
           <span id="streakStatusLabel" style="font-size:11px;color:#c084fc;font-weight:bold">Day 0/9</span>
         </div>
-        <div id="streakDaysGrid" class="streak-grid"></div>
+        
         <button id="claimDailyBonusBtn" class="btn" style="background:linear-gradient(135deg,#9333ea,#7e22ce)" onclick="claimDailyStreakCoin()">🪙 CLAIM TODAY'S COINS</button>
 
         <hr style="border:none;border-top:1px solid #252b45;margin:16px 0">
 
-        <h3 style="font-size:15px;color:#38bdf8">🎡 Daily Free Spin</h3>
-        <div class="spin-wheel-wrap">
-          <div class="wheel-pointer">▼</div>
-          <div id="spinWheelDisc" class="wheel-disc">
-            <div id="wheelSliceLabelsContainer"></div>
-            <div class="wheel-inner-hub">SPIN<br>GIFTS</div>
+        <h3 style="font-size:15px;color:#38bdf8"></h3>
+        
+          
+            
           </div>
-          <div class="wheel-labels-row">
-            <span class="wheel-chip">💵 Rs. 1</span>
-            <span class="wheel-chip">💵 Rs. 2</span>
-            <span class="wheel-chip">💵 Rs. 3</span>
-            <span class="wheel-chip">🪙 10 Coins</span>
-            <span class="wheel-chip">🪙 15 Coins</span>
-            <span class="wheel-chip">🪙 20 Coins</span>
-            <span class="wheel-chip">🪙 30 Coins</span>
-          </div>
-          <button id="dailySpinBtn" class="btn" style="max-width:260px;background:#0284c7" onclick="spinDailyCoinWheel()">🎡 SPIN NOW (1 Free / Day)</button>
+          
+          
           <small id="spinResultText" style="color:#4ade80;font-weight:bold;min-height:16px"></small>
         </div>
 
@@ -2234,7 +2224,7 @@ function renderRewardsUI(){
   const canSpin = lastSpinDate !== todayKey;
   if(spinBtn){
     spinBtn.disabled = !canSpin || isSpinningWheel;
-    spinBtn.innerText = canSpin ? "🎡 SPIN NOW (1 Free / Day)" : "✅ आजको Spin सकियो";
+    spinBtn.innerText = canSpin ? "" : "✅ आजको Spin सकियो";
   }
 
   const v20 = userVouchers.filter(v => Number(v.matchFee) === 20 && !v.used);
