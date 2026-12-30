@@ -646,11 +646,20 @@ button:focus-visible, .btn:focus-visible, .mode-btn:focus-visible, .vs-btn:focus
         <div id="homeCreatedMatchesList"></div>
       </div>
 
-      <div style="display:flex;justify-content:space-between;align-items:center;margin:25px 0 10px;">
-        <h3>👥 Players (Online / Offline & Chat)</h3>
-        <span id="homeOnlineCountBadge" style="font-size:11px;color:#4ade80;font-weight:bold">🟢 0 Online</span>
+    </div>
+  </div>
+
+  <!-- PLAYER DIRECTORY & FULL LEADERBOARD PAGE -->
+  <div id="playersPage" class="page">
+    <div class="container">
+      <h2 style="margin-bottom:14px">🏆 Full Player Leaderboard</h2>
+      <div class="players-tabs" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px">
+        <button class="btn" id="playersTabAll" onclick="setPlayersView('all')" style="background:#7e22ce">🏆 All Players</button>
+        <button class="btn" id="playersTabOnline" onclick="setPlayersView('online')" style="background:#166534">🟢 Online</button>
+        <button class="btn" id="playersTabOffline" onclick="setPlayersView('offline')" style="background:#334155">⚪ Offline</button>
       </div>
-      <div id="leaderboard" class="leaderboard"></div>
+      <div id="playersPageCount" style="color:#94a3b8;font-size:12px;margin:0 2px 10px">All players: 0</div>
+      <div id="playersPageList" class="leaderboard"></div>
     </div>
   </div>
 
@@ -873,6 +882,7 @@ button:focus-visible, .btn:focus-visible, .mode-btn:focus-visible, .vs-btn:focus
     <button id="nav-home" class="active-nav" onclick="showPage('home')"><span>🏠</span>Home</button>
     <button id="nav-tournaments" onclick="showPage('tournaments')"><span>🏆</span>Tournament</button>
     <button id="nav-dailyTasksPage" onclick="showPage('dailyTasksPage')"><span>🎁</span>Daily Task</button>
+    <button id="nav-playersPage" onclick="showPage('playersPage')"><span>🏆</span>Players</button>
     <button id="nav-walletPage" onclick="showPage('walletPage')"><span>💰</span>Wallet</button>
   </div>
 </div>
@@ -1825,6 +1835,7 @@ function initGlobalListeners(){
     const data = snap.val();
     onlineVictories = data ? Object.values(data) : [];
     syncAutoWeeklyBooyahFromVictories();
+    renderPlayersPage();
     if(isAdminSession) displayAdminVictories();
   }, "victories");
 
@@ -2328,6 +2339,7 @@ function showPage(page){
   document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.remove("active-nav"));
   const n = document.getElementById("nav-" + page); if(n) n.classList.add("active-nav");
   if(page==="home"){renderTournaments();renderLeaderboard();renderHomeActivityLists()}
+  if(page==="playersPage"){renderLeaderboard();renderPlayersPage()}
   if(page==="tournaments")renderTournaments();
   if(page==="dailyTasksPage")renderRewardsUI();
   if(page==="weeklyTasksPage")renderWeeklyBooyahLeaderboard();
@@ -2804,8 +2816,77 @@ function submitReportModal(){
   db.ref("reports/" + id).set({ id, reporterUid: currentUid, reporterEmail: currentEmail, tournamentId: activeModalTournamentId, tournamentName: activeModalTournamentName, cheaterIGN: ign, reason: document.getElementById("repReason").value, proofImage: modalReportImg, status: "Pending", date: new Date().toLocaleString() }).then(()=>{ closeReportModal(); alert("🚨 रिपोर्ट Sent!"); });
 }
 
+let playersPageView = "all";
+function setPlayersView(view){
+  playersPageView = view;
+  renderPlayersPage();
+}
+function renderPlayersPage(){
+  const list = document.getElementById("playersPageList");
+  const count = document.getElementById("playersPageCount");
+  if(!list) return;
+
+  const all = Object.values(onlineUsers || {}).filter(u => u.status !== "banned" && u.status !== "archived");
+
+  // Only admin-approved/rewarded Booyah victory claims count toward the leaderboard.
+  const playerStats = uid => {
+    const approvedClaims = (onlineVictories || []).filter(v =>
+      v && v.uid === uid &&
+      (String(v.status || "").toLowerCase().includes("rewarded") ||
+       String(v.status || "").toLowerCase().includes("approved"))
+    );
+    const approvedBooyahs = approvedClaims.filter(v => {
+      const rank = String(v.rank || "").toLowerCase();
+      return rank.includes("booyah") || rank.includes("#1") ||
+        rank.includes("1st") || rank.includes("1st place");
+    });
+    return {
+      booyahWins: approvedBooyahs.length
+    };
+  };
+
+  const sorted = [...all].sort((a,b) => {
+    const A = playerStats(a.uid), B = playerStats(b.uid);
+    return B.booyahWins - A.booyahWins ||
+      String(a.ign || "").localeCompare(String(b.ign || ""));
+  });
+
+  const visible = playersPageView === "online" ? sorted.filter(isPlayerActuallyOnline)
+    : playersPageView === "offline" ? sorted.filter(u => !isPlayerActuallyOnline(u)) : sorted;
+
+  if(count) count.textContent = `${playersPageView === "all" ? "All players" : playersPageView === "online" ? "Online players" : "Offline players"}: ${visible.length}`;
+
+  const tabStyles = {
+    all: ["playersTabAll","playersTabOnline","playersTabOffline"],
+    online: ["playersTabOnline","playersTabAll","playersTabOffline"],
+    offline: ["playersTabOffline","playersTabAll","playersTabOnline"]
+  };
+  const ids = tabStyles[playersPageView] || tabStyles.all;
+  ids.forEach((id,i) => {
+    const el = document.getElementById(id);
+    if(el) el.style.opacity = i === 0 ? "1" : ".68";
+  });
+
+  list.innerHTML = visible.length ? visible.map((u,index) => {
+    const pInfo = getPresenceDetail(u), isMe = u.uid === currentUid;
+    const stats = playerStats(u.uid);
+    const rankColor = index === 0 ? "#facc15" : index === 1 ? "#e2e8f0" : index === 2 ? "#d97706" : "#94a3b8";
+    return `<div class="player">
+      <span style="width:26px;color:${rankColor};font-weight:bold">#${index+1}</span>
+      <img src="${escapeHTML(u.avatar||'https://cdn-icons-png.flaticon.com/512/149/149071.png')}" style="width:40px;height:40px;border-radius:50%;object-fit:cover">
+      <div class="player-info"><b>${escapeHTML(u.ign||'FF Player')}</b>
+        <span class="${pInfo.online?'status-pill-online':'status-pill-offline'}">${escapeHTML(pInfo.label)}</span>
+        <small style="display:block;color:#94a3b8">UID: ${escapeHTML(u.gameUid||'N/A')}</small>
+        <small style="display:block;color:#4ade80;font-weight:bold">🔥 Booyah Wins: ${stats.booyahWins}</small>
+      </div>
+      ${isMe?'<span style="color:#c084fc;font-size:11px;font-weight:bold">(तपाईं)</span>':`<button class="chat-player-btn" onclick="openPlayerChat('${escapeHTML(u.uid)}')">💬 Chat</button>`}
+    </div>`;
+  }).join("") : `<div class="empty">No players found</div>`;
+}
+
 /* LEADERBOARD & CHAT */
 function renderLeaderboard(){
+  renderPlayersPage();
   const list = document.getElementById("leaderboard"); if(!list) return;
   const arr = Object.values(onlineUsers || {}).filter(u => u.status !== "banned" && u.status !== "archived")
     .sort((a,b) => (isPlayerActuallyOnline(b)?1:0) - (isPlayerActuallyOnline(a)?1:0) || Number(b.points||0) - Number(a.points||0));
@@ -3053,7 +3134,39 @@ function approveWithdraw(id){ db.ref("withdrawals/" + id + "/status").set("Appro
 function rejectWithdraw(id){ const w = onlineWithdrawals.find(x=>String(x.id)===String(id)); if(!w) return; db.ref("withdrawals/" + id + "/status").set("Rejected"); db.ref("users/" + w.uid + "/points").transaction(c=>Number(c||0)+Number(w.amount)); }
 function displayAdminDeposits(){
   const list = document.getElementById("adminDepositList"); if(!list) return;
-  list.innerHTML = onlineDeposits.length ? onlineDeposits.slice().reverse().map(d => `<div class="admin-player"><b>${escapeHTML(d.userEmail)}</b> — Rs. ${Number(d.amount)} (${escapeHTML(d.status)})${d.date?`<br><small style="color:#94a3b8">${escapeHTML(d.date)}</small>`:""}${d.image?`<br><img src="${d.image}" class="payment-preview">`:""}<br>${d.status==="Pending"?`<button class="add-btn" onclick="approveDepositManually('${d.id}','${d.uid}',${d.amount})">APPROVE</button><button class="deduct-btn" onclick="rejectDeposit('${d.id}')">REJECT</button>`:""}<button class="del-btn" onclick="deleteDepositRecord('${escapeHTML(d.id)}')">🗑️ DELETE</button></div>`).join("") : `<div class="empty">Empty</div>`;
+  list.innerHTML = onlineDeposits.length ? onlineDeposits.slice().reverse().map(d => {
+    const txnText = String(d.txn || d.transactionId || "N/A");
+    const proof = d.image || d.proofImage || "";
+    const safeTxn = escapeHTML(txnText);
+    const safeProof = proof ? escapeHTML(proof) : "";
+    return `<div class="admin-player" style="padding:12px;margin:10px 0;border:1px solid #334155;border-radius:12px">
+      <b>👤 ${escapeHTML(d.userEmail || "Unknown Player")}</b>
+      <div style="margin-top:6px">💰 Deposit Amount: <b>Rs. ${Number(d.amount || 0)}</b></div>
+      <div style="margin-top:6px">🔐 Transaction Code: <b id="depositTxn_${escapeHTML(d.id)}">${safeTxn}</b>
+        <button class="btn-gray" style="width:auto;padding:5px 9px;margin-left:5px" onclick="showDepositTxn('${escapeHTML(d.id)}')">👁️ VIEW CODE</button>
+        <button class="btn-gray" style="width:auto;padding:5px 9px;margin-left:5px" onclick="copyDepositTxn('${escapeHTML(d.id)}')">📋 COPY</button>
+      </div>
+      <div style="margin-top:6px">📅 ${escapeHTML(d.date || "")} · Status: <b>${escapeHTML(d.status || "Pending")}</b></div>
+      ${safeProof ? `<div style="margin-top:10px"><img src="${safeProof}" class="payment-preview" style="max-width:100%;height:auto;display:block"></div>
+        <a href="${safeProof}" download="deposit-proof-${escapeHTML(d.id)}.jpg" target="_blank" rel="noopener" class="btn" style="display:inline-block;width:auto;text-decoration:none;margin-top:8px;background:#2563eb">⬇️ DOWNLOAD PAYMENT PROOF</a>` : `<p style="color:#fbbf24;margin-top:8px">⚠️ Payment proof image not found.</p>`}
+      <div style="margin-top:10px">
+        ${d.status==="Pending"?`<button class="add-btn" onclick="approveDepositManually('${escapeHTML(d.id)}','${escapeHTML(d.uid)}',${Number(d.amount||0)})">APPROVE</button><button class="deduct-btn" onclick="rejectDeposit('${escapeHTML(d.id)}')">REJECT</button>`:""}
+        <button class="del-btn" onclick="deleteDepositRecord('${escapeHTML(d.id)}')">🗑️ DELETE</button>
+      </div>
+    </div>`;
+  }).join("") : `<div class="empty">Empty</div>`;
+}
+function showDepositTxn(id){
+  const d = onlineDeposits.find(x=>String(x.id)===String(id));
+  if(d) alert("Transaction Code: " + String(d.txn || d.transactionId || "N/A"));
+}
+function copyDepositTxn(id){
+  const d = onlineDeposits.find(x=>String(x.id)===String(id));
+  if(!d) return;
+  const value = String(d.txn || d.transactionId || "N/A");
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(value).then(()=>alert("Transaction code copied!")).catch(()=>prompt("Copy transaction code:",value));
+  } else prompt("Copy transaction code:",value);
 }
 function deleteDepositRecord(id){
   if(!id) return;
