@@ -1761,11 +1761,22 @@ function listenToUserData(uid){
     updateHistory();
   }, "history");
 
+  let firstChatNotificationSnapshot = true;
   attachSafeListener("chatNotifications/" + uid, snap => {
     const notif = snap.val();
+    // Ignore the existing notification when a player logs in/reconnects.
+    if(firstChatNotificationSnapshot){
+      firstChatNotificationSnapshot = false;
+      if(notif && notif.id) lastNotifiedChatId = notif.id;
+      return;
+    }
     if(!notif || !notif.id || lastNotifiedChatId === notif.id) return;
     lastNotifiedChatId = notif.id;
-    if(activeChatTargetUid !== notif.fromUid) triggerNotification("💬 " + (notif.fromName || "Player"), notif.text);
+    // Notify only while the recipient is actively online and the app is visible.
+    const isHereNow = document.visibilityState === "visible" && navigator.onLine;
+    if(isHereNow && activeChatTargetUid !== notif.fromUid){
+      triggerNotification("💬 " + (notif.fromName || "Player"), notif.text);
+    }
   }, "chatNotif");
 }
 
@@ -2566,7 +2577,7 @@ async function confirmJoin(){
   const maxSlots = Number(selectedTournament.slots || 12);
   const tournamentRef = db.ref("tournaments/" + selectedTournament.id);
   const joinedAt = Date.now();
-  const playerRecord = { uid: currentUid, playerName: name, gameId, joinedAt, date: new Date(joinedAt).toLocaleString() };
+  const playerRecord = { uid: currentUid, playerName: name, gameId, joinedAt, entryFee: fee, date: new Date(joinedAt).toLocaleString() };
   try{
     // Reserve the player and increment the count in one transaction on the whole tournament.
     const reservation = await tournamentRef.transaction(current => {
@@ -2687,12 +2698,45 @@ function submitPlayerCustomRoom(){
     fee, prize, slots, status: "Open", roomId: "", roomPass: "",
     ruleAmmo: "Unlimited Ammo", hostedByPlayer: true, hostUid: currentUid, hostIgn: ign, joinedCount: 1
   };
-  // Keep every custom room published by this player. Each room expires on its own
-  // selected 1–10 day timer; creating a new room must not delete the previous one.
-  db.ref("tournaments/" + tId).set(roomData)
-    .then(() => { closeCreateCustomModal(); renderHomeActivityLists(); alert(`🎉 Custom Room प्रकाशित Done! यो ${expiryDays} दिनपछि Expire हुनेछ। (${methodBadge})`); })
-    .catch(err => { console.error(err); alert("❌ रुम प्रकाशित हुन सकेन। Check your internet connection and try again."); })
-    .finally(() => { customRoomSubmitting = false; if(submitBtn) submitBtn.disabled = false; });
+  // Charge the host the selected room fee once at creation time.
+  // If publishing fails, immediately restore the debit.
+  (async () => {
+    let hostFeeDebited = false;
+    try {
+      if(fee > 0){
+        const debit = await db.ref("users/" + currentUid + "/points").transaction(balance => {
+          const current = Number(balance || 0);
+          if(current < fee) return;
+          return current - fee;
+        });
+        if(!debit.committed){
+          alert("❌ Wallet Balance पुग्दैन। Custom Room बनाउन Entry Fee बराबर रकम चाहिन्छ।");
+          return;
+        }
+        hostFeeDebited = true;
+        addHistory(currentUid, -fee, "Custom Room creation fee");
+      }
+      roomData.hostEntryFee = fee;
+      roomData.hostFeeDebited = hostFeeDebited;
+      roomData.hostFeeRefunded = false;
+      await db.ref("tournaments/" + tId).set(roomData);
+      closeCreateCustomModal();
+      renderHomeActivityLists();
+      alert(`🎉 Custom Room प्रकाशित भयो। Wallet बाट Rs. ${fee} काटियो।`);
+    } catch(err) {
+      console.error(err);
+      if(hostFeeDebited){
+        try {
+          await db.ref("users/" + currentUid + "/points").transaction(balance => Number(balance || 0) + fee);
+          addHistory(currentUid, fee, "Refund: Custom Room publish failed");
+        } catch(refundErr) { console.error("Creation rollback refund failed", refundErr); }
+      }
+      alert("❌ रुम प्रकाशित हुन सकेन। रकम काटिएको भए Refund प्रक्रिया गरियो।");
+    } finally {
+      customRoomSubmitting = false;
+      if(submitBtn) submitBtn.disabled = false;
+    }
+  })();
 }
 function openEditHostRoomModal(tId){
   const room = onlineTournaments.find(t => String(t.id) === String(tId)); if(!room) return;
@@ -2741,13 +2785,83 @@ function saveHostRoomEdits(){
     roomPass
   }).then(()=>{ closeEditHostRoomModal(); alert("✅ Updated!"); });
 }
-function deletePlayerCustomRoom(tId){
-  const room = onlineTournaments.find(t => String(t.id) === String(tId));
-  if(!room || String(room.hostUid) !== String(currentUid)){ alert("यो Custom Room हटाउने You are not allowed to do this."); return; }
-  if(confirm("Delete this Custom Room and its joined players list?")) {
-    db.ref("tournaments/" + tId).remove().then(()=>{ renderHomeActivityLists(); alert("✅ Custom Room Deleted."); })
-      .catch(err=>{ console.error(err); alert("❌ हटाउन सकिएन।"); });
-  }
+async function refundCustomRoomPlayer(uid, tId, amount, reason){
+  const refund = Math.max(0, Number(amount || 0));
+  if(!uid || !refund) return false;
+  const claimKey = String(tId) + "_" + String(uid);
+  const claim = await db.ref("customRoomRefundClaims/" + claimKey).transaction(cur => {
+    if(cur) return;
+    return { uid, tournamentId: String(tId), amount: refund, reason, claimedAt: Date.now(), done: false };
+  });
+  if(!claim.committed) return false;
+  await db.ref("users/" + uid + "/points").transaction(cur => Number(cur || 0) + refund);
+  await db.ref("history/" + uid).transaction(cur => {
+    const list = Array.isArray(cur) ? cur : (cur ? Object.values(cur) : []);
+    list.push({ amount: refund, reason: "Refund: " + reason, date: new Date().toLocaleString() });
+    return list;
+  });
+  await db.ref("customRoomRefundClaims/" + claimKey).update({ done: true, refundedAt: Date.now() });
+  return true;
+}
+async function cancelCustomRoomJoin(tId){
+  if(!currentUid) return;
+  const roomRef = db.ref("tournaments/" + tId);
+  try{
+    const roomSnap = await roomRef.once("value"), room = roomSnap.val();
+    if(!room || !room.hostedByPlayer){ alert("यो Custom Room उपलब्ध छैन।"); return; }
+    const participant = room.participants && room.participants[currentUid];
+    if(!participant){ alert("तपाईं यो रुममा Join हुनुहुन्न।"); return; }
+    if(!confirm("यो Custom Room बाट Cancel गर्ने? तिरेको Entry Fee Wallet मा Refund हुनेछ।")) return;
+    const fee = Number(participant.entryFee != null ? participant.entryFee : room.fee || 0);
+    const tx = await roomRef.transaction(cur => {
+      if(!cur || !cur.participants || !cur.participants[currentUid]) return;
+      delete cur.participants[currentUid];
+      cur.joinedCount = Math.max(Number(cur.hostUid ? 1 : 0), Number(cur.joinedCount || 1) - 1);
+      return cur;
+    });
+    if(!tx.committed){ alert("Cancel हुन सकेन। फेरि प्रयास गर्नुहोस्।"); return; }
+    const regs = (onlineRegistrations[currentUid] || []).filter(r => String(r.tournamentId) !== String(tId));
+    await db.ref("registrations/" + currentUid).set(regs);
+    onlineRegistrations[currentUid] = regs;
+    if(fee > 0) await refundCustomRoomPlayer(currentUid, tId, fee, "Custom Room cancelled");
+    updateRegistrationList(); renderHomeActivityLists(); alert(fee > 0 ? `✅ Cancel भयो। Rs. ${fee} Refund गरियो।` : "✅ Custom Room बाट Cancel भयो।");
+  }catch(err){ console.error(err); alert("❌ Cancel/Refund प्रक्रिया पूरा भएन।"); }
+}
+async function deletePlayerCustomRoom(tId){
+  const roomRef = db.ref("tournaments/" + tId);
+  try{
+    const snap = await roomRef.once("value"), room = snap.val();
+    if(!room || String(room.hostUid) !== String(currentUid)){ alert("यो Custom Room हटाउने अनुमति छैन।"); return; }
+    const players = room.participants && typeof room.participants === "object" ? Object.values(room.participants) : [];
+    const hostFee = Math.max(0, Number(room.hostEntryFee != null ? room.hostEntryFee : (room.hostFeeDebited ? room.fee : 0)));
+    const hostRefundDue = players.length === 0 && room.hostFeeDebited && !room.hostFeeRefunded ? hostFee : 0;
+    const playerRefundTotal = players.reduce((sum, p) => sum + Math.max(0, Number(p.entryFee != null ? p.entryFee : room.fee || 0)), 0);
+    const totalRefund = playerRefundTotal + hostRefundDue;
+    if(!confirm(`यो Custom Room हटाउने? ${players.length} जना Joined Player को Refund Rs. ${playerRefundTotal} र ${hostRefundDue ? `Host को Creation Fee Refund Rs. ${hostRefundDue}` : "Host को Creation Fee Refund छैन"} हुनेछ। जम्मा Rs. ${totalRefund}।`)) return;
+    // Mark the room closed first, then refund each joined player exactly once.
+    const closeTx = await roomRef.transaction(cur => {
+      if(!cur || String(cur.hostUid) !== String(currentUid) || cur.status === "Cancelled") return;
+      cur.status = "Cancelled";
+      cur.cancelledAt = Date.now();
+      return cur;
+    });
+    if(!closeTx.committed){ alert("रुम पहिले नै हटाइएको वा परिवर्तन भएको छ।"); return; }
+    if(hostRefundDue > 0){
+      await refundCustomRoomPlayer(currentUid, tId + "_host_creation", hostRefundDue, "Custom Room deleted before anyone joined");
+    }
+    for(const player of players){
+      const fee = Number(player.entryFee != null ? player.entryFee : room.fee || 0);
+      if(fee > 0) await refundCustomRoomPlayer(player.uid, tId, fee, "Host deleted Custom Room");
+      const regs = await db.ref("registrations/" + player.uid).once("value");
+      const arr = regs.val();
+      const next = (Array.isArray(arr) ? arr : (arr ? Object.values(arr) : [])).filter(r => String(r.tournamentId) !== String(tId));
+      if(next.length) await db.ref("registrations/" + player.uid).set(next);
+      else await db.ref("registrations/" + player.uid).remove();
+    }
+    await roomRef.remove();
+    renderHomeActivityLists(); updateRegistrationList();
+    alert(`✅ Custom Room हटाइयो। ${players.length} जना Joined Player लाई Refund प्रक्रिया गरियो (कुल Rs. ${totalRefund})।`);
+  }catch(err){ console.error(err); alert("❌ रुम हटाउन वा Refund गर्न सकिएन। Admin ले Firebase जाँच गर्नुपर्छ।"); }
 }
 
 /* WALLET & REGISTRATIONS */
@@ -2831,7 +2945,7 @@ function updateRegistrationList(){
     const isPlayerCustom = !!(t && t.hostedByPlayer);
     const matchReady = !isPlayerCustom || Number(t.joinedCount || 0) >= 2;
     const matchStatus = isPlayerCustom ? (matchReady ? "Opponent joined — match ready" : "Opponent ज्वाइन हुन बाँकी") : "Joined";
-    return `<div class="registration-card"><h3>🎮 ${escapeHTML(r.tournament)}</h3>${isPlayerCustom ? `<p style="color:#c084fc;font-size:12px;margin:5px 0">⚔️ CUSTOM ROOM · ${escapeHTML(matchStatus)}</p>` : ""}<div class="room-details-box"><p><b>ID:</b> ${escapeHTML(t&&t.roomId||"पर्खनुहोस्...")}</p><p><b>Pass:</b> ${escapeHTML(t&&t.roomPass||"पर्खनुहोस्...")}</p></div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="add-btn" style="flex:1" ${matchReady ? "" : "disabled"} onclick="openVictoryModal('${escapeHTML(r.tournamentId)}','${escapeHTML(r.tournament)}')">🏆 CLAIM VICTORY</button><button class="ban-btn" style="flex:1" ${matchReady ? "" : "disabled"} onclick="openReportModal('${escapeHTML(r.tournamentId)}','${escapeHTML(r.tournament)}')">⚠️ REPORT</button></div></div>`;
+    return `<div class="registration-card"><h3>🎮 ${escapeHTML(r.tournament)}</h3>${isPlayerCustom ? `<p style="color:#c084fc;font-size:12px;margin:5px 0">⚔️ CUSTOM ROOM · ${escapeHTML(matchStatus)}</p>` : ""}<div class="room-details-box"><p><b>ID:</b> ${escapeHTML(t&&t.roomId||"पर्खनुहोस्...")}</p><p><b>Pass:</b> ${escapeHTML(t&&t.roomPass||"पर्खनुहोस्...")}</p></div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="add-btn" style="flex:1" ${matchReady ? "" : "disabled"} onclick="openVictoryModal('${escapeHTML(r.tournamentId)}','${escapeHTML(r.tournament)}')">🏆 CLAIM VICTORY</button><button class="ban-btn" style="flex:1" ${matchReady ? "" : "disabled"} onclick="openReportModal('${escapeHTML(r.tournamentId)}','${escapeHTML(r.tournament)}')">⚠️ REPORT</button>${isPlayerCustom ? `<button class="del-btn" style="flex:1" onclick="cancelCustomRoomJoin('${escapeHTML(r.tournamentId)}')">↩️ CANCEL & REFUND</button>` : ""}</div></div>`;
   }).join("") : `<div class="empty">No matches joined</div>`;
 }
 function clearAllPlayedMatches(){ if(confirm("Remove all matches?")) db.ref("registrations/" + currentUid).remove(); }
