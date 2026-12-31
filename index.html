@@ -473,10 +473,8 @@ button:focus-visible, .btn:focus-visible, .mode-btn:focus-visible, .vs-btn:focus
       <input id="userPassword" name="password" type="password" autocomplete="current-password" placeholder="Password (at least 6 characters)" required>
       
       <div id="regExtra" style="display:none">
-        <input id="userIGN" name="ign" type="text" autocomplete="nickname" placeholder="Game Nickname / IGN">
-        <input id="userGameUid" name="gameUid" type="text" placeholder="Game UID (Player ID)">
-        <div style="background:rgba(74,222,128,0.1); border:1px dashed #4ade80; color:#4ade80; padding:8px; border-radius:8px; font-size:12px; margin-top:4px;">
-          🎁 New players receive <b>Rs. ५ बोनस</b> तुरुन्त मिल्नेछ!
+        <div style="background:rgba(74,222,128,0.1); border:1px dashed #4ade80; color:#4ade80; padding:10px; border-radius:8px; font-size:12px; margin-top:4px;">
+          🎁 नयाँ अकाउन्टमा <b>Rs. ५ Registration Bonus</b> तुरुन्तै थपिनेछ!
         </div>
       </div>
 
@@ -559,7 +557,7 @@ button:focus-visible, .btn:focus-visible, .mode-btn:focus-visible, .vs-btn:focus
           </div>
           <div class="wallet-info-col">
             <h3 id="profileDisplayIgn">Game Player</h3>
-            <p id="profileDisplayUid">UID: N/A</p>
+            <p id="profileDisplayUid">Account UID: —</p>
             <p id="profileDisplayEmail" style="color:#c084fc">email@gmail.com</p>
           </div>
         </div>
@@ -782,8 +780,7 @@ button:focus-visible, .btn:focus-visible, .mode-btn:focus-visible, .vs-btn:focus
         </div>
         <div class="profile-info-text" style="flex:1">
           <h3 id="profilePageIgn" style="font-size:16px;color:#fff">Game Player</h3>
-          <p id="profilePageUid" style="font-size:12px;color:#cbd5e1;margin-top:3px">Game UID: N/A</p>
-          <p id="profileAccountUid" style="font-size:11px;color:#94a3b8;margin-top:3px;word-break:break-all">Account UID: —</p>
+          <p id="profileAccountUid" style="font-size:11px;color:#cbd5e1;margin-top:3px;word-break:break-all">Account UID: —</p>
           <p id="profilePageEmail" style="font-size:12px;color:#c084fc;margin-top:3px">email@gmail.com</p>
         </div>
       </div>
@@ -792,11 +789,7 @@ button:focus-visible, .btn:focus-visible, .mode-btn:focus-visible, .vs-btn:focus
         <h3 style="color:#a855f7;margin-bottom:10px">⚙️ Update Profile</h3>
         <label style="font-size:12px;color:#cbd5e1">📸 Change Profile Picture:</label>
         <input type="file" accept="image/*" onchange="uploadProfileAvatar(event)">
-        <label style="font-size:12px;color:#cbd5e1;margin-top:6px;display:block">Game Nickname / IGN:</label>
-        <input id="editUserIgn" type="text" placeholder="Your Game Name">
-        <label style="font-size:12px;color:#cbd5e1">Game UID (Player ID):</label>
-        <input id="editUserUid" type="text" placeholder="Your Game UID">
-        <button class="btn" style="background:#9333ea;margin-top:12px" onclick="saveUserProfileChanges()">💾 UPDATE PROFILE</button>
+        <p style="font-size:12px;color:#cbd5e1;margin:8px 0">Game Nickname र Game UID गेमभित्रै सेट/परिवर्तन गर्नुहोस्।</p>
       </div>
     </div>
   </div>
@@ -1557,59 +1550,39 @@ function toggleAuthMode(mode){
 
 function handleAuth(){
   const email = document.getElementById("userEmail").value.trim();
-  const pass = document.getElementById("userPassword").value.trim();
-  const ign = document.getElementById("userIGN").value.trim();
-  const gameUid = document.getElementById("userGameUid").value.trim();
-  if(!email || !email.includes("@")){ alert("❌ कृपया आफ्नो सक्कली Gmail Please enter a value!"); return; }
+  const pass = document.getElementById("userPassword").value;
+  if(!email || !email.includes("@")){ alert("❌ कृपया सही Gmail ठेगाना लेख्नुहोस्!"); return; }
   if(pass.length < 6){ alert("❌ पासवर्ड कम्तिमा ६ अक्षरको हुनुपर्छ!"); return; }
-
   const btn = document.getElementById("authActionBtn");
   btn.disabled = true; btn.innerText = "⏳ पर्खनुहोस्...";
-
   if(authMode === "register"){
-    if(!ign || !gameUid){
-      alert("कृपया Nickname (IGN) र Game UID दुवै Please enter a value!");
-      btn.disabled = false; btn.innerText = "📝 REGISTER & CLAIM Rs. ५ BONUS"; return;
-    }
-    auth.createUserWithEmailAndPassword(email, pass).then(cred => {
-      db.ref("history/" + cred.user.uid).set([{ amount: 5, reason: "🎉 Welcome Registration Bonus", date: new Date().toLocaleString() }]);
-      const emailKey = encodeURIComponent(email.toLowerCase());
-      return db.ref().update({
-        [`emailToUid/${emailKey}`]: cred.user.uid,
-        [`users/${cred.user.uid}`]: {
-          uid: cred.user.uid, email, ign, gameUid,
-          avatar: "https://cdn-icons-png.flaticon.com/512/149/149071.png",
-          points: 5, coins: 0, status: "active",
-          lastActive: new Date().toLocaleString(),
-          lastActiveTs: Date.now()
-        }
+    auth.createUserWithEmailAndPassword(email, pass).then(async cred => {
+      const uid = cred.user.uid;
+      const now = new Date().toLocaleString();
+      await db.ref("users/" + uid).set({
+        uid, email: cred.user.email || email, ign: "Game Player", gameUid: "",
+        avatar: "https://cdn-icons-png.flaticon.com/512/149/149071.png",
+        points: 5, coins: 0, status: "active", authProvider: "password",
+        createdAt: now, lastActive: now, lastActiveTs: Date.now()
       });
-    }).then(() => {
-      btn.disabled = false; btn.innerText = "🔐 LOGIN";
-      alert("🎉 दर्ता सफल Done! Rs. ५ बोनस थपियो!"); openApp();
-    }).catch(err => {
-      btn.disabled = false; btn.innerText = "📝 REGISTER & CLAIM Rs. ५ BONUS";
-      alert("❌ दर्ता असफल: " + err.message);
+      await db.ref("history/" + uid).set([{ amount: 5, reason: "🎉 Welcome Registration Bonus", date: now }]);
+      alert("🎉 दर्ता सफल! तपाईंको Wallet मा Rs. ५ बोनस थपियो!");
+      openApp();
+    }).catch(err => alert("❌ दर्ता असफल: " + err.message)).finally(() => {
+      btn.disabled = false; btn.innerText = authMode === "register" ? "📝 REGISTER & CLAIM Rs. ५ BONUS" : "🔐 LOGIN";
     });
   } else {
-    auth.signInWithEmailAndPassword(email, pass).then(cred => {
+    auth.signInWithEmailAndPassword(email, pass).then(async cred => {
+      const snap = await db.ref("users/" + cred.user.uid).once("value");
+      const u = snap.val();
+      if(!u){ await auth.signOut(); alert("यो अकाउन्टको Player Data भेटिएन। कृपया Admin सँग सम्पर्क गर्नुहोस्।"); }
+      else if(u.status === "banned"){ await auth.signOut(); alert("🚫 Your अकाउन्ट ब्यान गरिएको छ!"); }
+      else {
+        await db.ref("users/" + cred.user.uid).update({ status: "active", lastActive: new Date().toLocaleString(), lastActiveTs: Date.now() });
+        openApp();
+      }
+    }).catch(err => alert("❌ लगइन असफल: " + err.message)).finally(() => {
       btn.disabled = false; btn.innerText = "🔐 LOGIN";
-      db.ref("users/" + cred.user.uid).once("value", snap => {
-        const u = snap.val();
-        if(!u){
-          auth.signOut();
-          alert("पुरानो अकाउन्ट डिलिट भइसकेको छ। कृपया REGISTER ट्याबबाट नयाँ पासपोर्ट, IGN र UID राखेर फेरि दर्ता गर्नुहोस्।");
-        } else if(u.status === "banned"){
-          auth.signOut();
-          alert("🚫 Your अकाउन्ट ब्यान गरिएको छ!");
-        } else {
-          db.ref("users/" + cred.user.uid).update({ status: "active", lastActive: new Date().toLocaleString(), lastActiveTs: Date.now() });
-          openApp();
-        }
-      });
-    }).catch(err => {
-      btn.disabled = false; btn.innerText = "🔐 LOGIN";
-      alert("❌ लगइन असफल: " + err.message);
     });
   }
 }
@@ -1633,14 +1606,15 @@ function signInWithGoogle(){
       await userRef.set({
         uid: user.uid,
         email: user.email || "",
-        ign: user.displayName || "",
+        ign: "Game Player",
         gameUid: "",
         avatar: user.photoURL || "https://cdn-icons-png.flaticon.com/512/149/149071.png",
-        points: 0, coins: 0, status: "active",
+        points: 5, coins: 0, status: "active",
         authProvider: "google",
         createdAt: new Date().toLocaleString(),
         lastActive: new Date().toLocaleString(), lastActiveTs: Date.now()
       });
+      await db.ref("history/" + user.uid).set([{ amount: 5, reason: "🎉 Welcome Google Registration Bonus", date: new Date().toLocaleString() }]);
     } else {
       await userRef.update({
         email: user.email || existing.email || "",
@@ -1761,17 +1735,14 @@ function listenToUserData(uid){
     document.getElementById("myPoints").innerText = pts;
     document.getElementById("walletPageBalance").innerText = pts;
     document.getElementById("joinPoints").innerText = pts;
-    document.getElementById("profileDisplayIgn").innerText = data.ign || "No IGN set";
-    document.getElementById("profileDisplayUid").innerText = "Game UID: " + (data.gameUid || "N/A");
+    document.getElementById("profileDisplayIgn").innerText = data.ign || "Game Player";
+    document.getElementById("profileDisplayUid").innerText = "Account UID: " + uid;
     document.getElementById("profileDisplayEmail").innerText = data.email || currentEmail;
-    document.getElementById("profilePageIgn").innerText = data.ign || "No IGN set";
-    document.getElementById("profilePageUid").innerText = "Game UID: " + (data.gameUid || "N/A");
+    document.getElementById("profilePageIgn").innerText = data.ign || "Game Player";
     const accountUidEl = document.getElementById("profileAccountUid");
     if(accountUidEl) accountUidEl.innerText = "Account UID: " + uid;
     document.getElementById("profilePageEmail").innerText = data.email || currentEmail;
     if(data.avatar){ document.getElementById("userAvatarImg").src = data.avatar; document.getElementById("profileAvatarImg").src = data.avatar; }
-    document.getElementById("editUserIgn").value = data.ign || "";
-    document.getElementById("editUserUid").value = data.gameUid || "";
     currentUserCoins = Number(data.coins || 0);
     currentStreakDay = Number(data.streakDay || 0);
     lastStreakClaimDate = data.lastStreakClaimDate || "";
@@ -2409,11 +2380,6 @@ function uploadProfileAvatar(e){
   const r = new FileReader();
   r.onload = ev => db.ref("users/" + currentUid + "/avatar").set(ev.target.result).then(()=>alert("✅ Updated!"));
   r.readAsDataURL(file);
-}
-function saveUserProfileChanges(){
-  const ign = document.getElementById("editUserIgn").value.trim(), gameUid = document.getElementById("editUserUid").value.trim();
-  if(!ign || !gameUid){ alert("IGN र UID Please enter a value!"); return; }
-  db.ref("users/" + currentUid).update({ ign, gameUid }).then(()=>alert("💾 Saved!"));
 }
 function switchWalletSubTab(tab){
   document.getElementById("secDeposit").style.display = tab==="deposit" ? "block" : "none";
@@ -3387,7 +3353,7 @@ function deletePlayerPermanently(uid){
   const player = onlineUsers && onlineUsers[uid];
   if(!player){ alert("खेलाडीको विवरण फेला परेन।"); return; }
   const email = String(player.email || "").trim().toLowerCase();
-  const confirmText = `यो खेलाडी (${email || uid}) को पुरानो सबै डाटा डिलिट गर्ने? पछि त्यही Gmail र नयाँ पासपोर्ट/IGN/UID राखेर रजिस्टर गर्दा नयाँ अकाउन्ट खुल्नेछ।`;
+  const confirmText = `यो खेलाडी (${email || uid}) को पुरानो सबै डाटा डिलिट गर्ने? पछि त्यही Gmail र नयाँ पासवर्ड राखेर रजिस्टर गर्दा नयाँ अकाउन्ट खुल्नेछ।`;
   if(!confirm(confirmText)) return;
   const updates = {
     [`users/${uid}`]: null,
@@ -3398,10 +3364,6 @@ function deletePlayerPermanently(uid){
     [`chatNotifications/${uid}`]: null,
     [`deletedPlayerLogs/${uid}`]: { uid, email, deletedAt: Date.now(), deletedBy: currentEmail || "admin", allowReRegister: true }
   };
-  if(email){
-    updates[`emailToUid/${encodeURIComponent(email)}`] = null;
-    updates[`permanentDeletedEmails/${encodeURIComponent(email)}`] = null;
-  }
   db.ref().update(updates)
     .then(() => alert("✅ पुरानो सबै डाटा हटाइयो! Re-register खुला छ। (नोट: Firebase Auth बाट पनि पुरानो user record हटाउन Cloud Function चाहिन्छ।)"))
     .catch(err => alert("Delete असफल: " + err.message));
