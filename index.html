@@ -2682,7 +2682,22 @@ function onPlayerCreateMethodChange(){
   hint.innerText = "💰 वालेटबाट Entry Fee तोकेर रुम बनाउनुहोस्।";
 }
 
-function submitPlayerCustomRoom(){
+
+async function chargeTournamentCreatorFee(uid, amount, title){
+  const fee = Math.max(0, Number(amount || 0));
+  if(!uid) throw new Error("Login required");
+  if(fee <= 0) return true;
+  const debit = await db.ref("users/" + uid + "/points").transaction(current => {
+    const balance = Number(current || 0);
+    if(balance < fee) return;
+    return balance - fee;
+  });
+  if(!debit.committed) throw new Error("INSUFFICIENT_CREATOR_BALANCE");
+  addHistory(uid, -fee, "Tournament create fee: " + title);
+  return true;
+}
+
+async function submitPlayerCustomRoom(){
   if(!currentUid){ alert("पहिले लगइन गर्नुहोस्!"); return; }
   if(customRoomSubmitting) return;
   customRoomSubmitting = true;
@@ -2703,15 +2718,38 @@ function submitPlayerCustomRoom(){
     createMethod, createMethodLabel: methodBadge,
     ruleWall: wall, ruleGunLimit: gunLimit, ruleHeadshot: headshot, ruleSkill: "Skill YES", allowedGuns: playerSelectedGuns.join(", "),
     date: getLocalDateKey(0), time: new Date(now).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}),
-    fee, prize, slots, status: "Open", roomId: "", roomPass: "",
+    fee, creatorCreateFee: fee, creatorFeePaid: fee > 0, prize, slots, status: "Open", roomId: "", roomPass: "",
     ruleAmmo: "Unlimited Ammo", hostedByPlayer: true, hostUid: currentUid, hostIgn: ign, joinedCount: 1
   };
-  // Keep every custom room published by this player. Each room expires on its own
-  // selected 1–10 day timer; creating a new room must not delete the previous one.
-  db.ref("tournaments/" + tId).set(roomData)
-    .then(() => { closeCreateCustomModal(); renderHomeActivityLists(); alert(`🎉 Custom Room प्रकाशित Done! यो ${expiryDays} दिनपछि Expire हुनेछ। (${methodBadge})`); })
-    .catch(err => { console.error(err); alert("❌ रुम प्रकाशित हुन सकेन। Check your internet connection and try again."); })
-    .finally(() => { customRoomSubmitting = false; if(submitBtn) submitBtn.disabled = false; });
+  try{
+    await chargeTournamentCreatorFee(currentUid, fee, roomData.game);
+    await db.ref("tournaments/" + tId).set(roomData);
+    closeCreateCustomModal(); renderHomeActivityLists();
+    alert(`🎉 Custom Room प्रकाशित भयो! सिर्जना शुल्क Rs. ${fee} काटियो। Player Join गर्दा Entry Fee पनि छुट्टै काटिनेछ। ${expiryDays} दिनपछि Expire हुनेछ।`);
+  }catch(err){
+    console.error(err);
+    if(err && err.message === "INSUFFICIENT_CREATOR_BALANCE"){
+      alert(`❌ Wallet मा पर्याप्त रकम छैन। यो Room बनाउन Rs. ${fee} चाहिन्छ।`);
+    }else{
+      // If the debit succeeded but publishing failed, return the creator fee.
+      try{
+        const ledgerKey = tId + "_create_rollback";
+        await db.ref("users/" + currentUid).transaction(user=>{
+          if(!user) return;
+          const ledger=user.refundLedger||{};
+          if(ledger[ledgerKey]) return;
+          user.points=Number(user.points||0)+fee;
+          ledger[ledgerKey]={amount:fee,refundedAt:Date.now(),reason:"Room publish failed"};
+          user.refundLedger=ledger;
+          return user;
+        });
+        addHistory(currentUid, fee, "Custom Room publish failed — fee returned");
+      }catch(refundErr){console.error("Creator fee rollback failed",refundErr);}
+      alert("❌ रुम प्रकाशित हुन सकेन। रकम काटिएको भए फिर्ता गरिएको छ।");
+    }
+  }finally{
+    customRoomSubmitting = false; if(submitBtn) submitBtn.disabled = false;
+  }
 }
 function openEditHostRoomModal(tId){
   const room = onlineTournaments.find(t => String(t.id) === String(tId)); if(!room) return;
@@ -2760,13 +2798,12 @@ function saveHostRoomEdits(){
     roomPass
   }).then(()=>{ closeEditHostRoomModal(); alert("✅ Updated!"); });
 }
-function deletePlayerCustomRoom(tId){
+async function deletePlayerCustomRoom(tId){
   const room = onlineTournaments.find(t => String(t.id) === String(tId));
-  if(!room || String(room.hostUid) !== String(currentUid)){ alert("यो Custom Room हटाउने You are not allowed to do this."); return; }
-  if(confirm("Delete this Custom Room and its joined players list?")) {
-    db.ref("tournaments/" + tId).remove().then(()=>{ renderHomeActivityLists(); alert("✅ Custom Room Deleted."); })
-      .catch(err=>{ console.error(err); alert("❌ हटाउन सकिएन।"); });
-  }
+  if(!room || String(room.hostUid) !== String(currentUid)){ alert("यो Custom Room हटाउने अनुमति छैन।"); return; }
+  if(!confirm("यो Custom Room Delete गर्ने? Join गरेका सबै Player लाई Entry Fee Refund हुनेछ।")) return;
+  const ok = await cancelTournamentAndRefund(tId, true);
+  if(ok) renderHomeActivityLists();
 }
 
 /* WALLET & REGISTRATIONS */
@@ -3322,8 +3359,133 @@ function displayAdminTournaments(){
   br.innerHTML = onlineTournaments.filter(t=>t.gameMode==="BR").map(renderCard).join("") || `<div class="empty">Empty</div>`;
 }
 function saveRoomDetails(id){ db.ref("tournaments/" + id).update({ roomId: document.getElementById("adminRoomId_"+id).value.trim(), roomPass: document.getElementById("adminRoomPass_"+id).value.trim() }).then(()=>alert("✅ Saved!")); }
-function deleteTournament(id){ if(confirm("Delete this?")) db.ref("tournaments/" + id).remove(); }
-function addTournament(){
+
+/*
+ * Tournament cancellation/refund:
+ * - Marks the tournament cancelled before processing refunds.
+ * - Finds joined users from both participants and registrations.
+ * - Uses a per-user refundLedger transaction so the same tournament cannot
+ *   credit the same user's wallet twice, even if cancel/delete is clicked again.
+ * - Removes the cancelled tournament from each player's active registrations.
+ *
+ * IMPORTANT: Client-side Firebase code is not tamper-proof. For production
+ * money balances, move this exact workflow to a trusted Cloud Function and
+ * enforce Firebase Security Rules. This client implementation preserves the
+ * existing app's Firebase structure.
+ */
+async function cancelTournamentAndRefund(tournamentId, deleteAfterRefund = false){
+  const id = String(tournamentId || "");
+  if(!id) return false;
+  const tournamentRef = db.ref("tournaments/" + id);
+  try{
+    const beforeSnap = await tournamentRef.once("value");
+    const tournament = beforeSnap.val();
+    if(!tournament){ alert("यो Tournament फेला परेन।"); return false; }
+
+    const fee = Math.max(0, Number(tournament.fee || 0));
+    // Close joining first. Repeated cancellation is allowed to continue
+    // unfinished refunds, while each player's wallet credit remains idempotent.
+    await tournamentRef.transaction(current => {
+      if(!current) return;
+      current.status = "Cancelled";
+      current.cancelledAt = current.cancelledAt || Date.now();
+      current.cancelReason = "Tournament cancelled/deleted by admin or host";
+      return current;
+    });
+
+    const uidSet = new Set();
+    const participants = tournament.participants && typeof tournament.participants === "object"
+      ? tournament.participants : {};
+    Object.keys(participants).forEach(uid => { if(uid) uidSet.add(String(uid)); });
+
+    // Registrations are the fallback source for older tournament records.
+    const allRegsSnap = await db.ref("registrations").once("value");
+    const allRegs = allRegsSnap.val() || {};
+    Object.keys(allRegs).forEach(uid => {
+      const list = Array.isArray(allRegs[uid]) ? allRegs[uid] : [];
+      if(list.some(r => r && String(r.tournamentId) === id)) uidSet.add(String(uid));
+    });
+
+    let refundedCount = 0, totalRefunded = 0;
+    for(const uid of uidSet){
+      const list = Array.isArray(allRegs[uid]) ? allRegs[uid] : [];
+      const reg = list.find(r => r && String(r.tournamentId) === id);
+      const playerFee = Math.max(0, Number(reg && reg.entryFee != null ? reg.entryFee : fee));
+      if(playerFee > 0){
+        const userRef = db.ref("users/" + uid);
+        const credit = await userRef.transaction(user => {
+          if(!user) return;
+          const ledger = user.refundLedger && typeof user.refundLedger === "object" ? user.refundLedger : {};
+          if(ledger[id]) return; // already refunded: do not credit twice
+          user.points = Number(user.points || 0) + playerFee;
+          ledger[id] = { amount: playerFee, tournamentId: id, refundedAt: Date.now(), reason: "Tournament cancelled" };
+          user.refundLedger = ledger;
+          return user;
+        });
+        if(credit.committed){
+          refundedCount++;
+          totalRefunded += playerFee;
+          addHistory(uid, playerFee, "Tournament cancelled — Refund: " + (tournament.game || id));
+        }
+      }
+
+      // Remove the cancelled match from the active Joined list.
+      await db.ref("registrations/" + uid).transaction(current => {
+        const arr = Array.isArray(current) ? current : (current ? Object.values(current) : []);
+        return arr.filter(r => !r || String(r.tournamentId) !== id);
+      });
+    }
+
+    // Refund the creation fee to the creator as well, once per tournament.
+    const creatorUid = String(tournament.hostUid || tournament.creatorUid || "");
+    const creatorFee = Math.max(0, Number(tournament.creatorCreateFee != null ? tournament.creatorCreateFee : (tournament.creatorFeePaid ? tournament.fee : 0)));
+    if(creatorUid && creatorFee > 0){
+      const creatorRef = db.ref("users/" + creatorUid);
+      const creatorCredit = await creatorRef.transaction(user=>{
+        if(!user) return;
+        const ledger = user.refundLedger && typeof user.refundLedger === "object" ? user.refundLedger : {};
+        const key = id + "_creator";
+        if(ledger[key]) return;
+        user.points = Number(user.points || 0) + creatorFee;
+        ledger[key] = {amount:creatorFee,tournamentId:id,refundedAt:Date.now(),reason:"Tournament creation fee refund"};
+        user.refundLedger = ledger;
+        return user;
+      });
+      if(creatorCredit.committed){
+        totalRefunded += creatorFee;
+        addHistory(creatorUid, creatorFee, "Tournament cancelled — Creation fee refund");
+      }
+    }
+
+    if(deleteAfterRefund){
+      // Keep a small cancellation receipt under a separate path before removal.
+      await db.ref("cancelledTournamentReceipts/" + id).set({
+        tournamentId: id, game: tournament.game || "Tournament", fee,
+        cancelledAt: Date.now(), refundedPlayers: refundedCount, totalRefunded
+      });
+      await tournamentRef.remove();
+    }
+
+    if(currentUid && onlineRegistrations[currentUid]){
+      onlineRegistrations[currentUid] = onlineRegistrations[currentUid].filter(r => String(r.tournamentId) !== id);
+    }
+    alert(`✅ Tournament ${deleteAfterRefund ? "Delete" : "Cancel"} भयो। ${refundedCount} जना Player लाई जम्मा Rs. ${totalRefunded} Refund गरियो।`);
+    return true;
+  }catch(err){
+    console.error("Tournament refund failed:", err);
+    alert("❌ Cancel/Refund पूरा हुन सकेन। Firebase connection र permissions जाँच गर्नुहोस्।");
+    return false;
+  }
+}
+function cancelTournament(id){
+  if(!confirm("यो Tournament Cancel गर्ने? Join गरेका सबै Player लाई Entry Fee Refund हुनेछ।")) return;
+  cancelTournamentAndRefund(id, false);
+}
+function deleteTournament(id){
+  if(!confirm("यो Tournament Delete गर्ने? सबै Joined Player लाई Entry Fee Refund गरेर मात्र Delete गरिनेछ।")) return;
+  cancelTournamentAndRefund(id, true);
+}
+async function addTournament(){
   if(officialTournamentSubmitting) return;
   officialTournamentSubmitting = true;
   const publishBtn = document.querySelector('button[onclick="addTournament()"]');
@@ -3332,22 +3494,52 @@ function addTournament(){
   const now = Date.now(), date = getLocalDateKey(0);
   const validUntilTs = now + MATCH_EXPIRY_MS;
   const time = new Date(now).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
-  const fee = Number(document.getElementById("newFee").value || 0), slots = gameMode === "CS" ? getFixedSlotsForFormat(vsFormat, gameMode) : enforceSlotLimit(gameMode, document.getElementById("newSlots").value);
+  const fee = Math.max(0, Number(document.getElementById("newFee").value || 0)), slots = gameMode === "CS" ? getFixedSlotsForFormat(vsFormat, gameMode) : enforceSlotLimit(gameMode, document.getElementById("newSlots").value);
   let prize = Number(document.getElementById("newPrize").value || 0);
   if(gameMode==="CS" && fee>0) prize = fee*2;
   if(!slots || slots < 2){ alert("Fill at least 2 slots!"); officialTournamentSubmitting = false; if(publishBtn) publishBtn.disabled = false; return; }
+  if(!currentUid){alert("Admin account login required.");officialTournamentSubmitting=false;if(publishBtn)publishBtn.disabled=false;return;}
   const id = String(now);
-  db.ref("tournaments/" + id).set({
+  const tournamentData = {
     id, createdAt: now, validUntilTs, game: document.getElementById("newGameTitle").value.trim() || `${gameCat} ${vsFormat} (${gameMode})`,
     gameCategory: gameCat, gameMode, vsFormat, ruleWall: "Unlimited Wall",
     ruleGunLimit: "Unlimited Guns", ruleAmmo: document.getElementById("newCsEconomyRule")?.value || "Unlimited Ammo / Full Loadout",
     ruleHeadshot: document.getElementById("newRuleHeadshot").value, ruleSkill: document.getElementById("newRuleSkill").value,
-    allowedGuns: currentlySelectedGuns.join(", "), date, time, fee, prize, slots, joinedCount: 0, status: "Open", roomId: "", roomPass: "", hostedByPlayer: false
-  }).then(()=>{
-    pushGlobalAlert("🏆 New Tournament!", `${gameCat} ${vsFormat} सुRs. Done!`);
-    alert("🎉 Tournament published! It will automatically expire after 24 hours.");
-  }).catch(err=>{ console.error(err); alert("❌ Tournament could not be published. Please try again."); })
-    .finally(()=>{ officialTournamentSubmitting = false; if(publishBtn) publishBtn.disabled = false; });
+    allowedGuns: currentlySelectedGuns.join(", "), date, time, fee, creatorCreateFee: fee, creatorFeePaid: fee > 0,
+    creatorUid: currentUid, prize, slots, joinedCount: 0, status: "Open", roomId: "", roomPass: "", hostedByPlayer: false
+  };
+  let debited = false;
+  try{
+    await chargeTournamentCreatorFee(currentUid, fee, tournamentData.game);
+    debited = fee > 0;
+    await db.ref("tournaments/" + id).set(tournamentData);
+    pushGlobalAlert("🏆 New Tournament!", `${gameCat} ${vsFormat} सुरु भयो!`);
+    alert(`🎉 Tournament प्रकाशित भयो! सिर्जना शुल्क Rs. ${fee} काटियो। Player Join गर्दा Entry Fee पनि छुट्टै काटिनेछ।`);
+  }catch(err){
+    console.error(err);
+    if(err && err.message === "INSUFFICIENT_CREATOR_BALANCE"){
+      alert(`❌ Creator/Admin Wallet मा पर्याप्त रकम छैन। Tournament बनाउन Rs. ${fee} चाहिन्छ।`);
+    }else{
+      if(debited){
+        try{
+          const ledgerKey=id+"_create_rollback";
+          await db.ref("users/"+currentUid).transaction(user=>{
+            if(!user)return;
+            const ledger=user.refundLedger||{};
+            if(ledger[ledgerKey])return;
+            user.points=Number(user.points||0)+fee;
+            ledger[ledgerKey]={amount:fee,refundedAt:Date.now(),reason:"Tournament publish failed"};
+            user.refundLedger=ledger;
+            return user;
+          });
+          addHistory(currentUid,fee,"Tournament publish failed — fee returned");
+        }catch(refundErr){console.error("Tournament creation rollback failed",refundErr);}
+      }
+      alert("❌ Tournament publish हुन सकेन। काटिएको रकम फिर्ता गरिएको छ।");
+    }
+  }finally{
+    officialTournamentSubmitting = false; if(publishBtn) publishBtn.disabled = false;
+  }
 }
 function deletePlayerPermanently(uid){
   const player = onlineUsers && onlineUsers[uid];
