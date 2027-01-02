@@ -789,7 +789,12 @@ button:focus-visible, .btn:focus-visible, .mode-btn:focus-visible, .vs-btn:focus
         <h3 style="color:#a855f7;margin-bottom:10px">⚙️ Update Profile</h3>
         <label style="font-size:12px;color:#cbd5e1">📸 Change Profile Picture:</label>
         <input type="file" accept="image/*" onchange="uploadProfileAvatar(event)">
-        <p style="font-size:12px;color:#cbd5e1;margin:8px 0">Game Nickname र Game UID गेमभित्रै सेट/परिवर्तन गर्नुहोस्।</p>
+        <label style="display:block;font-size:12px;color:#cbd5e1;margin-top:12px">🎮 Game Nickname / IGN</label>
+        <input id="profileGameNickname" type="text" maxlength="30" placeholder="आफ्नो Game Nickname लेख्नुहोस्" style="width:100%;margin:6px 0 10px;padding:12px;border-radius:9px;background:#080b16;color:#fff;border:1px solid #475569">
+        <label style="display:block;font-size:12px;color:#cbd5e1">🆔 Game UID / Player ID</label>
+        <input id="profileGameUid" type="text" maxlength="40" placeholder="आफ्नो Game UID लेख्नुहोस्" style="width:100%;margin:6px 0 10px;padding:12px;border-radius:9px;background:#080b16;color:#fff;border:1px solid #475569">
+        <button class="btn" style="width:100%;background:#7c3aed" onclick="saveGameProfile()">💾 SAVE GAME PROFILE</button>
+        <p style="font-size:11px;color:#94a3b8;margin-top:8px">एकपटक Save गरेपछि Tournament वा Custom Room Join गर्दा यी विवरण आफैँ भरिनेछन्।</p>
       </div>
     </div>
   </div>
@@ -1002,6 +1007,7 @@ button:focus-visible, .btn:focus-visible, .mode-btn:focus-visible, .vs-btn:focus
 <div id="victoryModalOverlay" class="custom-modal-overlay">
   <div class="custom-modal" style="border-color:#16a34a">
     <div class="modal-title" style="color:#4ade80">🏆 Claim Victory (२ वटा स्क्रिनसट पठाउनुहोस्)</div>
+    <div id="vicRewardPreview" style="padding:10px;border:1px solid #16a34a;border-radius:10px;color:#86efac;margin-bottom:10px;font-weight:bold">Winner Reward: Rs. 0 (Entry Fee × 2)</div>
     <label style="font-size:12px;color:#cbd5e1">नतिजा / स्थान (Rank):</label>
     <select id="vicRank">
       <option value="Booyah #1">🥇 Booyah (Rank #1)</option>
@@ -1742,6 +1748,10 @@ function listenToUserData(uid){
     const accountUidEl = document.getElementById("profileAccountUid");
     if(accountUidEl) accountUidEl.innerText = "Account UID: " + uid;
     document.getElementById("profilePageEmail").innerText = data.email || currentEmail;
+    const nickInput = document.getElementById("profileGameNickname");
+    const gameUidInput = document.getElementById("profileGameUid");
+    if(nickInput && document.activeElement !== nickInput) nickInput.value = data.ign || "";
+    if(gameUidInput && document.activeElement !== gameUidInput) gameUidInput.value = data.gameUid || "";
     if(data.avatar){ document.getElementById("userAvatarImg").src = data.avatar; document.getElementById("profileAvatarImg").src = data.avatar; }
     currentUserCoins = Number(data.coins || 0);
     currentStreakDay = Number(data.streakDay || 0);
@@ -2375,6 +2385,21 @@ function showPage(page){
   if(page==="registrations")updateRegistrationList();
   if(page==="walletPage")updateHistory();
 }
+async function saveGameProfile(){
+  if(!currentUid){ alert("पहिले Login गर्नुहोस्।"); return; }
+  const ign = (document.getElementById("profileGameNickname")?.value || "").trim();
+  const gameUid = (document.getElementById("profileGameUid")?.value || "").trim();
+  if(!ign || !gameUid){ alert("Game Nickname र Game UID दुवै भर्नुहोस्।"); return; }
+  if(ign.length > 30 || gameUid.length > 40){ alert("Nickname वा UID धेरै लामो भयो।"); return; }
+  try{
+    await db.ref("users/" + currentUid).update({ ign, gameUid, profileUpdatedAt: Date.now() });
+    onlineUsers[currentUid] = { ...(onlineUsers[currentUid] || {}), uid: currentUid, ign, gameUid };
+    const p = document.getElementById("profilePageIgn"); if(p) p.innerText = ign;
+    const d = document.getElementById("profileDisplayIgn"); if(d) d.innerText = ign;
+    alert("✅ Game Nickname र Game UID सुरक्षित भयो। अब Join गर्दा आफैँ भरिनेछ।");
+  }catch(err){ console.error(err); alert("Profile Save हुन सकेन। इन्टरनेट र Firebase Permission जाँच गर्नुहोस्।"); }
+}
+
 function uploadProfileAvatar(e){
   const file = e.target.files[0]; if(!file || !currentUid) return;
   const r = new FileReader();
@@ -2555,10 +2580,11 @@ function createTournamentCard(t){
     <div style="display:flex;justify-content:space-between;align-items:center"><div class="game-card-emoji">${GAME_EMOJIS[t.gameCategory]||"🎮"}</div><span class="badge-host">${t.hostedByPlayer?'👤 Host':'👑 Official'}</span></div>
     <span class="status ${isFull?'closed':'open'}">${isFull?'● SLOT FULL':'● OPEN'}</span><span class="badge-mode ${t.gameMode==='CS'?'badge-cs':'badge-br'}">${t.gameMode==='CS'?'💥 CS':'🗺️ BR'}</span><span class="badge-mode badge-vs">⚔️ ${escapeHTML(t.vsFormat||'Custom')}</span><span class="expiry-pill">⏳ ${escapeHTML(getRemainingHoursLabel(t))}</span>
     <h3 style="margin-top:6px">${escapeHTML(t.game)}</h3>
+    ${t.hostedByPlayer ? `<div style="font-size:12px;color:#c084fc;margin:4px 0 7px">👤 Created by: <b>${escapeHTML(t.hostIgn || "Game Player")}</b></div>` : ""}
     <div class="info">📅 ${escapeHTML(t.date)} | ⏰ ${escapeHTML(t.time)}<br>🕒 ${escapeHTML(getPublishedAgo(t.createdAt))}<br>💰 Entry: <b>${Number(t.fee||0)===0?'FREE':'Rs. '+Number(t.fee)}</b> | 🏆 Prize: <b style="color:#eab308">Rs. ${escapeHTML(t.prize)}</b> | 👥 Slots: ${actualJoinedCount}/${Number(t.slots)}</div>
     <div class="match-rules-box"><span class="rule-tag">🛡️ ${escapeHTML(t.ruleWall||'Unlimited Wall')}</span><span class="rule-tag">🔫 ${escapeHTML(t.ruleGunLimit||'Unlimited Guns')}</span><span class="rule-tag">🔫 ${escapeHTML(t.ruleAmmo||'Unlimited Ammo')}</span><span class="rule-tag">🎯 ${escapeHTML(t.ruleHeadshot||'Normal')}</span><div style="margin-top:4px">${gunsBadges}</div></div>
     ${joinButton}${roomBox}${participantsBox}
-    ${isHost ? `<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn" style="flex:1;margin:0;background:#0284c7" onclick="openEditHostRoomModal('${escapeHTML(t.id)}')">✏️ EDIT</button><button class="btn" style="flex:1;margin:0;background:#16a34a" onclick="openVictoryModal('${escapeHTML(t.id)}','${escapeHTML(t.game||'Custom Match')}')">🏆 CLAIM VICTORY</button><button class="btn" style="flex:1;margin:0;background:#b91c1c" onclick="deletePlayerCustomRoom('${escapeHTML(t.id)}')">🗑️ DELETE</button><button class="btn" style="flex:1;margin:0;background:#ea580c" onclick="openReportModal('${escapeHTML(t.id)}','${escapeHTML(t.game||'Custom Match')}')">⚠️ REPORT</button></div>` : ''}
+    ${isHost ? `<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn" style="flex:1;margin:0;background:#0284c7" onclick="openEditHostRoomModal('${escapeHTML(t.id)}')">✏️ EDIT</button><button class="btn" style="flex:1;margin:0;background:#16a34a" onclick="openVictoryModal('${escapeHTML(t.id)}','${escapeHTML(t.game||'Custom Match')}')">🏆 WIN</button><button class="btn" style="flex:1;margin:0;background:#b91c1c" onclick="confirmCustomLoss('${escapeHTML(t.id)}')">❌ LOSS</button><button class="btn" style="flex:1;margin:0;background:#475569" onclick="deletePlayerCustomRoom('${escapeHTML(t.id)}')">🗑️ DELETE ROOM</button><button class="btn" style="flex:1;margin:0;background:#ea580c" onclick="openReportModal('${escapeHTML(t.id)}','${escapeHTML(t.game||'Custom Match')}')">⚠️ REPORT</button></div>` : ''}
   `;
   return card;
 }
@@ -2887,12 +2913,47 @@ function updateRegistrationList(){
     const isPlayerCustom = !!(t && t.hostedByPlayer);
     const matchReady = !isPlayerCustom || Number(t.joinedCount || 0) >= 2;
     const matchStatus = isPlayerCustom ? (matchReady ? "Opponent joined — match ready" : "Opponent ज्वाइन हुन बाँकी") : "Joined";
-    return `<div class="registration-card"><h3>🎮 ${escapeHTML(r.tournament)}</h3>${isPlayerCustom ? `<p style="color:#c084fc;font-size:12px;margin:5px 0">⚔️ CUSTOM ROOM · ${escapeHTML(matchStatus)}</p>` : ""}<div class="room-details-box"><p><b>ID:</b> ${escapeHTML(t&&t.roomId||"पर्खनुहोस्...")}</p><p><b>Pass:</b> ${escapeHTML(t&&t.roomPass||"पर्खनुहोस्...")}</p></div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="add-btn" style="flex:1" ${matchReady ? "" : "disabled"} onclick="openVictoryModal('${escapeHTML(r.tournamentId)}','${escapeHTML(r.tournament)}')">🏆 CLAIM VICTORY</button><button class="ban-btn" style="flex:1" ${matchReady ? "" : "disabled"} onclick="openReportModal('${escapeHTML(r.tournamentId)}','${escapeHTML(r.tournament)}')">⚠️ REPORT</button></div></div>`;
+    return `<div class="registration-card"><h3>🎮 ${escapeHTML(r.tournament)}</h3>${isPlayerCustom ? `<p style="color:#c084fc;font-size:12px;margin:5px 0">⚔️ CUSTOM ROOM · ${escapeHTML(matchStatus)}</p>` : ""}<div class="room-details-box"><p><b>ID:</b> ${escapeHTML(t&&t.roomId||"पर्खनुहोस्...")}</p><p><b>Pass:</b> ${escapeHTML(t&&t.roomPass||"पर्खनुहोस्...")}</p></div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="add-btn" style="flex:1" ${matchReady ? "" : "disabled"} onclick="openVictoryModal('${escapeHTML(r.tournamentId)}','${escapeHTML(r.tournament)}')">🏆 WIN</button><button class="ban-btn" style="flex:1" ${matchReady ? "" : "disabled"} onclick="confirmCustomLoss('${escapeHTML(r.tournamentId)}')">❌ LOSS</button><button class="btn-gray" style="flex:1" onclick="openReportModal('${escapeHTML(r.tournamentId)}','${escapeHTML(r.tournament)}')">⚠️ REPORT</button></div></div>`;
   }).join("") : `<div class="empty">No matches joined</div>`;
 }
 function clearAllPlayedMatches(){ if(confirm("Remove all matches?")) db.ref("registrations/" + currentUid).remove(); }
 
-function openVictoryModal(tid, tname){ activeModalTournamentId = tid; activeModalTournamentName = tname; modalVicImg1 = ""; modalVicImg2 = ""; document.getElementById("victoryModalOverlay").style.display = "flex"; }
+function openVictoryModal(tid, tname){
+  const t = onlineTournaments.find(x => String(x.id) === String(tid));
+  const pending = onlineVictories.some(v => String(v.tournamentId)===String(tid) && String(v.uid)===String(currentUid) && ["Pending Admin Verification","Pending","Reward Processing"].includes(String(v.status)));
+  if(pending){ alert("यो Match को Victory Proof Admin review मा छ। नतिजा नआएसम्म पर्खनुहोस्।"); return; }
+  activeModalTournamentId = tid; activeModalTournamentName = tname; modalVicImg1 = ""; modalVicImg2 = "";
+  const fee = Number(t && t.fee || 0), reward = Math.round(fee*2*100)/100;
+  const preview = document.getElementById("vicRewardPreview"); if(preview) preview.innerText = `Entry Fee: Rs. ${fee}  × 2 = Winner Reward: Rs. ${reward}`;
+  document.getElementById("victoryModalOverlay").style.display = "flex";
+}
+async function confirmCustomLoss(tid){
+  const t = onlineTournaments.find(x => String(x.id)===String(tid));
+  if(!t){ alert("Match भेटिएन।"); return; }
+  const pending = onlineVictories.some(v => String(v.tournamentId)===String(tid) && String(v.uid)===String(currentUid) && ["Pending Admin Verification","Pending","Reward Processing"].includes(String(v.status)));
+  if(pending){ alert("तपाईंको Win Proof pending छ। Admin निर्णय नआएसम्म Loss गर्न मिल्दैन।"); return; }
+  if(!confirm("Loss confirm गर्ने? तपाईंको Entry Fee फिर्ता हुँदैन र यो Match तपाईंको Joined list बाट हट्नेछ।")) return;
+  try{
+    const updates = {};
+    const regs = onlineRegistrations[currentUid] || [];
+    const nextRegs = regs.filter(r => String(r.tournamentId)!==String(tid));
+    updates[`registrations/${currentUid}`] = nextRegs.length ? nextRegs : null;
+    if(t.hostUid === currentUid){
+      updates[`tournaments/${tid}`] = null;
+      const participants = t.participants || {};
+      Object.keys(participants).forEach(uid => {
+        const otherRegs = onlineRegistrations[uid] || [];
+        updates[`registrations/${uid}`] = otherRegs.filter(r => String(r.tournamentId)!==String(tid));
+      });
+    } else {
+      updates[`tournaments/${tid}/participants/${currentUid}`] = null;
+      updates[`tournaments/${tid}/joinedCount`] = Math.max(0, Number(t.joinedCount||0)-1);
+    }
+    await db.ref().update(updates);
+    await db.ref(`customMatchResults/${tid}/${currentUid}`).set({uid:currentUid, result:"Loss", entryFee:Number(t.fee||0), refund:0, createdAt:Date.now()});
+    alert("❌ Loss रेकर्ड भयो। Entry Fee फिर्ता हुँदैन। Match तपाईंको सूचीबाट हटाइयो।");
+  }catch(e){ console.error(e); alert("Loss save गर्न सकिएन। फेरि प्रयास गर्नुहोस्।"); }
+}
 function closeVictoryModal(){ document.getElementById("victoryModalOverlay").style.display = "none"; }
 function previewVicImg(i, e){ const f = e.target.files[0]; if(!f) return; const r = new FileReader(); r.onload = ev => { if(i===1){ modalVicImg1=ev.target.result; document.getElementById("vicImg1Preview").src=modalVicImg1; document.getElementById("vicImg1Preview").style.display="block"; } else { modalVicImg2=ev.target.result; document.getElementById("vicImg2Preview").src=modalVicImg2; document.getElementById("vicImg2Preview").style.display="block"; } }; r.readAsDataURL(f); }
 async function submitVictoryModal(){
@@ -2903,8 +2964,11 @@ async function submitVictoryModal(){
     alert("⏰ ३० मिनेटको समय सकियो। Admin review आवश्यक हुनेछ।");
     return;
   }
+  const alreadyClaimed = onlineVictories.some(v => String(v.tournamentId)===String(activeModalTournamentId) && String(v.uid)===String(currentUid) && ["Pending Admin Verification","Pending","Reward Processing"].includes(String(v.status)));
+  if(alreadyClaimed){ alert("यो Match को Claim पहिले नै pending छ।"); return; }
   const id = Date.now().toString();
-  const claim = { id, uid: currentUid, userEmail: currentEmail, tournamentId: activeModalTournamentId, tournamentName: activeModalTournamentName, rank: document.getElementById("vicRank").value, kills: document.getElementById("vicKills").value || "0", proofImage1: modalVicImg1, proofImage2: modalVicImg2, status: "Pending Admin Verification", submittedAt: Date.now(), date: new Date().toLocaleString() };
+  const claimFee = Number(tournament && tournament.fee || 0);
+  const claim = { id, uid: currentUid, userEmail: currentEmail, tournamentId: activeModalTournamentId, tournamentName: activeModalTournamentName, entryFee: claimFee, rewardAmount: Math.round(claimFee*2*100)/100, rank: document.getElementById("vicRank").value, kills: document.getElementById("vicKills").value || "0", proofImage1: modalVicImg1, proofImage2: modalVicImg2, status: "Pending Admin Verification", submittedAt: Date.now(), date: new Date().toLocaleString() };
   try{
     await db.ref("victories/" + id).set(claim);
     const match = tournament || {};
@@ -3176,27 +3240,69 @@ function displayAdminVictories(){
         ${v.proofImage1?`<a href="${v.proofImage1}" target="_blank"><img src="${v.proofImage1}" class="payment-preview"></a>`:""}
         ${v.proofImage2?`<a href="${v.proofImage2}" target="_blank"><img src="${v.proofImage2}" class="payment-preview"></a>`:""}
       </div>
-      ${v.status==="Pending"?`<button class="add-btn" onclick="rewardWinner('${v.id}','${v.uid}')">🎁 APPROVE & REWARD</button><button class="deduct-btn" onclick="rejectVictory('${v.id}')">❌ REJECT</button>`:""}
+      ${(v.status==="Pending" || v.status==="Pending Admin Verification")?`<button class="add-btn" onclick="rewardWinner('${v.id}','${v.uid}')">🎁 APPROVE & REWARD</button><button class="deduct-btn" onclick="rejectVictory('${v.id}')">❌ REJECT</button>`:""}
       <button class="del-btn" onclick="deleteVictoryProof('${v.id}')">🗑️ DELETE</button>
     </div>
   `).join("") : `<div class="empty">No victory claims found</div>`;
 }
-function rewardWinner(id, uid){
-  const prizeAmt = Number(prompt("विजेतालाई How much prize money (Rs.) should be awarded?"));
-  if(!prizeAmt || prizeAmt <= 0) return;
-  const wk = getCurrentWeekKey().key;
-  const u = onlineUsers[uid] || {};
-  db.ref("users/" + uid + "/points").transaction(cur => Number(cur||0) + prizeAmt);
-  db.ref(`weeklyBooyah/${wk}/${uid}`).transaction(cur => {
-    const prev = cur || { uid, ign: u.ign || "FF Player", gameUid: u.gameUid || "N/A", wins: 0 };
-    prev.wins = Number(prev.wins || 0) + 1;
-    prev.lastWinTs = Date.now();
-    return prev;
-  });
-  db.ref("victories/" + id).update({ status: "Rewarded (Rs. " + prizeAmt + ")", weekKey: wk, rewardedAt: Date.now() });
-  addHistory(uid, prizeAmt, "Tournament Prize Won 🏆");
-  setTimeout(() => autoIssueTop3VouchersSilent(), 600);
-  alert(`🎉 Rs. ${prizeAmt} विजेतालाई थपियो!`);
+async function rewardWinner(id, uid){
+  const claimSnap = await db.ref("victories/" + id).once("value");
+  const claim = claimSnap.val();
+  if(!claim){ alert("❌ Victory claim भेटिएन।"); return; }
+  if(String(claim.uid) !== String(uid)){ alert("❌ Player UID मिलेन।"); return; }
+  if(claim.status !== "Pending Admin Verification" && claim.status !== "Pending"){
+    alert("यो Victory पहिले नै प्रक्रिया भइसकेको छ। दोहोरो Reward दिन मिल्दैन।"); return;
+  }
+  const tournament = onlineTournaments.find(t => String(t.id) === String(claim.tournamentId));
+  const entryFee = Number(claim.entryFee ?? (tournament && tournament.fee) ?? 0);
+  if(!Number.isFinite(entryFee) || entryFee < 0){ alert("❌ Entry Fee सही छैन।"); return; }
+  const prizeAmt = Math.round(entryFee * 2 * 100) / 100;
+  if(prizeAmt <= 0){ alert("यो Free Match हो; Entry Fee को दोब्बर Reward Rs. 0 हुन्छ।"); return; }
+  if(!confirm(`Entry Fee: Rs. ${entryFee}\nWinner Reward (2×): Rs. ${prizeAmt}\n\nApprove गरेर Reward थप्ने हो?`)) return;
+  try{
+    const claimRef = db.ref("victories/" + id);
+    const lock = await claimRef.transaction(cur => {
+      if(!cur || (cur.status !== "Pending Admin Verification" && cur.status !== "Pending")) return;
+      cur.status = "Reward Processing";
+      cur.entryFee = entryFee;
+      cur.rewardAmount = prizeAmt;
+      cur.rewardedAt = Date.now();
+      return cur;
+    });
+    if(!lock.committed){ alert("यो Claim पहिले नै प्रक्रिया भइसकेको छ।"); return; }
+    const balance = await db.ref("users/" + uid + "/points").transaction(cur => Number(cur||0) + prizeAmt);
+    if(!balance.committed) throw new Error("Wallet reward update failed");
+    const wk = getCurrentWeekKey().key;
+    const u = onlineUsers[uid] || {};
+    await db.ref(`weeklyBooyah/${wk}/${uid}`).transaction(cur => {
+      const prev = cur || { uid, ign: u.ign || "FF Player", gameUid: u.gameUid || "N/A", wins: 0 };
+      prev.wins = Number(prev.wins || 0) + 1;
+      prev.lastWinTs = Date.now();
+      return prev;
+    });
+    await claimRef.update({ status: "Rewarded (Rs. " + prizeAmt + ")", weekKey: wk, rewardedAt: Date.now() });
+    // Remove the player's custom-match registration only after reward is successfully credited.
+    if(tournament && tournament.hostedByPlayer){
+      const regSnap = await db.ref(`registrations/${uid}`).once("value");
+      const regs = regSnap.val() || [];
+      const kept = (Array.isArray(regs) ? regs : Object.values(regs)).filter(r => String(r.tournamentId)!==String(claim.tournamentId));
+      await db.ref(`registrations/${uid}`).set(kept);
+      if(tournament.hostUid === uid){
+        await db.ref(`tournaments/${claim.tournamentId}`).remove();
+      } else {
+        const updates = {};
+        updates[`tournaments/${claim.tournamentId}/participants/${uid}`] = null;
+        updates[`tournaments/${claim.tournamentId}/joinedCount`] = Math.max(0, Number(tournament.joinedCount||0)-1);
+        await db.ref().update(updates);
+      }
+    }
+    addHistory(uid, prizeAmt, `Tournament Prize Won (2× Entry Fee: Rs. ${entryFee}) 🏆`);
+    setTimeout(() => autoIssueTop3VouchersSilent(), 600);
+    alert(`🎉 Victory Approved! Entry Fee Rs. ${entryFee} को दोब्बर Rs. ${prizeAmt} विजेताको Wallet मा थपियो।`);
+  }catch(err){
+    console.error("Winner reward failed", err);
+    alert("❌ Reward थप्न समस्या भयो। Admin ले Firebase मा Reward Processing status जाँचेर मात्र फेरि प्रयास गर्नुहोस्।");
+  }
 }
 function rejectVictory(id){ db.ref("victories/" + id + "/status").set("Rejected"); }
 function deleteVictoryProof(id){ db.ref("victories/" + id).remove(); }
